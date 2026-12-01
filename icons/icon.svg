@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd3ff"/>
+      <stop offset="1" stop-color="#fff4cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="420" cy="96" r="44" fill="#ffd23f"/>
+  <ellipse cx="96" cy="110" rx="70" ry="24" fill="#fff" opacity=".8"/>
+  <ellipse cx="130" cy="94" rx="40" ry="20" fill="#fff" opacity=".8"/>
+  <!-- ears -->
+  <g transform="rotate(-12 200 250)">
+    <ellipse cx="200" cy="170" rx="42" ry="98" fill="#ffffff" stroke="#23305e" stroke-width="10"/>
+    <ellipse cx="200" cy="178" rx="20" ry="66" fill="#ffb3c7"/>
+  </g>
+  <g transform="rotate(12 312 250)">
+    <ellipse cx="312" cy="170" rx="42" ry="98" fill="#ffffff" stroke="#23305e" stroke-width="10"/>
+    <ellipse cx="312" cy="178" rx="20" ry="66" fill="#ffb3c7"/>
+  </g>
+  <!-- beret -->
+  <!-- head -->
+  <ellipse cx="256" cy="320" rx="128" ry="112" fill="#ffffff" stroke="#23305e" stroke-width="10"/>
+  <path d="M150 238 Q256 168 362 238 Q300 222 256 224 Q200 222 150 238Z" fill="#2f5bd3"/>
+  <ellipse cx="256" cy="232" rx="118" ry="30" fill="#2f5bd3"/>
+  <ellipse cx="226" cy="222" rx="40" ry="10" fill="#4f7cf0"/>
+  <rect x="250" y="190" width="12" height="22" rx="6" fill="#2f5bd3"/>
+  <!-- face -->
+  <circle cx="210" cy="312" r="16" fill="#23305e"/>
+  <circle cx="302" cy="312" r="16" fill="#23305e"/>
+  <circle cx="215" cy="306" r="5" fill="#fff"/>
+  <circle cx="307" cy="306" r="5" fill="#fff"/>
+  <ellipse cx="180" cy="352" rx="20" ry="12" fill="#ffb3c7"/>
+  <ellipse cx="332" cy="352" rx="20" ry="12" fill="#ffb3c7"/>
+  <path d="M244 340 L268 340 L256 354 Z" fill="#ff7a8f" stroke="#ff7a8f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M232 366 Q256 388 280 366" fill="none" stroke="#23305e" stroke-width="8" stroke-linecap="round"/>
+</svg>
