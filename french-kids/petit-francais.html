@@ -304,6 +304,64 @@ details.notes p { max-width: 72ch; }
 .confetti i { position: absolute; top: -20px; width: 12px; height: 16px; border-radius: 3px; animation: fall linear forwards; }
 @keyframes fall { to { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--rot)); } }
 
+
+/* Pierre reads aloud: a round button in front of every instruction */
+.hint { display: flex; align-items: center; gap: 12px; }
+.hear-hint { flex: none; display: inline-grid; place-items: center; min-width: 64px; height: 52px; padding: 0 10px; border: 0; cursor: pointer;
+  border-radius: 999px; background: var(--sun); color: #2b2300; font-size: 1.35rem; line-height: 1; box-shadow: 0 4px 0 #d9a800; }
+.hear-hint:active { transform: translateY(3px); box-shadow: 0 1px 0 #d9a800; }
+.hear-hint.playing { animation: pulse .6s ease-in-out infinite; }
+.hear-hint.inline { margin-top: 10px; }
+.hero .hint { margin: 0 0 14px; }
+
+/* Sticker album */
+.album { margin-top: 24px; padding: 20px 22px; }
+.album h2 { font-size: 1.5rem; margin-bottom: 8px; }
+.slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.slot { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px 10px; border-radius: 22px; text-decoration: none;
+  background: var(--soft); border: 3px dashed color-mix(in srgb, var(--tone) 45%, transparent); min-width: 0; }
+.slot .stk { width: 72px; height: 72px; display: grid; place-items: center; font-size: 50px; line-height: 1; border-radius: 50%;
+  font-family: var(--display); font-weight: 700; color: color-mix(in srgb, var(--tone) 55%, var(--muted)); }
+.slot small { font-weight: 800; font-size: .85rem; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.slot.won { border: 3px solid var(--tone); background: color-mix(in srgb, var(--tone) 14%, var(--card)); }
+.slot.won .stk { background: #fff; box-shadow: 0 0 0 4px var(--tone), 0 5px 10px var(--lift); transform: rotate(-6deg); }
+.slot.won:hover .stk { animation: wiggle .5s ease-in-out; }
+.newsticker { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 10px 20px 10px 12px; border-radius: 24px;
+  background: var(--sun); color: #2b2300; font-family: var(--display); font-weight: 700; font-size: 1.35rem; text-align: left; box-shadow: 0 5px 0 #d9a800; }
+.newsticker .stk { font-size: 54px; line-height: 1; background: #fff; border-radius: 50%; width: 76px; height: 76px; display: grid; place-items: center;
+  animation: star-pop .6s cubic-bezier(.3, 1.6, .5, 1) .7s both; }
+.newsticker small { display: block; font-family: var(--body); font-size: .95rem; }
+
+/* Match game: cards flip over to show the picture */
+.matchbox { padding: 20px; }
+.mgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.mcard { position: relative; aspect-ratio: 4 / 5; border: 0; padding: 0; cursor: pointer; background: none; perspective: 700px; min-width: 0; }
+.mcard .back, .mcard .face { position: absolute; inset: 0; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .35s ease; padding: 6px; }
+.mcard .back { background: var(--tone); color: #fff; font-size: 48px; box-shadow: inset 0 -8px 0 rgba(0,0,0,.15), 0 5px 0 rgba(0,0,0,.12);
+  background-image: radial-gradient(circle at 25% 25%, rgba(255,255,255,.25) 12%, transparent 13%), radial-gradient(circle at 75% 70%, rgba(255,255,255,.2) 10%, transparent 11%); }
+.mcard .face { background: var(--card); transform: rotateY(180deg); box-shadow: inset 0 0 0 4px var(--tone), 0 5px 0 rgba(0,0,0,.08); }
+.mcard .face .fr { font-size: 1.1rem; text-align: center; }
+.mcard .face .pic { height: 70px; font-size: 52px; }
+.mcard .face .swatch { width: 62px; height: 62px; }
+.mcard.up .back { transform: rotateY(180deg); }
+.mcard.up .face { transform: rotateY(360deg); }
+.mcard.got .face { background: var(--good-bg); box-shadow: inset 0 0 0 5px var(--good); animation: boing .5s ease-out; }
+.mcard[disabled] { cursor: default; }
+.mdone { text-align: center; margin-top: 18px; }
+.mdone .pierre { font-size: 72px; }
+.mdone h3 { font-size: 1.7rem; margin: 6px 0 14px; }
+
+/* Pierre in the quiz: hops for a right answer, tilts his head for a miss */
+.ask { position: relative; }
+.buddy { font-size: 64px; line-height: 1; margin-left: auto; display: inline-block; transform-origin: 50% 100%; }
+.buddy.cheer, .pierre.cheer { animation: cheer .8s ease-out 2; }
+.buddy.think { animation: think 1s ease-in-out; }
+@keyframes cheer { 30% { transform: translateY(-26px) rotate(-10deg) } 55% { transform: translateY(0) scale(1.1, .9) } 75% { transform: translateY(-8px) rotate(6deg) } }
+@keyframes think { 25%, 75% { transform: rotate(-14deg) } 50% { transform: rotate(10deg) } }
+.opt.tried { opacity: .45; filter: grayscale(.7); }
+.progress i.half { background: color-mix(in srgb, var(--sun) 45%, var(--soft)); }
+
 @media (max-width: 760px) {
   .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
@@ -342,6 +400,19 @@ details.notes p { max-width: 72ch; }
   .opt .numpic .digit { font-size: 44px; }
   .listen { width: 76px; height: 76px; font-size: 2.1rem; }
   .btn.big { font-size: 1.3rem; padding-inline: 24px; }
+  .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .slot .stk { width: 60px; height: 60px; font-size: 40px; }
+  .mgrid { gap: 8px; }
+  .matchbox { padding: 12px; }
+  .mcard .back { font-size: 34px; }
+  .mcard .face .pic { height: 48px; font-size: 36px; }
+  .mcard .face .pic.numwrap { min-height: 48px; }
+  .mcard .face .numpic .digit { font-size: 30px; }
+  .mcard .face .dots { display: none; }
+  .mcard .face .swatch { width: 44px; height: 44px; border-width: 3px; }
+  .mcard .face .fr { font-size: .85rem; }
+  .buddy { font-size: 48px; }
+  .hear-hint { min-width: 56px; height: 48px; font-size: 1.2rem; }
 }
 /* "Get the app" strip: shown only when the phone can install the app and it isn't installed yet */
 .install { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 22px; padding: 12px 14px;
@@ -538,6 +609,7 @@ const LESSONS = [
     checks: ["Show an animal card: the child names it (5 of 8 is a pass).", "Say <i>coin coin</i>: the child says <i>le canard</i>.", "The child makes one sentence with an animal and a colour."]
   }
 ];
+const STICKERS = { bonjour: "🌈", nombres: "🚀", couleurs: "🦋", famille: "🍦", animaux: "🦖", fete: "👑" };
 const FETE = { id: "fete", title: "La fête !", en: "Review party", icon: "🎉", tone: "#d6336c" };
 const SIMON = [
   { fr: "Simon dit : touche le rouge !", en: "Simon says: touch red!" },
@@ -572,24 +644,26 @@ function stopAudio() {
   if (hasTTS) try { speechSynthesis.cancel(); } catch (e) {}
   if (playingEl) { playingEl.classList.remove("playing"); playingEl = null; }
 }
-function ttsFallback(text, done) {
+function ttsFallback(text, done, en) {
   if (!hasTTS) return done();
   try {
     const vs = speechSynthesis.getVoices();
-    const v = vs.find(x => /^fr[-_]FR/i.test(x.lang)) || vs.find(x => /^fr/i.test(x.lang));
+    const v = en ? (vs.find(x => /^en[-_](US|GB)/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)))
+                 : (vs.find(x => /^fr[-_]FR/i.test(x.lang)) || vs.find(x => /^fr/i.test(x.lang)));
     const u = new SpeechSynthesisUtterance(clean(text));
-    u.lang = v ? v.lang : "fr-FR"; if (v) u.voice = v; u.rate = 0.85;
+    u.lang = v ? v.lang : (en ? "en-US" : "fr-FR"); if (v) u.voice = v; u.rate = en ? 0.95 : 0.85;
     u.onend = u.onerror = done; speechSynthesis.speak(u);
   } catch (e) { done(); }
 }
 function playNext() {
   if (!queue.length) { if (playingEl) playingEl.classList.remove("playing"); playingEl = null; return; }
-  const text = queue.shift();
+  const item = queue.shift();
+  const en = typeof item === "object", text = en ? item.en : item;
   let finished = false;
   const done = () => { if (finished) return; finished = true; playNext(); };
   player.onended = done;
-  player.onerror = () => { if (finished) return; finished = true; ttsFallback(text, playNext); };
-  player.src = (voice === "boy" ? "audio/boy/" : "audio/") + clipId(text) + ".mp3";
+  player.onerror = () => { if (finished) return; finished = true; ttsFallback(text, playNext, en); };
+  player.src = "audio/" + (en ? "en/" : "") + (voice === "boy" ? "boy/" : "") + clipId(text) + ".mp3";
   const p = player.play();
   if (p && p.catch) p.catch(err => { if (err && err.name === "AbortError") return; player.onerror(); });
 }
@@ -600,6 +674,13 @@ function speak(text, el, delay) {
   if (delay) speakTimer = setTimeout(playNext, delay); else playNext();
   return true;
 }
+
+/* Pierre explains in English, for children who can't read the instructions yet. Clips live in audio/en/. */
+function sayEn(text, el) { return speak([{ en: text }], el); }
+function hintHTML(text, cls, spoken) {
+  return `<p class="hint${cls ? " " + cls : ""}"><button class="hear-hint" data-en="${(spoken || text).replace(/"/g, "&quot;")}" aria-label="Pierre reads this out loud"><span aria-hidden="true">🐰🔊</span></button><span>${text}</span></p>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-en]"); if (b) sayEn(b.dataset.en, b); });
 
 /* Little "ding" for a right answer and a soft "boop" for a miss, made in the browser (no files) */
 let actx = null;
@@ -670,7 +751,7 @@ document.querySelectorAll(".voice [data-voice]").forEach(b => b.addEventListener
   updatePill();
   speak("Bonjour");
 }));
-const EXTRA_CLIPS = ["Bonjour, je m'appelle Pierre !", "Bravo !", "Presque !", "Parfait !", "Très bien !", "Bon effort !"];
+const EXTRA_CLIPS = ["Bonjour, je m'appelle Pierre !", "Bravo !", "Presque !", "Parfait !", "Très bien !", "Bon effort !", "Essaie encore !"];
 window.allClips = () => {
   const t = [...EXTRA_CLIPS, ...SIMON.map(s => s.fr)];
   LESSONS.forEach(l => {
@@ -680,6 +761,22 @@ window.allClips = () => {
   });
   const seen = {}; return t.map(clean).filter(x => !seen[x] && (seen[x] = 1)).map(x => ({ text: x, id: clipId(x) }));
 };
+
+/* Every English line Pierre says. make_audio_en.py reads this list, so add new lines here. */
+const SAY_EN = {
+  home: "Hi! I'm Pierre. Pick a lesson. Tap the pictures to hear French, then play the games to win stars and stickers!",
+  words: "Tap a picture to hear it. Say it back three times: normal, whisper, then a big voice!",
+  song: "Tap a line to hear it, then sing along with me!",
+  match: "Find the pairs! Tap two cards to turn them over. Listen to the French word on each card.",
+  quiz: "Listen to me and tap the right picture. If you miss, you can try again!",
+  ready: "Ready to play? I say a word, you tap its picture.",
+  simon: "Tap to hear my command, then do it! But only move if the command starts with Simon!",
+  bigquiz: "Words from all five lessons. Eight questions! Get six right to win your certificate.",
+  album: "These are your stickers! Finish a lesson quiz to win a new one.",
+  sticker: "Wow! You won a new sticker for your album!",
+  pairs: "You found all the pairs! Well done!"
+};
+window.allEnClips = () => Object.values(SAY_EN).map(clean).map(x => ({ text: x, id: clipId(x) }));
 
 /* ---------- Helpers ---------- */
 const $app = document.getElementById("app");
@@ -706,7 +803,7 @@ function renderHome() {
       <div class="pierre" aria-hidden="true">🐰</div>
       <div>
         <h1>Bonjour ! I'm Pierre.</h1>
-        <p>Pick a lesson, tap the pictures to hear French, then play the quiz to win stars!</p>
+        ${hintHTML("Pick a lesson. Tap the pictures to hear French, then play the games to win stars and stickers!", "hero-hint", SAY_EN.home)}
         <button class="bubble" id="pierreSays"><span aria-hidden="true">🔊</span> Bonjour, je m'appelle Pierre !</button>
         <span class="total" aria-label="${total} of ${ORDER.length * 3} stars won">⭐ ${total} / ${ORDER.length * 3}</span>
       </div>
@@ -722,9 +819,18 @@ function renderHome() {
           ${starsHTML(stars[l.id] || 0)}
         </a>`).join("")}
     </div>
+    <section class="card album" aria-labelledby="albumTitle">
+      <h2 id="albumTitle"><span aria-hidden="true">📒</span> Mon album · My stickers</h2>
+      ${hintHTML(SAY_EN.album)}
+      <div class="slots">
+        ${ORDER.map(l => stars[l.id]
+          ? `<a class="slot won" href="#${l.id}" style="--tone:${l.tone}" aria-label="${l.title}: sticker won"><span class="stk" aria-hidden="true">${STICKERS[l.id]}</span><small>${l.title}</small></a>`
+          : `<a class="slot" href="#${l.id}" style="--tone:${l.tone}" aria-label="${l.title}: sticker not won yet"><span class="stk" aria-hidden="true">?</span><small>${l.title}</small></a>`).join("")}
+      </div>
+    </section>
     <details class="card notes grownups">
       <summary><span aria-hidden="true">🧑‍🏫</span> For the grown-up</summary>
-      <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, sing or play, take the quiz, then say au revoir. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice. Stars are saved on this device only.</p>
+      <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, sing or play, take the quiz, then say au revoir. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice. Tap 🐰🔊 next to any instruction and Pierre reads it aloud, so non-readers can play on their own. In the quiz a child who misses gets a second try; a first-try answer earns a full star point and a second-try answer half a point. Stars and stickers are saved on this device only.</p>
     </details>`;
   document.getElementById("pierreSays").onclick = e => speak("Bonjour, je m'appelle Pierre !", e.currentTarget);
 }
@@ -781,13 +887,14 @@ function renderLesson(l) {
   const steps = [
     { id: "words", icon: "👂", label: "Listen" },
     { id: "song", icon: "🎵", label: "Sing" },
-    { id: "quiz", icon: "⭐", label: "Play" }
+    { id: "match", icon: "🃏", label: "Match" },
+    { id: "quiz", icon: "⭐", label: "Quiz" }
   ];
   stepper(l, steps, {
     words: {
       html: () => `
         <h2 class="panel-title">Les mots · The words</h2>
-        <p class="hint">Tap a picture to hear it. Say it back three times: normal, whisper, then BIG voice!</p>
+        ${hintHTML(SAY_EN.words)}
         <div class="words">
           ${l.words.map((w, i) => `
             <div class="card tint word" role="button" tabindex="0" data-i="${i}" aria-label="Hear ${w.fr.replace(/"/g, "")}">
@@ -816,7 +923,8 @@ function renderLesson(l) {
       html: () => `
         <h2 class="panel-title">La chanson · The song</h2>
         <div class="card song">
-          <p class="tune"><span class="e" aria-hidden="true">🎶</span><span>${l.song.tune} Tap a line to hear it.</span></p>
+          ${hintHTML(SAY_EN.song)}
+          <p class="tune"><span class="e" aria-hidden="true">🎶</span><span>${l.song.tune}</span></p>
           <div class="lyrics">
             ${l.song.lines.map((ln, i) => `<button class="line" data-l="${i}"><span class="fr">${ln.fr}</span><span class="en">${ln.en}</span><span class="spk" aria-hidden="true">🔊</span></button>`).join("")}
           </div>
@@ -827,10 +935,17 @@ function renderLesson(l) {
         body.querySelector("#playAll").onclick = e => speak(l.song.lines.map(x => x.fr), e.currentTarget);
       }
     },
+    match: {
+      html: () => `
+        <h2 class="panel-title">Les paires · Find the pairs</h2>
+        ${hintHTML(SAY_EN.match)}
+        <div class="card matchbox" id="match" style="--tone:${l.tone}"></div>`,
+      bind: body => runMatch(body.querySelector("#match"), l)
+    },
     quiz: {
       html: () => `
         <h2 class="panel-title">Le quiz · Let's play!</h2>
-        <p class="hint">Listen to Pierre and tap the right picture. Get all 5 for three stars!</p>
+        ${hintHTML(SAY_EN.quiz)}
         <div class="card quiz" id="quiz" style="--tone:${l.tone}"></div>`,
       bind: body => quizIntro(body.querySelector("#quiz"), l.id, l.words.map(w => ({ ...w, tone: l.tone })), 5)
     }
@@ -859,18 +974,58 @@ function renderFete() {
     simon: {
       html: () => `
         <h2 class="panel-title">Simon dit · Simon says</h2>
-        <p class="hint">Tap to hear Pierre's command, then do it! Only move when you hear “Simon dit”.</p>
+        ${hintHTML(SAY_EN.simon)}
         <div class="phrases">${SIMON.map((p, i) => `<button class="card phrase" data-s="${i}" style="--tone:${l.tone}"><span class="fr">${p.fr}</span><span class="say">${p.en}</span><span class="spk" aria-hidden="true">🔊</span></button>`).join("")}</div>`,
       bind: body => body.querySelectorAll("[data-s]").forEach(b => b.onclick = () => speak(SIMON[+b.dataset.s].fr, b))
     },
     quiz: {
       html: () => `
         <h2 class="panel-title">Le grand quiz · The big quiz</h2>
-        <p class="hint">Words from all five lessons. 8 questions!</p>
+        ${hintHTML(SAY_EN.bigquiz)}
         <div class="card quiz" id="quiz" style="--tone:${l.tone}"></div>`,
       bind: body => quizIntro(body.querySelector("#quiz"), "fete", all, 8, true)
     }
   }, notes);
+}
+
+/* ---------- Match: a memory game. Every card says its French word when it turns over. ---------- */
+function runMatch(box, l) {
+  const picks = shuffle(l.words).slice(0, 4);
+  const cards = shuffle([...picks, ...picks]);
+  let open = [], found = 0, busy = false;
+  box.innerHTML = `<div class="mgrid">${cards.map((w, i) => `
+      <button class="mcard" data-m="${i}" aria-label="Card ${i + 1}, face down">
+        <span class="back" aria-hidden="true">🐰</span>
+        <span class="face">${picHTML({ ...w, tone: l.tone })}<span class="fr">${w.fr}</span></span>
+      </button>`).join("")}</div>
+    <div class="mdone" id="mdone" hidden></div>`;
+  box.querySelectorAll(".mcard").forEach(b => b.onclick = () => {
+    if (busy || b.classList.contains("up")) return;
+    const w = cards[+b.dataset.m];
+    b.classList.add("up"); b.setAttribute("aria-label", `${w.fr}, ${w.en}`);
+    speak(w.speak || w.fr, b);
+    open.push(b);
+    if (open.length < 2) return;
+    const [a, c] = open; open = [];
+    if (cards[+a.dataset.m].fr === cards[+c.dataset.m].fr) {
+      a.classList.add("got"); c.classList.add("got"); a.disabled = c.disabled = true;
+      chime(true); found++;
+      if (found === picks.length) setTimeout(() => {
+        confetti(70);
+        speak(["Bravo !", { en: SAY_EN.pairs }]);
+        const d = box.querySelector("#mdone"); d.hidden = false;
+        d.innerHTML = `<div class="pierre cheer" aria-hidden="true">🐰</div><h3>Bravo ! All pairs found!</h3>
+          <button class="btn white" id="mAgain"><span class="e" aria-hidden="true">🔁</span> Play again</button>`;
+        d.querySelector("#mAgain").onclick = () => runMatch(box, l);
+      }, 700);
+    } else {
+      busy = true;
+      setTimeout(() => {
+        [a, c].forEach(x => { x.classList.remove("up"); x.setAttribute("aria-label", `Card ${+x.dataset.m + 1}, face down`); });
+        busy = false;
+      }, 1300);
+    }
+  });
 }
 
 /* ---------- Quiz ---------- */
@@ -878,7 +1033,7 @@ function quizIntro(box, id, pool, count, cert) {
   box.innerHTML = `<div class="result">
       <div class="pierre" aria-hidden="true">🐰</div>
       <h3>Ready to play?</h3>
-      <p>${count} questions. Pierre says a word, you tap its picture.</p>
+      <p>${count} questions. Pierre says a word, you tap its picture.<br><button class="hear-hint inline" data-en="${SAY_EN.ready}" aria-label="Pierre reads this out loud"><span aria-hidden="true">🐰🔊</span></button></p>
       <button class="btn big green" id="startQuiz"><span class="e" aria-hidden="true">▶️</span> Let's go!</button></div>`;
   box.querySelector("#startQuiz").onclick = () => runQuiz(box, id, pool, count, cert);
 }
@@ -896,10 +1051,11 @@ function runQuiz(box, id, pool, count, cert) {
     box.innerHTML = `
       <div class="quiz-top">
         <span class="qcount">Question ${q + 1} of ${count}</span>
-        <span class="progress" aria-hidden="true">${qs.map((_, i) => `<i class="${i < results.length ? (results[i] ? "ok" : "no") : i === q ? "now" : ""}">${i < results.length ? (results[i] ? "⭐" : "•") : ""}</i>`).join("")}</span>
+        <span class="progress" aria-hidden="true">${qs.map((_, i) => { const r = results[i]; return `<i class="${i < results.length ? (r === 1 ? "ok" : r ? "half" : "no") : i === q ? "now" : ""}">${i < results.length ? (r === 1 ? "⭐" : r ? "👍" : "•") : ""}</i>`; }).join("")}</span>
       </div>
       <div class="ask">
         <button class="btn round listen pulse" id="hear" aria-label="Hear the word again">🔊</button>
+        <span class="buddy" id="buddy" aria-hidden="true">🐰</span>
         <div><h3>Which one is it?</h3><span class="reveal" id="reveal" ${canSpeak ? "hidden" : ""}>${cur.ans.fr}</span>
         ${canSpeak ? '<button class="chip" id="showWord">👀 Show the word</button>' : ""}</div>
       </div>
@@ -915,23 +1071,43 @@ function runQuiz(box, id, pool, count, cert) {
     say();
   }
 
+  let tries = 0;
+  function buddy(mood) {
+    const b = box.querySelector("#buddy"); if (!b) return;
+    b.className = "buddy"; void b.offsetWidth; b.classList.add(mood);
+  }
   function answer(i) {
     const cur = qs[q];
     const ok = cur.opts[i].fr === cur.ans.fr;
-    results.push(ok);
+    if (!ok && tries === 0) {
+      /* First miss: grey out that picture and let the child try once more */
+      tries = 1;
+      const b = box.querySelectorAll(".opt")[i];
+      b.disabled = true; b.classList.add("wrong", "tried");
+      const fb = box.querySelector("#fb");
+      fb.className = "feedback no";
+      fb.innerHTML = `<span class="msg"><span class="e" aria-hidden="true">🤔</span><span>Essaie encore ! Try again!<small>Listen once more and pick another picture.</small></span></span>`;
+      chime(false); buddy("think");
+      speak(["Essaie encore !", cur.ans.speak || cur.ans.fr], null, 380);
+      return;
+    }
+    const pts = ok ? (tries ? 0.5 : 1) : 0;
+    tries = 0;
+    results.push(pts);
+    buddy(ok ? "cheer" : "think");
     box.querySelectorAll(".opt").forEach((b, j) => {
-      b.disabled = true;
+      b.disabled = true; b.classList.remove("tried");
       if (cur.opts[j].fr === cur.ans.fr) b.classList.add("right");
       else if (j === i) b.classList.add("wrong");
     });
     box.querySelector("#reveal").hidden = false;
     const sw = box.querySelector("#showWord"); if (sw) sw.hidden = true;
     const dot = box.querySelectorAll(".progress i")[q];
-    if (dot) { dot.className = ok ? "ok" : "no"; dot.textContent = ok ? "⭐" : "•"; }
+    if (dot) { dot.className = pts === 1 ? "ok" : pts ? "half" : "no"; dot.textContent = pts === 1 ? "⭐" : pts ? "👍" : "•"; }
     const fb = box.querySelector("#fb");
     fb.className = "feedback " + (ok ? "ok" : "no");
     fb.innerHTML = `<span class="msg">${ok
-        ? `<span class="e" aria-hidden="true">🎉</span><span>Bravo !<small>That's right!</small></span>`
+        ? `<span class="e" aria-hidden="true">🎉</span><span>Bravo !<small>${pts === 1 ? "That's right!" : "You got it on your second try!"}</small></span>`
         : `<span class="e" aria-hidden="true">💪</span><span>Presque ! Almost!<small>It was “${cur.ans.fr}”, ${cur.ans.en}.</small></span>`}</span>
       <button class="btn big" id="next">${q + 1 < count ? "Next →" : "⭐ See my stars"}</button>`;
     chime(ok);
@@ -942,10 +1118,12 @@ function runQuiz(box, id, pool, count, cert) {
 
   function finish() {
     const right = results.filter(Boolean).length;
-    const ratio = right / count;
+    const score = results.reduce((a, b) => a + b, 0);
+    const ratio = score / count;
     const stars = ratio === 1 ? 3 : ratio >= .6 ? 2 : right > 0 ? 1 : 0;
+    const newSticker = stars > 0 && !loadStars()[id];
     saveStars(id, stars);
-    const passed = cert && right >= 6;
+    const passed = cert && score >= 6;
     const msg = stars === 3 ? "Parfait ! Perfect!" : stars === 2 ? "Très bien ! Very good!" : "Bon effort ! Good try!";
     const idx = ORDER.findIndex(x => x.id === id);
     const nextL = !cert && ORDER[idx + 1];
@@ -954,6 +1132,7 @@ function runQuiz(box, id, pool, count, cert) {
       ${starsHTML(stars)}
       <h3>${msg}</h3>
       <p>You got ${right} of ${count} right.</p>
+      ${newSticker ? `<div class="newsticker"><span class="stk" aria-hidden="true">${STICKERS[id]}</span><span>New sticker!<small>It's in your album on the home page.</small></span></div>` : ""}
       <div class="btns">
         <button class="btn white" id="again"><span class="e" aria-hidden="true">🔁</span> Play again</button>
         ${nextL ? `<a class="btn" href="#${nextL.id}" style="--c:${nextL.tone};--ci:#fff"><span class="e" aria-hidden="true">${nextL.icon}</span> Next: ${nextL.title}</a>` : ""}
@@ -971,9 +1150,9 @@ function runQuiz(box, id, pool, count, cert) {
       <label for="certInput">Type your name</label>
       <input id="certInput" maxlength="30" placeholder="Je m'appelle…" autocomplete="off">
       <div><button class="btn white" id="printCert"><span class="e" aria-hidden="true">🖨️</span> Print it</button></div>
-    </div>` : cert ? `<p class="hint" style="text-align:center">Get 6 of 8 to earn your certificate. Essaie encore ! (Try again!)</p>` : ""}`;
+    </div>` : cert ? `<p class="hint" style="text-align:center">Get 6 of 8 to earn your certificate (a second-try answer counts as half). Essaie encore ! (Try again!)</p>` : ""}`;
     if (stars >= 2 || passed) confetti(passed ? 140 : 80);
-    speak(msg.split("!")[0] + " !");
+    speak(newSticker ? [msg.split("!")[0] + " !", { en: SAY_EN.sticker }] : msg.split("!")[0] + " !");
     box.querySelector("#again").onclick = () => runQuiz(box, id, pool, count, cert);
     const ci = box.querySelector("#certInput");
     if (ci) ci.oninput = () => { box.querySelector("#certName").textContent = ci.value.trim() || "…"; };
