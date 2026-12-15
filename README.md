@@ -4,7 +4,7 @@ Learning modules for adults and children.
 
 ## Modules
 
-- **Petit Français** (`french-kids/`): an interactive French course for kids aged 6 to 9. Open `french-kids/petit-francais.html`. Every word has pre-recorded audio in two voices (`audio/` girl, `audio/boy/` boy). `make_audio.py` regenerates the clips with Kokoro.
+- **Petit Français** (`french-kids/`): an interactive French course for kids aged 6 to 9. Open `french-kids/petit-francais.html`. Every word has pre-recorded audio in two voices (`audio/` girl, `audio/boy/` boy). The French clips use the free Piper UPMC voices (Jessica for the girl, Pierre for the boy); `make_audio_piper.py` regenerates them. `make_audio_google.py` can remake them with Google Cloud voices given an API key, and `make_audio.py` is the older Kokoro version.
 
 The site is static: no build step. The root `index.html` opens the French module.
 
