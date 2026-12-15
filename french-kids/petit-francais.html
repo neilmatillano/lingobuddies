@@ -232,6 +232,21 @@ a { color: inherit; }
 .line .fr { font-size: 1.35rem; }
 .line .en { color: var(--muted); font-weight: 700; font-size: .95rem; }
 .playall { margin-top: 16px; }
+.sing-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
+.sing-btn.playing { --c: var(--miss); }
+.sing-btn .stop, .sing-btn.playing .go { display: none; }
+.sing-btn.playing .stop { display: inline-flex; }
+.sing-btn .go, .sing-btn .stop { align-items: center; gap: 10px; }
+.sing-btn .go { display: inline-flex; }
+.speed { display: flex; gap: 8px; }
+.speed .chip { margin-top: 0; background: var(--soft); color: var(--ink); box-shadow: none; }
+.speed .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.sing-how { margin: 0 0 12px; color: var(--muted); font-weight: 700; }
+.syl { display: inline-block; border-radius: 10px; transition: transform .12s, background .12s, color .12s; }
+.syl.on { padding-inline: 3px; margin-inline: -3px; background: var(--sun); color: #23305e; transform: translateY(-4px) scale(1.12); }
+.syl.clap { position: relative; }
+.syl.clap::after { content: "👏"; position: absolute; left: 50%; top: -1.3em; transform: translateX(-50%); font-size: .8em; }
+.line.singing { border-color: var(--good); }
 
 /* Quiz */
 .quiz { padding: 22px; }
@@ -479,11 +494,11 @@ const LESSONS = [
     ],
     phrases: [{ fr: "Comme ci, comme ça", en: "So-so" }],
     tip: "The French <b>j</b> in <i>je</i> sounds like the <b>s</b> in “treasure”.",
-    song: { tune: "Sing it to the tune of Frère Jacques. Children echo each line.", lines: [
-      { fr: "Bonjour, bonjour", en: "Hello, hello" },
-      { fr: "Ça va bien ? Ça va bien ?", en: "Are you well? Are you well?" },
-      { fr: "Merci, merci", en: "Thank you, thank you" },
-      { fr: "Au revoir ! Au revoir !", en: "Goodbye! Goodbye!" }
+    song: { tune: "Sing it to the tune of Frère Jacques. Children echo each line.", bpm: 104, key: 2, lines: [
+      { fr: "Bonjour, bonjour", m: "Bon-:C4 jour,:D4 bon-:E4 jour:C4", en: "Hello, hello" },
+      { fr: "Ça va bien ? Ça va bien ?", m: "Ça:E4 va:F4 bien ?:G4/2 Ça:E4 va:F4 bien ?:G4/2", en: "Are you well? Are you well?" },
+      { fr: "Merci, merci", m: "Mer-:G4/.5,A4/.5 ci,:G4/.5,F4/.5 mer-:E4 ci:C4", en: "Thank you, thank you" },
+      { fr: "Au revoir ! Au revoir !", m: "Au:C4 re-:G3 voir !:C4/2 Au:C4 re-:G3 voir !:C4/2", en: "Goodbye! Goodbye!" }
     ]},
     games: [
       "<b>Puppet hello:</b> Pierre le Lapin greets each child, who answers “Bonjour, je m'appelle…”.",
@@ -509,12 +524,12 @@ const LESSONS = [
     ],
     phrases: [{ fr: "J'ai sept ans", en: "I am seven years old" }, { fr: "Tu as quel âge ?", en: "How old are you?" }],
     tip: "<i>Deux</i> and <i>neuf</i> use a sound English doesn't have: round your lips as if to say “oo”, then say “uh”.",
-    song: { tune: "A traditional French counting rhyme. Clap on every number.", lines: [
-      { fr: "Un, deux, trois", en: "One, two, three" },
-      { fr: "Nous irons au bois", en: "We'll go to the woods" },
-      { fr: "Quatre, cinq, six", en: "Four, five, six" },
-      { fr: "Cueillir des cerises", en: "To pick cherries" },
-      { fr: "Sept, huit, neuf, dix !", en: "Seven, eight, nine, ten!" }
+    song: { tune: "A traditional French counting rhyme. Clap on every number.", bpm: 108, key: 2, lines: [
+      { fr: "Un, deux, trois", m: "Un,:C4* deux,:C4* trois:C4/2*", en: "One, two, three" },
+      { fr: "Nous irons au bois", m: "Nous:C4 i-:E4 rons:D4 au:D4 bois:C4/4", en: "We'll go to the woods" },
+      { fr: "Quatre, cinq, six", m: "Qua-:D4/.5* tre,:D4/.5 cinq,:D4* six:D4/2*", en: "Four, five, six" },
+      { fr: "Cueillir des cerises", m: "Cueil-:E4 lir:E4 des:F4 ce-:G4 ri-:E4 ses:C4/3", en: "To pick cherries" },
+      { fr: "Sept, huit, neuf, dix !", m: "Sept,:E4* huit,:F4* neuf,:G4* dix !:C5/3*", en: "Seven, eight, nine, ten!" }
     ]},
     games: [
       "<b>Jump and count:</b> call a number; children jump that many times, counting aloud.",
@@ -538,11 +553,11 @@ const LESSONS = [
     ],
     phrases: [{ fr: "J'aime le bleu", en: "I like blue" }, { fr: "Touche le rouge !", en: "Touch the red!" }],
     tip: "The <b>r</b> in <i>rouge</i> and <i>vert</i> comes from the back of your throat, like a gentle gargle.",
-    song: { tune: "Sing it to the tune of Twinkle, Twinkle, Little Star.", lines: [
-      { fr: "Rouge, bleu, jaune et vert", en: "Red, blue, yellow and green" },
-      { fr: "Orange, rose, noir, blanc", en: "Orange, pink, black, white" },
-      { fr: "Ce sont les couleurs", en: "These are the colours" },
-      { fr: "Que j'aime tant !", en: "That I love so much!" }
+    song: { tune: "Sing it to the tune of Twinkle, Twinkle, Little Star.", bpm: 100, key: 2, lines: [
+      { fr: "Rouge, bleu, jaune et vert", m: "Rou-:C4 ge,:C4 bleu,:G4 jau-:G4 ne:A4 et:A4 vert:G4/2", en: "Red, blue, yellow and green" },
+      { fr: "Orange, rose, noir, blanc", m: "O-:F4 ran-:F4 ge,:E4 ro-:E4 se,:D4 noir,:D4 blanc:C4/2", en: "Orange, pink, black, white" },
+      { fr: "Ce sont les couleurs", m: "Ce:G4 sont:G4 les:F4/2 cou-:E4 leurs:D4/2", en: "These are the colours" },
+      { fr: "Que j'aime tant !", m: "Que:E4 j'ai-:D4 me:D4 tant !:C4/3", en: "That I love so much!" }
     ]},
     games: [
       "<b>Touche le rouge !</b> Children run to touch something of that colour.",
@@ -566,11 +581,11 @@ const LESSONS = [
     ],
     phrases: [{ fr: "Voici ma maman", en: "This is my mum" }, { fr: "Voici mon frère", en: "This is my brother" }, { fr: "ma tante", en: "my aunt" }, { fr: "mon oncle", en: "my uncle" }],
     tip: "Use <b>mon</b> for boy words (<i>mon frère</i>) and <b>ma</b> for girl words (<i>ma sœur</i>). In <i>famille</i>, the <b>ille</b> sounds like a soft “ee-yuh”.",
-    song: { tune: "Sing it slowly to the tune of Frère Jacques. Hold up a finger for each person.", lines: [
-      { fr: "Voici maman, voici papa", en: "Here's mum, here's dad" },
-      { fr: "Mon frère, ma sœur", en: "My brother, my sister" },
-      { fr: "Mamie et papi", en: "Granny and grandpa" },
-      { fr: "Toute ma famille !", en: "My whole family!" }
+    song: { tune: "Sing it slowly to the tune of Frère Jacques. Hold up a finger for each person.", bpm: 88, key: 2, lines: [
+      { fr: "Voici maman, voici papa", m: "Voi-:C4 ci:D4 ma-:E4 man,:C4 voi-:C4 ci:D4 pa-:E4 pa:C4", en: "Here's mum, here's dad" },
+      { fr: "Mon frère, ma sœur", m: "Mon:E4 frè-:F4 re,:G4/2 ma:E4 sœur:F4,G4/2", en: "My brother, my sister" },
+      { fr: "Mamie et papi", m: "Ma-:G4/.5 mie:A4/.5,G4/.5 et:F4/.5 pa-:E4 pi:C4", en: "Granny and grandpa" },
+      { fr: "Toute ma famille !", m: "Tou-:C4 te:G3 ma:C4/2 fa-:C4 mil-:G3 le !:C4/2", en: "My whole family!" }
     ]},
     games: [
       "<b>Finger family:</b> each finger is a family member; wiggle it as you name it.",
@@ -595,11 +610,11 @@ const LESSONS = [
     ],
     phrases: [{ fr: "Le chat est noir", en: "The cat is black" }, { fr: "Le cochon est rose", en: "The pig is pink" }],
     tip: "In French, <b>ch</b> always sounds like “sh”, so <i>chat</i> sounds like “sha”. French animals make different sounds too: a duck says <i>coin coin</i>!",
-    song: { tune: "Sing it to the tune of Old MacDonald. Add one animal per verse.", lines: [
-      { fr: "Dans la ferme, il y a…", en: "On the farm there is…" },
-      { fr: "une vache ! Meuh, meuh !", en: "a cow! Moo, moo!" },
-      { fr: "un canard ! Coin coin !", en: "a duck! Quack quack!" },
-      { fr: "un cochon ! Groin groin !", en: "a pig! Oink oink!" }
+    song: { tune: "Sing it to the tune of Old MacDonald. Add one animal per verse.", bpm: 112, key: 2, lines: [
+      { fr: "Dans la ferme, il y a…", m: "Dans:C4 la:C4 fer-:C4 me,:G3 il:A3 y:A3 a…:G3/2", en: "On the farm there is…" },
+      { fr: "une vache ! Meuh, meuh !", m: "u-:E4 ne:E4 va-:D4 che !:D4 Meuh,:G3 meuh !:C4/2", en: "a cow! Moo, moo!" },
+      { fr: "un canard ! Coin coin !", m: "un:G3 ca-:G3 nard !:C4 Coin:C4 coin !:C4/2", en: "a duck! Quack quack!" },
+      { fr: "un cochon ! Groin groin !", m: "un:E4 co-:E4 chon !:D4 Groin:D4 groin !:C4/3", en: "a pig! Oink oink!" }
     ]},
     games: [
       "<b>Animal sounds quiz:</b> make a French animal sound; children shout the animal.",
@@ -640,6 +655,7 @@ player.preload = "auto";
 let queue = [], playingEl = null, speakTimer = 0;
 function stopAudio() {
   clearTimeout(speakTimer);
+  stopSong();
   queue = []; try { player.pause(); } catch (e) {}
   if (hasTTS) try { speechSynthesis.cancel(); } catch (e) {}
   if (playingEl) { playingEl.classList.remove("playing"); playingEl = null; }
@@ -658,6 +674,7 @@ function ttsFallback(text, done, en) {
 function playNext() {
   if (!queue.length) { if (playingEl) playingEl.classList.remove("playing"); playingEl = null; return; }
   const item = queue.shift();
+  if (typeof item === "function") { item(); return; }  /* e.g. start the tune once a line has been said */
   const en = typeof item === "object", text = en ? item.en : item;
   let finished = false;
   const done = () => { if (finished) return; finished = true; playNext(); };
@@ -699,6 +716,120 @@ function chime(ok) {
       o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.3);
     });
   } catch (e) {}
+}
+
+/* ---------- Songs: the tune is played in the browser and each syllable lights up as it is sung ----------
+   A line's melody (m) is "syllable:notes" tokens. A syllable ending in "-" joins the next one into a word.
+   Notes are C4, F#4 etc. with "/beats" (default 1); "G4/.5,A4/.5" sings one syllable over two notes;
+   a trailing "*" adds a clap. Lines are padded to whole bars of 4 beats, and each bar gets a simple
+   bass and chord (C, F or G, whichever fits the tune best) so it sounds like music, not a ring tone. */
+const NOTE_I = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function noteFreq(n, key) {
+  const m = /^([A-G])(#|b)?(\d)$/.exec(n);
+  const midi = 12 * (+m[3] + 1) + NOTE_I[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + (key || 0);
+  return { midi, f: 440 * Math.pow(2, (midi - 69) / 12) };
+}
+function parseMelody(m) {
+  /* a syllable may hold a space ("bien ?"), so cut each token at its ":note" */
+  return [...m.matchAll(/(.+?):([A-G][#b]?\d[^ ]*)(?: |$)/g)].map(([, syl, specRaw]) => {
+    let spec = specRaw; const clap = spec.endsWith("*"); if (clap) spec = spec.slice(0, -1);
+    const notes = spec.split(",").map(x => { const [n, b] = x.split("/"); return { n, beats: b ? +b : 1 }; });
+    return { syl, joins: syl.endsWith("-"), text: syl.replace(/-$/, ""), notes, clap, beats: notes.reduce((a, x) => a + x.beats, 0) };
+  });
+}
+/* The French line as syllable spans, so karaoke can light them one by one */
+function sylHTML(ln) {
+  if (!ln.m) return ln.fr;
+  return parseMelody(ln.m).map((t, i) => `<span class="syl" data-s="${i}">${t.text}</span>${t.joins ? "" : " "}`).join("").trim();
+}
+let songSlow = (() => { try { return localStorage.getItem("pf-slow") !== "0"; } catch (e) { return true; } })();
+let songTimers = [], songNodes = [], songOn = false;
+function stopSong() {
+  songOn = false;
+  songTimers.forEach(clearTimeout); songTimers = [];
+  const now = actx ? actx.currentTime : 0;
+  songNodes.forEach(({ o, g }) => { try { g.gain.cancelScheduledValues(now); g.gain.setTargetAtTime(0.0001, now, 0.03); o.stop(now + 0.15); } catch (e) {} });
+  songNodes = [];
+  document.querySelectorAll(".syl.on, .syl.clap").forEach(x => x.classList.remove("on", "clap"));
+  document.querySelectorAll(".line.singing").forEach(x => x.classList.remove("singing", "playing"));
+  document.querySelectorAll(".sing-btn.playing").forEach(x => x.classList.remove("playing"));
+}
+function audioCtx() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    return actx;
+  } catch (e) { return null; }
+}
+/* A soft music-box / xylophone note */
+function tone(ac, f, t, dur, vol, type) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type || "triangle"; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(vol * 0.45, t + Math.min(0.25, dur * 0.5));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.25);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.3);
+  songNodes.push({ o, g });
+}
+function clapAt(ac, t) {
+  const len = Math.floor(ac.sampleRate * 0.12), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) { const k = i / ac.sampleRate; d[i] = (Math.random() * 2 - 1) * (Math.exp(-k * 60) + 0.6 * Math.exp(-Math.max(0, k - 0.012) * 70) * (k > 0.012 ? 1 : 0)); }
+  const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = buf; bp.type = "bandpass"; bp.frequency.value = 1400; bp.Q.value = 0.9; g.gain.value = 0.5;
+  src.connect(bp); bp.connect(g); g.connect(ac.destination); src.start(t);
+  songNodes.push({ o: src, g });
+}
+const CHORDS = { C: [0, 4, 7], F: [5, 9, 0], G: [7, 11, 2] };
+function chordFor(pcs) {  /* pcs: [pitch class, beats] sung in the bar */
+  let best = "C", score = -1;
+  for (const [name, tones] of Object.entries(CHORDS)) {
+    const s = pcs.reduce((a, [pc, b]) => a + (tones.includes(pc) ? b : 0), 0) + (name === "C" ? 0.01 : 0);
+    if (s > score) { score = s; best = name; }
+  }
+  return best;
+}
+/* Plays lines one after another. Returns false if the browser can't make sound. */
+function singLines(song, idxs, root, slow, onEnd) {
+  const ac = audioCtx(); if (!ac) return false;
+  stopSong(); songOn = true;
+  const spb = 60 / song.bpm * (slow ? 1.4 : 1), key = song.key || 0;
+  const start = ac.currentTime + 0.15, t0 = performance.now() + 150;
+  const at = (sec, fn) => songTimers.push(setTimeout(fn, Math.max(0, t0 + sec * 1000 - performance.now())));
+  let beat = 0;
+  /* two soft count-in ticks so everyone knows when to start */
+  for (let i = 0; i < 2; i++) tone(ac, 1568, start + i * spb, 0.05, 0.05, "sine");
+  beat = 2;
+  idxs.forEach(li => {
+    const ln = song.lines[li], toks = parseMelody(ln.m), el = root.querySelector(`.line[data-l="${li}"]`);
+    const lineStart = beat, len = Math.ceil(toks.reduce((a, t) => a + t.beats, 0) / 4) * 4;
+    at(lineStart * spb, () => { root.querySelectorAll(".line.singing").forEach(x => x.classList.remove("singing", "playing")); if (el) { el.classList.add("singing", "playing"); if (idxs.length > 1) el.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } });
+    const bars = [];
+    toks.forEach((t, si) => {
+      const sylStart = beat;
+      t.notes.forEach(n => {
+        const { f, midi } = noteFreq(n.n, key), bar = Math.floor((beat - lineStart) / 4);
+        (bars[bar] = bars[bar] || []).push([((midi % 12) - key % 12 + 12) % 12, n.beats]);
+        tone(ac, f, start + beat * spb, n.beats * spb * 0.9, 0.2);
+        tone(ac, f * 2, start + beat * spb, n.beats * spb * 0.5, 0.035, "sine");
+        beat += n.beats;
+      });
+      if (t.clap) clapAt(ac, start + sylStart * spb);
+      const syl = el && el.querySelector(`.syl[data-s="${si}"]`);
+      if (syl) {
+        at(sylStart * spb, () => { syl.classList.add("on"); if (t.clap) syl.classList.add("clap"); });
+        at((sylStart + t.beats) * spb - 0.04, () => syl.classList.remove("on", "clap"));
+      }
+    });
+    for (let b = 0; b < len / 4; b++) {  /* bass on beat 1, soft chord on beat 3 */
+      const ch = CHORDS[chordFor(bars[b] || [[0, 1]])], tb = start + (lineStart + b * 4) * spb;
+      tone(ac, 65.41 * Math.pow(2, (ch[0] + key) / 12), tb, spb * 1.6, 0.16, "sine");
+      ch.forEach(pc => tone(ac, 261.63 * Math.pow(2, (pc + key) / 12), tb + 2 * spb, spb * 1.5, 0.028, "sine"));
+    }
+    beat = lineStart + len;
+  });
+  at(beat * spb, () => { stopSong(); if (onEnd) onEnd(); });
+  return true;
 }
 
 /* Confetti burst */
@@ -925,14 +1056,37 @@ function renderLesson(l) {
         <div class="card song">
           ${hintHTML(SAY_EN.song)}
           <p class="tune"><span class="e" aria-hidden="true">🎶</span><span>${l.song.tune}</span></p>
-          <div class="lyrics">
-            ${l.song.lines.map((ln, i) => `<button class="line" data-l="${i}"><span class="fr">${ln.fr}</span><span class="en">${ln.en}</span><span class="spk" aria-hidden="true">🔊</span></button>`).join("")}
+          <div class="sing-row">
+            <button class="btn green big sing-btn" id="singAll"><span class="go"><span class="e" aria-hidden="true">🎤</span> Sing along</span><span class="stop"><span class="e" aria-hidden="true">⏹️</span> Stop</span></button>
+            <div class="speed" role="group" aria-label="Song speed">
+              <button class="chip" data-speed="slow" aria-pressed="${songSlow}"><span aria-hidden="true">🐢</span> Slow</button>
+              <button class="chip" data-speed="normal" aria-pressed="${!songSlow}"><span aria-hidden="true">🐇</span> Normal</button>
+            </div>
           </div>
-          <div class="next-row playall"><button class="btn white" id="playAll"><span class="e" aria-hidden="true">▶️</span> Hear every line</button></div>
+          <p class="sing-how">Tap a line: hear it said, then sing it back to the music.</p>
+          <div class="lyrics">
+            ${l.song.lines.map((ln, i) => `<button class="line" data-l="${i}"><span class="fr">${sylHTML(ln)}</span><span class="en">${ln.en}</span><span class="spk" aria-hidden="true">🔊</span></button>`).join("")}
+          </div>
+          <div class="next-row playall"><button class="btn white" id="playAll"><span class="e" aria-hidden="true">▶️</span> Say every line</button></div>
         </div>`,
       bind: body => {
-        body.querySelectorAll("[data-l]").forEach(b => b.onclick = () => speak(l.song.lines[+b.dataset.l].fr, b));
-        body.querySelector("#playAll").onclick = e => speak(l.song.lines.map(x => x.fr), e.currentTarget);
+        const song = l.song;
+        body.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
+          const i = +b.dataset.l; audioCtx();  /* unlock sound inside the tap, for iPhone */
+          speak([song.lines[i].fr, () => singLines(song, [i], body, songSlow)], b);
+        });
+        body.querySelector("#playAll").onclick = e => speak(song.lines.map(x => x.fr), e.currentTarget);
+        const singBtn = body.querySelector("#singAll");
+        singBtn.onclick = () => {
+          if (songOn) return stopAudio();
+          stopAudio();
+          if (singLines(song, song.lines.map((_, i) => i), body, songSlow)) singBtn.classList.add("playing");
+        };
+        body.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => {
+          songSlow = b.dataset.speed === "slow";
+          try { localStorage.setItem("pf-slow", songSlow ? "1" : "0"); } catch (e) {}
+          body.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", String((x.dataset.speed === "slow") === songSlow)));
+        });
       }
     },
     match: {
