@@ -137,6 +137,9 @@ a { color: inherit; }
 .total { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 1.15rem;
   background: var(--soft); border-radius: 999px; padding: 6px 16px; margin-left: 4px; }
 .lessons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.unit-title { font-size: 1.6rem; margin: 30px 4px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.unit-title:first-of-type { margin-top: 6px; }
+.unit-n { background: var(--sun); color: #2b2300; border-radius: 999px; padding: 4px 16px; box-shadow: 0 4px 0 #d9a800; }
 .tile { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
   padding: 22px 14px 18px; text-decoration: none; min-width: 0; border: 4px solid transparent;
   transition: transform .15s; }
@@ -200,6 +203,7 @@ a { color: inherit; }
 .numpic .digit { font-family: var(--display); font-size: 54px; font-weight: 700; line-height: 1; color: var(--tone); }
 .dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 72px; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--tone); display: block; }
+.dots i.ten { width: 68px; border-radius: 5px; }
 .fr { font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.2; overflow-wrap: anywhere; }
 .say { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .say b { color: var(--ink); }
@@ -622,16 +626,179 @@ const LESSONS = [
       "<b>Colour my animal:</b> draw an animal and say its colour: “Le cochon est rose”."
     ],
     checks: ["Show an animal card: the child names it (5 of 8 is a pass).", "Say <i>coin coin</i>: the child says <i>le canard</i>.", "The child makes one sentence with an animal and a colour."]
+  },
+  {
+    id: "corps", unit: 2, n: 6, title: "Mon corps", en: "My body", icon: "🙆", tone: "#d9480f",
+    goal: "Name 8 parts of your body and follow “touche ton…” commands.",
+    words: [
+      { fr: "la tête", say: "la <b>TET</b>", en: "head", pic: "🙂" },
+      { fr: "les épaules", say: "lay-zay-<b>POHL</b>", en: "shoulders", pic: "🤷" },
+      { fr: "les genoux", say: "lay zhuh-<b>NOO</b>", en: "knees", pic: "🦵" },
+      { fr: "les pieds", say: "lay pee-<b>AY</b>", en: "feet", pic: "🦶" },
+      { fr: "les yeux", say: "lay-<b>ZYUH</b>", en: "eyes", pic: "👀" },
+      { fr: "les oreilles", say: "lay-zo-<b>RAY</b>", en: "ears", pic: "👂" },
+      { fr: "la bouche", say: "la <b>BOOSH</b>", en: "mouth", pic: "👄" },
+      { fr: "le nez", say: "luh <b>NAY</b>", en: "nose", pic: "👃" }
+    ],
+    phrases: [{ fr: "Touche ton nez !", en: "Touch your nose!" }, { fr: "J'ai deux yeux", en: "I have two eyes" }, { fr: "J'ai mal à la tête", en: "My head hurts" }],
+    tip: "In <i>les yeux</i> and <i>les oreilles</i>, the <b>s</b> of <i>les</i> joins the next word with a “z” sound: “lay-zyuh”, “lay-zo-ray”. The <b>z</b> in <i>nez</i> is silent.",
+    song: { tune: "Sing it to the tune of Head, Shoulders, Knees and Toes. Touch each part as you sing it, faster and faster!", bpm: 112, key: 0, lines: [
+      { fr: "Tête, épaules, genoux, pieds", m: "Tê-:G4/.5 te,:A4/.5 é-:G4/.5 pau-:F4/.5 les,:E4/.5 ge-:F4/.5 noux,:G4/.5 pieds:G4/.5", en: "Head, shoulders, knees, feet" },
+      { fr: "Genoux, pieds, genoux, pieds", m: "Ge-:D4/.5 noux,:E4/.5 pieds,:F4 ge-:E4/.5 noux,:F4/.5 pieds:G4", en: "Knees, feet, knees, feet" },
+      { fr: "Les yeux, les oreilles, la bouche et le nez", m: "Les:G4/.5 yeux,:A4/.5 les:G4/.5 o-:F4/.5 reil-:E4/.5 les,:F4/.5 la:G4/.5 bou-:G4/.5 che:C5/.5 et:B4/.5 le:A4/.5 nez:G4/2.5", en: "Eyes, ears, mouth and nose" },
+      { fr: "Tête, épaules, genoux, pieds !", m: "Tê-:C4/.5 te,:D4/.5 é-:E4/.5 pau-:F4/.5 les,:G4/.5 ge-:G4/.5 noux,:D4 pieds !:C4/2", en: "Head, shoulders, knees, feet!" }
+    ]},
+    games: [
+      "<b>Touche ton… :</b> call “Touche ton nez !”, “Touche tes pieds !”; children touch the part. Speed up as they get it.",
+      "<b>Monster drawing:</b> roll a die for how many eyes, ears and feet; children draw the monster and count in French: “trois yeux !”.",
+      "<b>Doctor game:</b> a teddy says “J'ai mal à la tête”; the child puts a plaster on the right part."
+    ],
+    checks: ["Point to your nose: the child says <i>le nez</i>.", "Say “Touche tes genoux”: the child touches their knees (6 of 8 parts is a pass).", "The child sings the first line of the song with actions."]
+  },
+  {
+    id: "miam", unit: 2, n: 7, title: "Miam miam !", en: "Food", icon: "🍎", tone: "#c2255c",
+    goal: "Name 8 foods and drinks, and ask for one politely.",
+    words: [
+      { fr: "la pomme", say: "la <b>POM</b>", en: "apple", pic: "🍎" },
+      { fr: "la banane", say: "la ba-<b>NAN</b>", en: "banana", pic: "🍌" },
+      { fr: "le pain", say: "luh <b>PA(N)</b>", en: "bread", pic: "🥖" },
+      { fr: "le fromage", say: "luh fro-<b>MAZH</b>", en: "cheese", pic: "🧀" },
+      { fr: "le lait", say: "luh <b>LAY</b>", en: "milk", pic: "🥛" },
+      { fr: "l'eau", say: "<b>LOH</b>", en: "water", pic: "💧" },
+      { fr: "le gâteau", say: "luh ga-<b>TOH</b>", en: "cake", pic: "🎂" },
+      { fr: "la glace", say: "la <b>GLASS</b>", en: "ice cream", pic: "🍦" }
+    ],
+    phrases: [{ fr: "J'ai faim !", en: "I'm hungry!" }, { fr: "Je voudrais une pomme, s'il te plaît", en: "I'd like an apple, please" }, { fr: "C'est bon !", en: "It's yummy!" }, { fr: "J'aime le fromage", en: "I like cheese" }],
+    tip: "<i>S'il te plaît</i> (please) sounds like “seel tuh PLAY”. In <i>pain</i> the <b>ain</b> is a nasal sound: say “a” through your nose, and don't say the n.",
+    song: { tune: "Sing it to the tune of Au clair de la lune. Rub your tummy on “miam miam”!", bpm: 100, key: 2, lines: [
+      { fr: "Du pain, du fromage", m: "Du:C4 pain,:C4 du:C4 fro-:D4 ma-:E4/2 ge,:D4/2", en: "Some bread, some cheese" },
+      { fr: "Un gâteau, du lait", m: "Un:C4 gâ-:E4 teau,:D4 du:D4 lait:C4/4", en: "A cake, some milk" },
+      { fr: "J'aime la banane", m: "J'ai-:D4 me:D4 la:D4 ba-:D4 na-:A3/2 ne:A3/2", en: "I like bananas" },
+      { fr: "Miam miam, que c'est bon !", m: "Miam:C4 miam,:E4 que:D4 c'est:D4 bon !:C4/4", en: "Yum yum, it's so good!" }
+    ]},
+    games: [
+      "<b>Café game:</b> set up a toy café. Children order: “Je voudrais du pain, s'il te plaît”, then say <i>merci</i>.",
+      "<b>Miam or beurk?</b> Show a food card; children say “Miam !” (yum) or “Beurk !” (yuck) and “J'aime…”.",
+      "<b>Shopping basket:</b> call out three foods; a child fetches the cards in the right order."
+    ],
+    checks: ["Show a food card: the child names it (5 of 8 is a pass).", "The child asks for a food with “Je voudrais…, s'il te plaît”.", "Say <i>le lait</i>: the child points to milk, not water."]
+  },
+  {
+    id: "habits", unit: 2, n: 8, title: "Les vêtements", en: "Clothes", icon: "👕", tone: "#0b7285",
+    goal: "Name 8 clothes and say what you are putting on.",
+    words: [
+      { fr: "le t-shirt", say: "luh tee-<b>SHURT</b>", en: "T-shirt", pic: "👕" },
+      { fr: "le pantalon", say: "luh pa(n)-ta-<b>LO(N)</b>", en: "trousers", pic: "👖" },
+      { fr: "la robe", say: "la <b>ROB</b>", en: "dress", pic: "👗" },
+      { fr: "les chaussures", say: "lay shoh-<b>SOOR</b>", en: "shoes", pic: "👟" },
+      { fr: "les chaussettes", say: "lay shoh-<b>SET</b>", en: "socks", pic: "🧦" },
+      { fr: "le chapeau", say: "luh sha-<b>POH</b>", en: "hat", pic: "👒" },
+      { fr: "le manteau", say: "luh ma(n)-<b>TOH</b>", en: "coat", pic: "🧥" },
+      { fr: "l'écharpe", say: "lay-<b>SHARP</b>", en: "scarf", pic: "🧣" }
+    ],
+    phrases: [{ fr: "Je mets mon manteau", en: "I put on my coat" }, { fr: "Mon t-shirt est bleu", en: "My T-shirt is blue" }, { fr: "Habille-toi !", en: "Get dressed!" }],
+    tip: "<i>Chaussures</i> and <i>chaussettes</i> sound alike: listen for the end. Shoes end in “-SOOR”, socks end in “-SET”. Colours come <b>after</b> the thing: <i>un chapeau rouge</i>.",
+    song: { tune: "Sing it to the tune of London Bridge. Pretend to put on each piece of clothing.", bpm: 108, key: 0, lines: [
+      { fr: "Je mets mon joli chapeau", m: "Je:G4/1.5 mets:A4/.5 mon:G4 jo-:F4 li:E4 cha-:F4 peau:G4/2", en: "I put on my pretty hat" },
+      { fr: "Mon chapeau, mon chapeau", m: "Mon:D4 cha-:E4 peau,:F4/2 mon:E4 cha-:F4 peau:G4/2", en: "My hat, my hat" },
+      { fr: "Je mets mon manteau tout chaud", m: "Je:G4/1.5 mets:A4/.5 mon:G4 man-:F4 teau:E4 tout:F4 chaud:G4/2", en: "I put on my warm coat" },
+      { fr: "Car il fait froid !", m: "Car:D4/2 il:G4/2 fait:E4 froid !:C4/3", en: "Because it's cold!" }
+    ]},
+    games: [
+      "<b>Dress the teddy:</b> pass clothes from a box; the child names each one before putting it on the teddy.",
+      "<b>Fashion show:</b> each child walks the catwalk while the others say “Un t-shirt rouge ! Un pantalon bleu !”.",
+      "<b>What's in the suitcase?</b> Pack a small bag in secret; children feel inside and guess in French."
+    ],
+    checks: ["Point to your own clothes: the child names three of them.", "Say <i>les chaussettes</i>: the child points to socks, not shoes.", "The child says one item with a colour: “Mon t-shirt est vert”."]
+  },
+  {
+    id: "meteo", unit: 2, n: 9, title: "La météo", en: "Weather", icon: "🌦️", tone: "#1971c2",
+    goal: "Say what the weather is like today.",
+    words: [
+      { fr: "Il fait beau", say: "eel fay <b>BOH</b>", en: "It's sunny", pic: "☀️" },
+      { fr: "Il pleut", say: "eel <b>PLUH</b>", en: "It's raining", pic: "🌧️" },
+      { fr: "Il neige", say: "eel <b>NEZH</b>", en: "It's snowing", pic: "❄️" },
+      { fr: "Il y a du vent", say: "eel ya doo <b>VA(N)</b>", en: "It's windy", pic: "🌬️" },
+      { fr: "Il fait chaud", say: "eel fay <b>SHOH</b>", en: "It's hot", pic: "🥵" },
+      { fr: "Il fait froid", say: "eel fay <b>FRWAH</b>", en: "It's cold", pic: "🥶" },
+      { fr: "le nuage", say: "luh noo-<b>AZH</b>", en: "cloud", pic: "☁️" },
+      { fr: "l'arc-en-ciel", say: "lar-ka(n)-see-<b>EL</b>", en: "rainbow", pic: "🌈" }
+    ],
+    phrases: [{ fr: "Quel temps fait-il ?", en: "What's the weather like?" }, { fr: "Aujourd'hui, il fait beau", en: "Today it's sunny" }],
+    tip: "Most weather sentences start with <b>il fait</b> (it makes): <i>il fait beau, il fait chaud, il fait froid</i>. Rain and snow are different: just <i>il pleut</i>, <i>il neige</i>.",
+    song: { tune: "Sing it to the tune of Mary Had a Little Lamb. Look out of the window first!", bpm: 104, key: 2, lines: [
+      { fr: "Quel temps fait-il aujourd'hui ?", m: "Quel:E4 temps:D4 fait-:C4 il:D4 au-:E4 jour-:E4 d'hui ?:E4/2", en: "What's the weather today?" },
+      { fr: "Il fait beau, il fait beau", m: "Il:D4 fait:D4 beau,:D4/2 il:E4 fait:G4 beau:G4/2", en: "It's sunny, it's sunny" },
+      { fr: "Il pleut, il neige, il fait froid", m: "Il:E4/.5 pleut,:E4/.5 il:D4 nei-:C4 ge,:D4 il:E4 fait:E4 froid:E4/2", en: "It's raining, snowing, cold" },
+      { fr: "Et le soleil revient !", m: "Et:E4 le:D4 so-:D4 leil:E4 re-:D4 vient !:C4/3", en: "And the sun comes back!" }
+    ]},
+    games: [
+      "<b>Weather window:</b> every morning a child looks outside and says “Aujourd'hui, il…”.",
+      "<b>Weather actions:</b> call a weather; children act it out (shiver for <i>froid</i>, fan for <i>chaud</i>, umbrella for <i>il pleut</i>).",
+      "<b>Weather chart:</b> draw a week chart and stick a weather picture on each day."
+    ],
+    checks: ["Ask “Quel temps fait-il ?”: the child answers about today.", "Act out shivering: the child says <i>il fait froid</i>.", "Show a weather card: the child names it (5 of 8 is a pass)."]
+  },
+  {
+    id: "vingt", unit: 2, n: 10, title: "Jusqu'à vingt", en: "Numbers 11 to 20", icon: "🎯", tone: "#5f3dc4",
+    goal: "Count from 11 to 20 and say how many.",
+    words: [
+      { fr: "onze", say: "ohnz", en: "eleven", num: 11 },
+      { fr: "douze", say: "dooz", en: "twelve", num: 12 },
+      { fr: "treize", say: "trez", en: "thirteen", num: 13 },
+      { fr: "quatorze", say: "ka-<b>TORZ</b>", en: "fourteen", num: 14 },
+      { fr: "quinze", say: "kanz", en: "fifteen", num: 15 },
+      { fr: "seize", say: "sez", en: "sixteen", num: 16 },
+      { fr: "dix-sept", say: "deess-<b>SET</b>", en: "seventeen", num: 17 },
+      { fr: "dix-huit", say: "deez-<b>WEET</b>", en: "eighteen", num: 18 },
+      { fr: "dix-neuf", say: "deez-<b>NUHF</b>", en: "nineteen", num: 19 },
+      { fr: "vingt", say: "va(n)", en: "twenty", num: 20 }
+    ],
+    phrases: [{ fr: "Combien ?", en: "How many?" }, { fr: "Il y a douze œufs", en: "There are twelve eggs" }],
+    tip: "From 17 to 19, French says “ten-seven”, “ten-eight”, “ten-nine”: <i>dix-sept, dix-huit, dix-neuf</i>. The <b>t</b> at the end of <i>vingt</i> is silent.",
+    song: { tune: "A counting chant. Clap on every number, and jump on vingt!", bpm: 104, key: 2, lines: [
+      { fr: "Onze, douze, treize", m: "Onze,:C4* douze,:E4* treize:G4/2*", en: "Eleven, twelve, thirteen" },
+      { fr: "Quatorze, quinze, seize", m: "Qua-:A4/.5 torze,:A4/.5* quinze,:G4* seize:E4/2*", en: "Fourteen, fifteen, sixteen" },
+      { fr: "Dix-sept, dix-huit, dix-neuf", m: "Dix-:D4/.5 sept,:D4/.5* dix-:E4/.5 huit,:E4/.5* dix-:F4/.5 neuf,:F4/1.5*", en: "Seventeen, eighteen, nineteen" },
+      { fr: "Et vingt ! Hourra !", m: "Et:G4/.5 vingt !:C5/1.5* Hour-:G4 ra !:C5*", en: "And twenty! Hooray!" }
+    ]},
+    games: [
+      "<b>Count the class:</b> count children, chairs or crayons past ten in French.",
+      "<b>Number hopscotch:</b> chalk 11 to 20 on the ground; children hop and say each number.",
+      "<b>Bingo:</b> each child has a card with five numbers from 11 to 20; call numbers in French."
+    ],
+    checks: ["The child counts from 11 to 20 (11 to 15 is a pass for younger kids).", "Show 15 on the cards: the child says <i>quinze</i>.", "Ask “Combien ?” about a pile of 12 things: the child answers <i>douze</i>."],
+    note: "Revise 1 to 10 first (lesson 2). Children who know <i>dix</i> and <i>sept</i> already know <i>dix-sept</i>!"
   }
 ];
-const STICKERS = { bonjour: "🌈", nombres: "🚀", couleurs: "🦋", famille: "🍦", animaux: "🦖", fete: "👑" };
-const FETE = { id: "fete", title: "La fête !", en: "Review party", icon: "🎉", tone: "#d6336c" };
-const SIMON = [
-  { fr: "Simon dit : touche le rouge !", en: "Simon says: touch red!" },
-  { fr: "Simon dit : saute trois fois !", en: "Simon says: jump three times!" },
-  { fr: "Simon dit : fais le chat !", en: "Simon says: be a cat!" },
-  { fr: "Simon dit : dis bonjour à maman !", en: "Simon says: say hello to mum!" }
+const STICKERS = { bonjour: "🌈", nombres: "🚀", couleurs: "🦋", famille: "🍦", animaux: "🦖", fete: "👑",
+  corps: "🤸", miam: "🍓", habits: "🕶️", meteo: "⛄", vingt: "🏆", fete2: "🦄" };
+/* Each unit is five lessons and a review party with Simon dit and a big quiz for a certificate */
+const UNITS = [
+  { n: 1, title: "Unité 1", en: "First words",
+    fete: { id: "fete", unit: 1, title: "La fête !", en: "Review party", icon: "🎉", tone: "#d6336c",
+      learned: "greetings, numbers, colours, family and animals",
+      party: "<b>Treasure hunt:</b> hide picture cards from every lesson; each child finds one and says the word. Bonus point for a sentence like “Le chien est bleu !”.",
+      simon: [
+        { fr: "Simon dit : touche le rouge !", en: "Simon says: touch red!" },
+        { fr: "Simon dit : saute trois fois !", en: "Simon says: jump three times!" },
+        { fr: "Simon dit : fais le chat !", en: "Simon says: be a cat!" },
+        { fr: "Simon dit : dis bonjour à maman !", en: "Simon says: say hello to mum!" }
+      ] } },
+  { n: 2, title: "Unité 2", en: "My day",
+    fete: { id: "fete2", unit: 2, title: "Le pique-nique !", en: "Review picnic", icon: "🧺", tone: "#2b8a3e",
+      learned: "the body, food, clothes, the weather and numbers to 20",
+      party: "<b>Teddy bears' picnic:</b> dress a teddy for the weather, then share a pretend picnic. Each child asks for a food (“Je voudrais du gâteau, s'il te plaît”) and counts the plates past ten.",
+      simon: [
+        { fr: "Simon dit : touche ton nez !", en: "Simon says: touch your nose!" },
+        { fr: "Simon dit : montre tes pieds !", en: "Simon says: show your feet!" },
+        { fr: "Simon dit : mets ton chapeau !", en: "Simon says: put on your hat!" },
+        { fr: "Simon dit : il fait froid !", en: "Simon says: it's cold! (shiver)" },
+        { fr: "Simon dit : mange une banane !", en: "Simon says: eat a banana!" }
+      ] } }
 ];
+LESSONS.forEach(l => { l.unit = l.unit || 1; });
+const FETES = UNITS.map(u => u.fete);
 
 /* ---------- Storage (per-viewer stars, optional) ---------- */
 function loadStars() { try { return JSON.parse(localStorage.getItem("pf-stars") || "{}"); } catch (e) { return {}; } }
@@ -884,7 +1051,7 @@ document.querySelectorAll(".voice [data-voice]").forEach(b => b.addEventListener
 }));
 const EXTRA_CLIPS = ["Bonjour, je m'appelle Pierre !", "Bravo !", "Presque !", "Parfait !", "Très bien !", "Bon effort !", "Essaie encore !"];
 window.allClips = () => {
-  const t = [...EXTRA_CLIPS, ...SIMON.map(s => s.fr)];
+  const t = [...EXTRA_CLIPS, ...FETES.flatMap(f => f.simon.map(s => s.fr))];
   LESSONS.forEach(l => {
     l.words.forEach(w => { t.push(w.speak || w.fr); if (w.sound) t.push(w.sound); });
     l.phrases.forEach(p => t.push(p.fr));
@@ -914,11 +1081,12 @@ const $app = document.getElementById("app");
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function picHTML(w) {
   if (w.swatch) return `<div class="pic"><span class="swatch" style="background:${w.swatch}"></span></div>`;
-  if (w.num) return `<div class="pic numwrap"><div class="numpic"><span class="digit">${w.num}</span><span class="dots">${"<i></i>".repeat(w.num)}</span></div></div>`;
+  /* past ten, each full ten is one long bar so the dots still fit */
+  if (w.num) return `<div class="pic numwrap"><div class="numpic"><span class="digit">${w.num}</span><span class="dots">${w.num > 10 ? '<i class="ten"></i>'.repeat(Math.floor(w.num / 10)) + "<i></i>".repeat(w.num % 10) : "<i></i>".repeat(w.num)}</span></div></div>`;
   return `<div class="pic" aria-hidden="true">${w.pic}</div>`;
 }
 function starsHTML(n) { return `<span class="stars" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i => `<span${i <= n ? "" : ' class="off"'}>⭐</span>`).join("")}</span>`; }
-const ORDER = [...LESSONS, FETE];
+const ORDER = UNITS.flatMap(u => [...LESSONS.filter(l => l.unit === u.n), u.fete]);
 function bindTap(el, fn) {
   el.addEventListener("click", fn);
   el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(e); } });
@@ -939,8 +1107,10 @@ function renderHome() {
         <span class="total" aria-label="${total} of ${ORDER.length * 3} stars won">⭐ ${total} / ${ORDER.length * 3}</span>
       </div>
     </section>
+    ${UNITS.map(u => `
+    <h2 class="unit-title"><span class="unit-n">${u.title}</span> ${u.en}</h2>
     <div class="lessons">
-      ${ORDER.map(l => `
+      ${ORDER.filter(l => l.unit === u.n).map(l => `
         <a class="card tile${next && next.id === l.id ? " next" : ""}" href="#${l.id}" style="--tone:${l.tone}" aria-label="${l.n ? "Lesson " + l.n : "Finale"}: ${l.title} ${l.en}">
           ${next && next.id === l.id ? '<span class="go">Start here!</span>' : ""}
           <span class="num" aria-hidden="true">${l.n || "🎈"}</span>
@@ -949,7 +1119,7 @@ function renderHome() {
           <span class="en">${l.en}</span>
           ${starsHTML(stars[l.id] || 0)}
         </a>`).join("")}
-    </div>
+    </div>`).join("")}
     <section class="card album" aria-labelledby="albumTitle">
       <h2 id="albumTitle"><span aria-hidden="true">📒</span> Mon album · My stickers</h2>
       ${hintHTML(SAY_EN.album)}
@@ -1106,16 +1276,16 @@ function renderLesson(l) {
   }, notes);
 }
 
-function renderFete() {
-  const all = LESSONS.flatMap(l => l.words.map(w => ({ ...w, tone: l.tone, lesson: l.id })));
-  const l = FETE;
+function renderFete(l) {
+  const all = LESSONS.filter(x => x.unit === l.unit).flatMap(x => x.words.map(w => ({ ...w, tone: x.tone, lesson: x.id })));
+  const SIMON = l.simon;
   $app.innerHTML = headHTML(l, "Finale · Review party", "Show off everything you learned! Get 6 of 8 in the big quiz to earn your certificate.");
   const notes = `
     <details class="card notes">
       <summary><span aria-hidden="true">🧑‍🏫</span> Grown-up notes: running the party</summary>
       <ul>
         <li><b>Bonjour circle:</b> everyone greets Pierre and says their name and age.</li>
-        <li><b>Treasure hunt:</b> hide picture cards from every lesson; each child finds one and says the word. Bonus point for a sentence like “Le chien est bleu !”.</li>
+        <li>${l.party}</li>
         <li><b>Simon dit:</b> use the commands above, then make up your own.</li>
         <li><b>Finish</b> with the au revoir song and stickers.</li>
       </ul>
@@ -1137,7 +1307,7 @@ function renderFete() {
         <h2 class="panel-title">Le grand quiz · The big quiz</h2>
         ${hintHTML(SAY_EN.bigquiz)}
         <div class="card quiz" id="quiz" style="--tone:${l.tone}"></div>`,
-      bind: body => quizIntro(body.querySelector("#quiz"), "fete", all, 8, true)
+      bind: body => quizIntro(body.querySelector("#quiz"), l.id, all, 8, true)
     }
   }, notes);
 }
@@ -1280,7 +1450,7 @@ function runQuiz(box, id, pool, count, cert) {
     const passed = cert && score >= 6;
     const msg = stars === 3 ? "Parfait ! Perfect!" : stars === 2 ? "Très bien ! Very good!" : "Bon effort ! Good try!";
     const idx = ORDER.findIndex(x => x.id === id);
-    const nextL = !cert && ORDER[idx + 1];
+    const nextL = ORDER[idx + 1];  /* after a unit's party, this is the next unit's first lesson */
     box.innerHTML = `<div class="result">
       <div class="pierre" aria-hidden="true">🐰</div>
       ${starsHTML(stars)}
@@ -1296,10 +1466,10 @@ function runQuiz(box, id, pool, count, cert) {
     ${passed ? `<div class="cert">
       <div class="medal" aria-hidden="true">🏅</div>
       <span class="kicker">Certificat</span>
-      <h3>Petit Français</h3>
+      <h3>Petit Français${ORDER[idx].unit > 1 ? " · " + UNITS[ORDER[idx].unit - 1].title : ""}</h3>
       <p>This certificate is awarded to</p>
       <div class="who" id="certName">…</div>
-      <p>for learning greetings, numbers, colours, family and animals in French.<br>Pierre le Lapin dit : <b>Bravo !</b> 🐰</p>
+      <p>for learning ${ORDER[idx].learned} in French.<br>Pierre le Lapin dit : <b>Bravo !</b> 🐰</p>
       <p class="say">${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
       <label for="certInput">Type your name</label>
       <input id="certInput" maxlength="30" placeholder="Je m'appelle…" autocomplete="off">
@@ -1322,7 +1492,8 @@ function route() {
   const l = LESSONS.find(x => x.id === h);
   stopAudio();
   document.getElementById("confetti").innerHTML = "";
-  if (l) renderLesson(l); else if (h === "fete") renderFete(); else renderHome();
+  const f = FETES.find(x => x.id === h);
+  if (l) renderLesson(l); else if (f) renderFete(f); else renderHome();
   window.scrollTo(0, 0);
   updatePill();
 }
