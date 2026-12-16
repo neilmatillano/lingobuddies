@@ -39,6 +39,8 @@ def clip_id(t):  # same djb2-xor hash as clipId() in the page (French text is al
 html = open('petit-francais.html', encoding='utf-8').read()
 have = {f[:-4] for f in os.listdir('audio') if f.endswith('.mp3')}
 found = {m.replace('\\"', '"') for m in re.findall(r'"((?:[^"\\\n]|\\.)*)"', html)}
+# story lines mark lesson words as [shown text|index]; the clip is of the line without the marks
+found |= {re.sub(r'\[([^\]|]+)\|\d+\]', r'\1', t) for t in found}
 lines = sorted({clean(t) for t in found if clip_id(t) in have} | {clean(t) for t in a.only or []})
 if a.only: lines = [t for t in lines if t in map(clean, a.only)]
 print(f'{len(lines)} French lines')
