@@ -204,6 +204,11 @@ a { color: inherit; }
 .dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 72px; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--tone); display: block; }
 .dots i.ten { width: 68px; border-radius: 5px; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 160px; max-width: 100%; }
+.week i { font-style: normal; font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1; padding: 12px 0; border-radius: 8px;
+  text-align: center; background: color-mix(in srgb, var(--tone, #1864ab) 14%, transparent); color: var(--muted); }
+.week i.on { background: var(--tone, #1864ab); color: #fff; transform: scale(1.18); }
+.week.all i.on { transform: none; }
 .fr { font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.2; overflow-wrap: anywhere; }
 .say { font-size: .9rem; color: var(--muted); font-weight: 700; }
 .say b { color: var(--ink); }
@@ -769,10 +774,152 @@ const LESSONS = [
     ],
     checks: ["The child counts from 11 to 20 (11 to 15 is a pass for younger kids).", "Show 15 on the cards: the child says <i>quinze</i>.", "Ask “Combien ?” about a pile of 12 things: the child answers <i>douze</i>."],
     note: "Revise 1 to 10 first (lesson 2). Children who know <i>dix</i> and <i>sept</i> already know <i>dix-sept</i>!"
+  },
+  {
+    id: "ecole", unit: 3, n: 11, title: "À l'école", en: "At school", icon: "🎒", tone: "#e67700",
+    goal: "Name 8 things at school and follow classroom instructions.",
+    words: [
+      { fr: "le crayon", say: "luh kray-<b>YO(N)</b>", en: "pencil", pic: "✏️" },
+      { fr: "le stylo", say: "luh stee-<b>LOH</b>", en: "pen", pic: "🖊️" },
+      { fr: "le livre", say: "luh <b>LEEVR</b>", en: "book", pic: "📕" },
+      { fr: "le cahier", say: "luh ka-<b>YAY</b>", en: "exercise book", pic: "📓" },
+      { fr: "les ciseaux", say: "lay see-<b>ZOH</b>", en: "scissors", pic: "✂️" },
+      { fr: "la règle", say: "la <b>REGL</b>", en: "ruler", pic: "📏" },
+      { fr: "le sac", say: "luh <b>SAK</b>", en: "school bag", pic: "🎒" },
+      { fr: "la maîtresse", say: "la may-<b>TRESS</b>", en: "teacher", pic: "👩‍🏫" }
+    ],
+    phrases: [{ fr: "Lève la main !", en: "Put your hand up!" }, { fr: "Ouvre ton livre !", en: "Open your book!" }, { fr: "J'ai un crayon rouge", en: "I have a red pencil" }],
+    tip: "<i>Le maître</i> is a man teacher and <i>la maîtresse</i> a woman teacher. In <i>cahier</i> the <b>h</b> is silent: “ka-yay”.",
+    song: { tune: "Sing it to the tune of Frère Jacques. Hold up each thing as you sing it.", bpm: 104, key: 2, lines: [
+      { fr: "Mon crayon bleu, mon crayon bleu", m: "Mon:C4 cra-:D4 yon:E4 bleu,:C4 mon:C4 cra-:D4 yon:E4 bleu:C4", en: "My blue pencil, my blue pencil" },
+      { fr: "Mon livre, mon cahier", m: "Mon:E4 li-:F4 vre,:G4/2 mon:E4 ca-:F4 hier:G4/2", en: "My book, my exercise book" },
+      { fr: "Je mets tout dans mon sac et je pars à l'école", m: "Je:G4/.5 mets:A4/.5 tout:G4/.5 dans:F4/.5 mon:E4 sac:C4 et:G4/.5 je:A4/.5 pars:G4/.5 à:F4/.5 l'é-:E4 cole:C4", en: "I put it all in my bag and off I go to school" },
+      { fr: "On y va ! On y va !", m: "On:C4 y:G3 va !:C4/2 On:C4 y:G3 va !:C4/2", en: "Let's go! Let's go!" }
+    ]},
+    games: [
+      "<b>Teacher says:</b> the child is the teacher and gives orders: “Lève la main !”, “Ouvre ton livre !”.",
+      "<b>Pencil case check:</b> empty a pencil case; children name each thing as they put it back.",
+      "<b>Kim's game:</b> put six school things on a tray, hide one, and children say which one is missing."
+    ],
+    checks: ["Hold up a school thing: the child names it (5 of 8 is a pass).", "Say “Lève la main !”: the child puts a hand up.", "The child says what is in their bag: “J'ai un…”."]
+  },
+  {
+    id: "jouets", unit: 3, n: 12, title: "Les jouets", en: "Toys", icon: "🧸", tone: "#ae3ec9",
+    goal: "Name 8 toys and invite a friend to play.",
+    words: [
+      { fr: "le ballon", say: "luh ba-<b>LO(N)</b>", en: "ball", pic: "⚽" },
+      { fr: "le nounours", say: "luh noo-<b>NOORSS</b>", en: "teddy bear", pic: "🧸" },
+      { fr: "la poupée", say: "la poo-<b>PAY</b>", en: "doll", pic: "🪆" },
+      { fr: "le robot", say: "luh ro-<b>BOH</b>", en: "robot", pic: "🤖" },
+      { fr: "le cerf-volant", say: "luh sair-vo-<b>LAH(N)</b>", en: "kite", pic: "🪁" },
+      { fr: "les cubes", say: "lay <b>KOOB</b>", en: "building blocks", pic: "🧱" },
+      { fr: "le puzzle", say: "luh <b>PUHZL</b>", en: "jigsaw puzzle", pic: "🧩" },
+      { fr: "le jeu vidéo", say: "luh zhuh vee-day-<b>OH</b>", en: "video game", pic: "🎮" }
+    ],
+    phrases: [{ fr: "On joue ensemble ?", en: "Shall we play together?" }, { fr: "Je joue au ballon", en: "I play ball" }, { fr: "C'est à moi !", en: "It's my turn! / It's mine!" }, { fr: "C'est à toi !", en: "Your turn!" }],
+    tip: "<i>Nounours</i> is a cuddly word for <i>ours</i> (bear). In <i>robot</i> the <b>t</b> is silent: “ro-BOH”.",
+    song: { tune: "Sing it to the tune of Alouette, a traditional French song. Everyone shouts the echo lines!", bpm: 112, key: 2, lines: [
+      { fr: "Petit robot, gentil petit robot", m: "Pe-:C4 tit:D4 ro-:E4 bot,:E4/2 gen-:D4 til:C4 pe-:D4 tit:E4 ro-:C4 bot:G3/2", en: "Little robot, nice little robot" },
+      { fr: "Petit robot, je joue avec toi", m: "Pe-:C4 tit:D4 ro-:E4 bot,:E4/2 je:D4 joue:C4 a-:D4 vec:E4 toi:C4/3", en: "Little robot, I play with you" },
+      { fr: "Et le ballon ! Et le ballon !", m: "Et:G4 le:F4 bal-:E4 lon !:D4/2 Et:G4 le:F4 bal-:E4 lon !:D4/2", en: "And the ball! And the ball!" },
+      { fr: "Viens jouer avec moi !", m: "Viens:D4 jou-:C4 er:D4 a-:E4 vec:D4 moi !:C4/3", en: "Come and play with me!" }
+    ]},
+    games: [
+      "<b>Toy shop:</b> children “buy” toys by naming them in French; the shopkeeper says “Voilà !”.",
+      "<b>Feely bag:</b> hide a small toy in a bag; children feel it and guess: “C'est un robot !”.",
+      "<b>Take turns:</b> play any board game saying “C'est à moi !” and “C'est à toi !” on every turn."
+    ],
+    checks: ["Show a toy: the child names it (5 of 8 is a pass).", "The child invites someone: “On joue ensemble ?”.", "Say <i>le cerf-volant</i>: the child points to the kite."]
+  },
+  {
+    id: "maison", unit: 3, n: 13, title: "La maison", en: "My home", icon: "🏠", tone: "#2f9e44",
+    goal: "Name the rooms of a house and say where something is.",
+    words: [
+      { fr: "la maison", say: "la may-<b>ZO(N)</b>", en: "house", pic: "🏠" },
+      { fr: "la cuisine", say: "la kwee-<b>ZEEN</b>", en: "kitchen", pic: "🍳" },
+      { fr: "la chambre", say: "la <b>SHAH(N)BR</b>", en: "bedroom", pic: "🛏️" },
+      { fr: "la salle de bain", say: "la sal duh <b>BA(N)</b>", en: "bathroom", pic: "🛁" },
+      { fr: "le salon", say: "luh sa-<b>LO(N)</b>", en: "living room", pic: "🛋️" },
+      { fr: "le jardin", say: "luh zhar-<b>DA(N)</b>", en: "garden", pic: "🌳" },
+      { fr: "la porte", say: "la <b>PORT</b>", en: "door", pic: "🚪" },
+      { fr: "la fenêtre", say: "la fuh-<b>NETR</b>", en: "window", pic: "🪟" }
+    ],
+    phrases: [{ fr: "Où est le chat ?", en: "Where is the cat?" }, { fr: "Dans la cuisine", en: "In the kitchen" }, { fr: "J'habite dans une maison", en: "I live in a house" }, { fr: "J'habite dans un appartement", en: "I live in a flat" }],
+    tip: "<b>Dans</b> means “in”: <i>dans la chambre</i>, <i>dans le jardin</i>. The <b>s</b> of <i>dans</i> is silent.",
+    song: { tune: "Sing it to the tune of This Old Man. Point to each room on a drawing of a house.", bpm: 112, key: 2, lines: [
+      { fr: "Ma maison, ma maison", m: "Ma:G4 mai-:E4 son,:G4/2 ma:G4 mai-:E4 son:G4/2", en: "My house, my house" },
+      { fr: "Il y a la cuisine", m: "Il:A4 y:G4 a:F4 la:E4 cui-:D4 si-:E4 ne:F4/2", en: "There is the kitchen" },
+      { fr: "Une chambre, un salon", m: "U-:E4 ne:F4 cham-:G4 bre,:C4 un:C4/.5 sa-:C4/.5 lon:C4/3", en: "A bedroom, a living room" },
+      { fr: "Et un joli jardin !", m: "Et:G4 un:D4 jo-:F4 li:E4 jar-:D4 din !:C4/3", en: "And a pretty garden!" }
+    ]},
+    games: [
+      "<b>Où est le chat ?</b> Hide a toy cat in a room of a doll's house or a drawing; children ask and answer “Dans la cuisine !”.",
+      "<b>Draw my home:</b> children draw their home and label the rooms in French.",
+      "<b>Room actions:</b> call a room and children mime what you do there: cook, sleep, wash, play."
+    ],
+    checks: ["Point to a room on a drawing: the child names it (5 of 8 is a pass).", "Ask “Où est le chat ?”: the child answers “Dans le/la …”.", "Say <i>la fenêtre</i>: the child points to a window, not the door."],
+    note: "Homes differ. Offer <i>J'habite dans un appartement</i> (I live in a flat) too, and let children draw the home they live in."
+  },
+  {
+    id: "jours", unit: 3, n: 14, title: "Les jours", en: "Days of the week", icon: "📅", tone: "#1864ab",
+    goal: "Say the 7 days of the week in order and what day it is today.",
+    words: [
+      { fr: "lundi", say: "lu(n)-<b>DEE</b>", en: "Monday", day: 0 },
+      { fr: "mardi", say: "mar-<b>DEE</b>", en: "Tuesday", day: 1 },
+      { fr: "mercredi", say: "mair-kruh-<b>DEE</b>", en: "Wednesday", day: 2 },
+      { fr: "jeudi", say: "zhuh-<b>DEE</b>", en: "Thursday", day: 3 },
+      { fr: "vendredi", say: "va(n)-druh-<b>DEE</b>", en: "Friday", day: 4 },
+      { fr: "samedi", say: "sam-<b>DEE</b>", en: "Saturday", day: 5 },
+      { fr: "dimanche", say: "dee-<b>MAH(N)SH</b>", en: "Sunday", day: 6 },
+      { fr: "la semaine", say: "la suh-<b>MEN</b>", en: "week", day: -1 }
+    ],
+    phrases: [{ fr: "Aujourd'hui, c'est lundi", en: "Today is Monday" }, { fr: "On est quel jour ?", en: "What day is it?" }, { fr: "le week-end", en: "the weekend" }],
+    tip: "French days don't start with a capital letter: <i>lundi</i>, not <i>Lundi</i>. Almost every day ends in <b>-di</b>, which means “day”.",
+    song: { tune: "Sing it to the tune of Oh My Darling, Clementine. Point to each day on a calendar.", bpm: 100, key: 2, lines: [
+      { fr: "Lundi, mardi et mercredi", m: "Lun-:C4/.75 di,:C4/.25 mar-:C4 di:G3 et:E4/.75 mer-:E4/.25 cre-:E4 di,:C4", en: "Monday, Tuesday and Wednesday" },
+      { fr: "Jeudi, vendredi, samedi", m: "Jeu-:C4/.75 di,:E4/.25 ven-:G4 dre-:G4 di,:F4/.75 sa-:E4/.25 me-:D4 di:D4", en: "Thursday, Friday, Saturday" },
+      { fr: "Et dimanche, c'est le week-end", m: "Et:D4/.75 di-:E4/.25 man-:F4 che,:F4 c'est:E4/.75 le:D4/.25 week-:E4 end:C4", en: "And Sunday, it's the weekend" },
+      { fr: "Sept jours dans la semaine !", m: "Sept:C4 jours:E4 dans:D4 la:G3 se-:B3 mai-:D4 ne !:C4/2", en: "Seven days in the week!" }
+    ]},
+    games: [
+      "<b>Morning calendar:</b> each day a child says “Aujourd'hui, c'est …” and moves the marker.",
+      "<b>Days line-up:</b> give seven children a day card each; they stand in the right order and say their day.",
+      "<b>What's missing?</b> Say the days in order but skip one; children shout the missing day."
+    ],
+    checks: ["The child says the days in order (lundi to jeudi is a pass for younger kids).", "Ask “On est quel jour ?”: the child answers with today.", "Say <i>samedi</i>: the child points to Saturday on the week strip."],
+    note: "In France most young children have no school on Wednesday afternoon, so <i>mercredi</i> is a favourite day!"
+  },
+  {
+    id: "transports", unit: 3, n: 15, title: "En route !", en: "Transport", icon: "🚌", tone: "#c92a2a",
+    goal: "Name 8 ways to travel and say how you get to school.",
+    words: [
+      { fr: "la voiture", say: "la vwa-<b>TOOR</b>", en: "car", pic: "🚗" },
+      { fr: "le bus", say: "luh <b>BOOSS</b>", en: "bus", pic: "🚌" },
+      { fr: "le train", say: "luh <b>TRA(N)</b>", en: "train", pic: "🚆" },
+      { fr: "le vélo", say: "luh vay-<b>LOH</b>", en: "bike", pic: "🚲" },
+      { fr: "l'avion", say: "la-vee-<b>O(N)</b>", en: "plane", pic: "✈️" },
+      { fr: "le bateau", say: "luh ba-<b>TOH</b>", en: "boat", pic: "⛵" },
+      { fr: "la moto", say: "la mo-<b>TOH</b>", en: "motorbike", pic: "🏍️" },
+      { fr: "la fusée", say: "la foo-<b>ZAY</b>", en: "rocket", pic: "🚀" }
+    ],
+    phrases: [{ fr: "Je vais à l'école en bus", en: "I go to school by bus" }, { fr: "à pied", en: "on foot" }, { fr: "Vroum vroum !", en: "Vroom vroom!" }],
+    tip: "Say <b>en</b> for things you ride inside: <i>en bus, en voiture, en train</i>. Say <b>à</b> for walking and bikes: <i>à pied, à vélo</i>.",
+    song: { tune: "Sing it to the tune of Row, Row, Row Your Boat. Row your arms, then zoom!", bpm: 96, key: 2, lines: [
+      { fr: "Mon bateau sur l'eau va tout doucement", m: "Mon:C4 ba-:C4 teau:C4/.75 sur:D4/.25 l'eau:E4 va:E4/.75 tout:D4/.25 dou-:E4/.75 ce-:F4/.25 ment:G4/2", en: "My boat on the water goes very gently" },
+      { fr: "En voiture, en vélo, en bus et en train", m: "En:C5/.3333 voi-:C5/.3333 tu-:C5/.3333 re,:G4/.3333 en:G4/.3333 vé-:G4/.3333 lo,:E4/.3333 en:E4/.3333 bus:E4/.3333 et:C4/.3333 en:C4/.3333 train:C4/.3333", en: "By car, by bike, by bus and by train" },
+      { fr: "Vroum ! On est partis !", m: "Vroum !:G4/.75 On:F4/.25 est:E4/.75 par-:D4/.25 tis !:C4/2", en: "Vroom! We're off!" }
+    ]},
+    games: [
+      "<b>Traffic lights:</b> children “drive” round the room; call a vehicle and they change how they move (fly for <i>l'avion</i>, pedal for <i>le vélo</i>).",
+      "<b>How do you get to school?</b> Make a class chart: each child says “Je vais à l'école en …” or “à pied”.",
+      "<b>Sound guess:</b> make a vehicle noise; children name the vehicle in French."
+    ],
+    checks: ["Show a vehicle: the child names it (5 of 8 is a pass).", "Ask how they get to school: the child answers “en …” or “à pied”.", "Say <i>la fusée</i>: the child points to the rocket."]
   }
 ];
 const STICKERS = { bonjour: "🌈", nombres: "🚀", couleurs: "🦋", famille: "🍦", animaux: "🦖", fete: "👑",
-  corps: "🤸", miam: "🍓", habits: "🕶️", meteo: "⛄", vingt: "🏆", fete2: "🦄" };
+  corps: "🤸", miam: "🍓", habits: "🕶️", meteo: "⛄", vingt: "🏆", fete2: "🦄",
+  ecole: "🦉", jouets: "🪀", maison: "🏰", jours: "🌟", transports: "🛸", fete3: "🐉" };
 /* Each unit is five lessons and a review party with Simon dit and a big quiz for a certificate */
 const UNITS = [
   { n: 1, title: "Unité 1", en: "First words",
@@ -795,6 +942,17 @@ const UNITS = [
         { fr: "Simon dit : mets ton chapeau !", en: "Simon says: put on your hat!" },
         { fr: "Simon dit : il fait froid !", en: "Simon says: it's cold! (shiver)" },
         { fr: "Simon dit : mange une banane !", en: "Simon says: eat a banana!" }
+      ] } },
+  { n: 3, title: "Unité 3", en: "My world",
+    fete: { id: "fete3", unit: 3, title: "Le carnaval !", en: "Review carnival", icon: "🎭", tone: "#e8590c",
+      learned: "school things, toys, the home, the days of the week and transport",
+      party: "<b>Carnival parade:</b> children make a paper vehicle or mask, then parade round the “house”. At each room they say where they are (“Dans la cuisine !”), how they travel (“en bus !”) and today's day.",
+      simon: [
+        { fr: "Simon dit : lève la main !", en: "Simon says: put your hand up!" },
+        { fr: "Simon dit : ouvre la porte !", en: "Simon says: open the door!" },
+        { fr: "Simon dit : fais l'avion !", en: "Simon says: be a plane!" },
+        { fr: "Simon dit : joue au ballon !", en: "Simon says: play ball!" },
+        { fr: "Simon dit : dors dans ta chambre !", en: "Simon says: sleep in your bedroom!" }
       ] } }
 ];
 LESSONS.forEach(l => { l.unit = l.unit || 1; });
@@ -1080,6 +1238,7 @@ window.allEnClips = () => Object.values(SAY_EN).map(clean).map(x => ({ text: x, 
 const $app = document.getElementById("app");
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function picHTML(w) {
+  if (w.day !== undefined) return `<div class="pic"><span class="week${w.day < 0 ? " all" : ""}" aria-hidden="true">${["L", "M", "M", "J", "V", "S", "D"].map((d, i) => `<i${w.day < 0 || w.day === i ? ' class="on"' : ""}>${d}</i>`).join("")}</span></div>`;
   if (w.swatch) return `<div class="pic"><span class="swatch" style="background:${w.swatch}"></span></div>`;
   /* past ten, each full ten is one long bar so the dots still fit */
   if (w.num) return `<div class="pic numwrap"><div class="numpic"><span class="digit">${w.num}</span><span class="dots">${w.num > 10 ? '<i class="ten"></i>'.repeat(Math.floor(w.num / 10)) + "<i></i>".repeat(w.num % 10) : "<i></i>".repeat(w.num)}</span></div></div>`;
