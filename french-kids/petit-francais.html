@@ -44,6 +44,7 @@
     --ink: #f1f3ff; --muted: #b7bfe3; --card: #1f2a52; --soft: #2a3666;
     --accent: #ff8f5a; --accent-ink: #1a1230; --good: #5be08f; --good-bg: #173d2b;
     --miss: #ffa070; --miss-bg: #432616; --lift: rgba(0, 0, 0, .45);
+    --art-halo: drop-shadow(0 0 1.6px rgba(255, 255, 255, .75)) drop-shadow(0 0 3px rgba(255, 255, 255, .25));
     color-scheme: dark;
   }
 }
@@ -52,6 +53,7 @@
   --ink: #f1f3ff; --muted: #b7bfe3; --card: #1f2a52; --soft: #2a3666;
   --accent: #ff8f5a; --accent-ink: #1a1230; --good: #5be08f; --good-bg: #173d2b;
   --miss: #ffa070; --miss-bg: #432616; --lift: rgba(0, 0, 0, .45);
+  --art-halo: drop-shadow(0 0 1.6px rgba(255, 255, 255, .75)) drop-shadow(0 0 3px rgba(255, 255, 255, .25));
   color-scheme: dark;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -120,6 +122,27 @@ a { color: inherit; }
 .card { background: var(--card); border-radius: 28px; box-shadow: 0 6px 0 rgba(0,0,0,.08), 0 12px 24px var(--lift); }
 .tint { background: var(--card); background: color-mix(in srgb, var(--tone, #7aa7ff) 16%, var(--card)); }
 
+/* Drawings from art.js: every picture is an inline SVG sized by font-size, so the emoji sizes above still apply */
+svg.art { width: 1em; height: 1em; display: inline-block; vertical-align: middle; overflow: visible; flex: none; filter: var(--art-halo, none); }
+.sb-scene.night svg.art { filter: drop-shadow(0 0 1.6px rgba(255, 255, 255, .75)); }
+svg.art.cast { width: 1.15em; height: 1.15em; }
+.emo { display: inline-block; }
+.art-br { flex-basis: 100%; height: 0; }
+.brand .logo svg.art { width: 46px; height: 46px; }
+.hear-hint svg.art { width: 1.25em; height: 1.25em; margin-right: 1px; }
+.mcard .back svg.art { width: 1.25em; height: 1.25em; }
+.pic svg.art { width: 1.3em; height: 1.3em; }
+.tile .bigicon svg.art, .lesson-head .bigicon svg.art { width: 1.2em; height: 1.2em; filter: drop-shadow(0 3px 0 rgba(0,0,0,.12)); }
+.slot .stk svg.art, .newsticker .stk svg.art { width: 1.2em; height: 1.2em; }
+.sb-scene { gap: 4px; }
+.sb-scene svg.art { width: 1.05em; height: 1.05em; }
+.sb-scene.night { background: radial-gradient(circle at 80% 20%, #4c5bb0, #232c66 70%); border-radius: 20px; padding: 8px 0; }
+.sb-scene.night .emo { filter: none; }
+.pierre svg.art.cast { width: 1.45em; height: 1.45em; }
+.buddy svg.art.cast { width: 1.3em; height: 1.3em; }
+.step .e svg.art { width: 1.2em; height: 1.2em; }
+.cert-cast { font-size: 80px; line-height: 1; margin-top: 6px; }
+.summary-icon svg.art, summary svg.art { width: 1.4em; height: 1.4em; }
 /* Pierre the rabbit */
 .pierre { font-size: 96px; line-height: 1; display: inline-block; transform-origin: 50% 100%; animation: hop 2.6s ease-in-out infinite; }
 @keyframes hop { 0%, 70%, 100% { transform: translateY(0) } 80% { transform: translateY(-16px) rotate(-6deg) } 90% { transform: translateY(0) scale(1.05, .95) } }
@@ -514,7 +537,7 @@ details.notes p { max-width: 72ch; }
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#" aria-label="Petit Français home">
-      <span class="logo" aria-hidden="true">🐰</span>
+      <span class="logo" id="logo" aria-hidden="true"></span>
       <span><b>Petit Français</b><small>French for kids · ages 6 to 9</small></span>
     </a>
     <div class="top-controls">
@@ -535,6 +558,7 @@ details.notes p { max-width: 72ch; }
 </div>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 
+<script src="art.js"></script>
 <script>
 const LESSONS = [
   {
@@ -625,7 +649,7 @@ const LESSONS = [
     checks: ["Hold up a colour card: the child names it (6 of 8 is a pass).", "Say <i>jaune</i>: the child points to yellow.", "The child says “J'aime le …” with their favourite colour."]
   },
   {
-    id: "famille", n: 4, title: "La famille", en: "Family", icon: "🏡", tone: "#1c8a4a",
+    id: "famille", n: 4, title: "La famille", en: "Family", icon: "👪", tone: "#1c8a4a",
     goal: "Name 8 family members and introduce someone.",
     words: [
       { fr: "maman", say: "ma-<b>MAH(N)</b>", en: "mum", pic: "👩" },
@@ -682,7 +706,7 @@ const LESSONS = [
     checks: ["Show an animal card: the child names it (5 of 8 is a pass).", "Say <i>coin coin</i>: the child says <i>le canard</i>.", "The child makes one sentence with an animal and a colour."]
   },
   {
-    id: "corps", unit: 2, n: 6, title: "Mon corps", en: "My body", icon: "🙆", tone: "#d9480f",
+    id: "corps", unit: 2, n: 6, title: "Mon corps", en: "My body", icon: "{pierre:cheer}", tone: "#d9480f",
     goal: "Name 8 parts of your body and follow “touche ton…” commands.",
     words: [
       { fr: "la tête", say: "la <b>TET</b>", en: "head", pic: "🙂" },
@@ -977,35 +1001,35 @@ const STICKERS = { bonjour: "🌈", nombres: "🚀", couleurs: "🦋", famille: 
    index, opts are the three words shown. */
 const STORIES = {
   bonjour: { title: "Pierre rencontre Lou", en: "Pierre meets Lou", pages: [
-    { pic: "☀️🐰", fr: "[Bonjour|0] ! [Je m'appelle|3] Pierre.", en: "Hello! My name is Pierre." },
-    { pic: "🐰❓🐈‍⬛", fr: "Pierre voit un chat. [Comment tu t'appelles ?|4]", en: "Pierre sees a cat. What's your name?" },
-    { pic: "🐈‍⬛👋", fr: "[Salut|1] ! [Je m'appelle|3] Lou.", en: "Hi! My name is Lou." },
-    { pic: "🐰🤔🐈‍⬛", fr: "[Ça va ?|5] Oui, [ça va bien|6], [merci|7] !", en: "How are you? Yes, I'm fine, thank you!" },
-    { pic: "🐰👋🐈‍⬛🌙", fr: "À demain, Lou ! [Au revoir|2] !", en: "See you tomorrow, Lou! Goodbye!" }
+    { pic: "☀️{pierre:wave}", fr: "[Bonjour|0] ! [Je m'appelle|3] Pierre.", en: "Hello! My name is Pierre." },
+    { pic: "{pierre:think}{lou}", fr: "Pierre voit un chat. [Comment tu t'appelles ?|4]", en: "Pierre sees a cat. What's your name?" },
+    { pic: "{lou:wave}", fr: "[Salut|1] ! [Je m'appelle|3] Lou.", en: "Hi! My name is Lou." },
+    { pic: "{pierre:cheer}{lou:cheer}", fr: "[Ça va ?|5] Oui, [ça va bien|6], [merci|7] !", en: "How are you? Yes, I'm fine, thank you!" },
+    { pic: "{pierre:wave}🌙{lou:wave}", fr: "À demain, Lou ! [Au revoir|2] !", en: "See you tomorrow, Lou! Goodbye!" }
   ], ask: "What does Pierre say at the end of the story?", answer: 2, opts: [2, 0, 7] },
   nombres: { title: "Les carottes de Pierre", en: "Pierre's carrots", pages: [
-    { pic: "🐰🧺", fr: "Pierre a un panier de carottes.", en: "Pierre has a basket of carrots." },
+    { pic: "{pierre:hold}🧺", fr: "Pierre a un panier de carottes.", en: "Pierre has a basket of carrots." },
     { pic: "🥕🥕🥕", fr: "[Un|0], [deux|1], [trois|2] carottes !", en: "One, two, three carrots!" },
     { pic: "🥕🥕🥕🥕🥕🥕🥕", fr: "[Quatre|3], [cinq|4], [six|5], [sept|6] carottes !", en: "Four, five, six, seven carrots!" },
     { pic: "🥕🥕🥕🥕🥕<br>🥕🥕🥕🥕🥕", fr: "[Huit|7], [neuf|8], [dix|9] ! Dix carottes !", en: "Eight, nine, ten! Ten carrots!" },
-    { pic: "🐰🥕🐈‍⬛", fr: "Pierre donne une carotte à Lou. Il reste [neuf|8] carottes.", en: "Pierre gives Lou a carrot. Nine carrots are left." }
+    { pic: "{pierre:hold}🥕{lou:yum}", fr: "Pierre donne une carotte à Lou. Il reste [neuf|8] carottes.", en: "Pierre gives Lou a carrot. Nine carrots are left." }
   ], ask: "How many carrots are left at the end?", answer: 8, opts: [8, 9, 2] },
   couleurs: { title: "La peinture de Lou", en: "Lou's painting", pages: [
-    { pic: "🐈‍⬛🎨", fr: "Lou fait une peinture.", en: "Lou is painting a picture." },
+    { pic: "{lou:hold}🎨", fr: "Lou fait une peinture.", en: "Lou is painting a picture." },
     { pic: "☀️", fr: "Le soleil est [jaune|2].", en: "The sun is yellow." },
     { pic: "🌳🍎", fr: "L'arbre est [vert|3]. La pomme est [rouge|0].", en: "The tree is green. The apple is red." },
-    { pic: "🐰🐈‍⬛", fr: "Pierre est [blanc|7]. Lou est [noir|6].", en: "Pierre is white. Lou is black." },
+    { pic: "{pierre:cheer}{lou:cheer}", fr: "Pierre est [blanc|7]. Lou est [noir|6].", en: "Pierre is white. Lou is black." },
     { pic: "🌤️💙", fr: "Et le ciel ? Le ciel est [bleu|1] ! J'aime le bleu !", en: "And the sky? The sky is blue! I love blue!" }
   ], ask: "What colour is the sun in Lou's painting?", answer: 2, opts: [2, 1, 0] },
   famille: { title: "La famille de Pierre", en: "Pierre's family", pages: [
-    { pic: "🐈‍⬛🏡", fr: "Lou va chez Pierre.", en: "Lou goes to Pierre's house." },
-    { pic: "👩🐰👨", fr: "Voici [maman|0] et [papa|1].", en: "Here are mum and dad." },
-    { pic: "👦👧", fr: "Voici [le frère|2] et [la sœur|3] de Pierre.", en: "Here are Pierre's brother and sister." },
-    { pic: "👶💤", fr: "Et voici [le bébé|4]. Chut ! Il dort.", en: "And here's the baby. Shh! He's asleep." },
-    { pic: "👵🎂👴", fr: "[Mamie|5] et [papi|6] font un gâteau. Quelle grande [famille|7] !", en: "Granny and grandpa are making a cake. What a big family!" }
+    { pic: "{lou:wave}🏡", fr: "Lou va chez Pierre.", en: "Lou goes to Pierre's house." },
+    { pic: "{maman:wave}{pierre}{papa:wave}", fr: "Voici [maman|0] et [papa|1].", en: "Here are mum and dad." },
+    { pic: "{frere:wave}{soeur:wave}", fr: "Voici [le frère|2] et [la sœur|3] de Pierre.", en: "Here are Pierre's brother and sister." },
+    { pic: "{bebe:sleep}", fr: "Et voici [le bébé|4]. Chut ! Il dort.", en: "And here's the baby. Shh! He's asleep." },
+    { pic: "{mamie:hold}🎂{papi:cheer}", fr: "[Mamie|5] et [papi|6] font un gâteau. Quelle grande [famille|7] !", en: "Granny and grandpa are making a cake. What a big family!" }
   ], ask: "Who is asleep?", answer: 4, opts: [4, 1, 5] },
   animaux: { title: "À la ferme", en: "On the farm", pages: [
-    { pic: "🐰🐈‍⬛🚜", fr: "Pierre et Lou vont à la ferme.", en: "Pierre and Lou go to the farm." },
+    { pic: "{pierre:wave}{lou:wave}🚜", fr: "Pierre et Lou vont à la ferme.", en: "Pierre and Lou go to the farm." },
     { pic: "🐮", fr: "[La vache|2] dit meuh !", en: "The cow says moo!" },
     { pic: "🐷🦆", fr: "[Le cochon|3] est rose. [Le canard|4] dit coin coin !", en: "The pig is pink. The duck says quack quack!" },
     { pic: "🐓🌅", fr: "[Le coq|5] chante : cocorico !", en: "The rooster sings: cock-a-doodle-doo!" },
@@ -1013,71 +1037,71 @@ const STORIES = {
   ], ask: "Which animal says meuh?", answer: 2, opts: [2, 5, 0] },
 
   corps: { title: "Le matin de Pierre", en: "Pierre's morning", pages: [
-    { pic: "☀️🛏️🐰", fr: "C'est le matin. Pierre se lève.", en: "It's morning. Pierre gets up." },
-    { pic: "🙆", fr: "Il touche [sa tête|0] et [ses épaules|1].", en: "He touches his head and his shoulders." },
+    { pic: "☀️🛏️{pierre:sleep}", fr: "C'est le matin. Pierre se lève.", en: "It's morning. Pierre gets up." },
+    { pic: "{pierre:cheer}", fr: "Il touche [sa tête|0] et [ses épaules|1].", en: "He touches his head and his shoulders." },
     { pic: "🦵🦶", fr: "Il touche [ses genoux|2] et [ses pieds|3].", en: "He touches his knees and his feet." },
     { pic: "👀👂", fr: "Il ouvre [les yeux|4]. Il bouge [les oreilles|5] !", en: "He opens his eyes. He wiggles his ears!" },
-    { pic: "👃🥕😋", fr: "[Son nez|7] sent une carotte. Il ouvre [la bouche|6] : miam !", en: "His nose smells a carrot. He opens his mouth: yum!" }
+    { pic: "{pierre:yum}🥕", fr: "[Son nez|7] sent une carotte. Il ouvre [la bouche|6] : miam !", en: "His nose smells a carrot. He opens his mouth: yum!" }
   ], ask: "What smells the carrot?", answer: 7, opts: [7, 3, 4] },
   miam: { title: "Le goûter", en: "Snack time", pages: [
-    { pic: "🐈‍⬛😋", fr: "Lou a faim !", en: "Lou is hungry!" },
+    { pic: "{lou:yum}", fr: "Lou a faim !", en: "Lou is hungry!" },
     { pic: "🥖🧀", fr: "Lou mange [du pain|2] et [du fromage|3].", en: "Lou eats bread and cheese." },
-    { pic: "🐰🍎🍌", fr: "Pierre mange [une pomme|0] et [une banane|1].", en: "Pierre eats an apple and a banana." },
+    { pic: "{pierre:yum}🍎🍌", fr: "Pierre mange [une pomme|0] et [une banane|1].", en: "Pierre eats an apple and a banana." },
     { pic: "🥛💧", fr: "Lou boit [du lait|4]. Pierre boit [de l'eau|5].", en: "Lou drinks milk. Pierre drinks water." },
     { pic: "🎂🍦", fr: "Et pour finir, [un gâteau|6] et [une glace|7] ! C'est bon !", en: "And to finish, a cake and an ice cream! Yummy!" }
   ], ask: "What does Lou drink?", answer: 4, opts: [4, 5, 7] },
   habits: { title: "Vite, habille-toi !", en: "Quick, get dressed!", pages: [
-    { pic: "🐰⏰🛝", fr: "Vite, Pierre ! On va au parc.", en: "Quick, Pierre! We're going to the park." },
+    { pic: "⏰{pierre:sleep}🛝", fr: "Vite, Pierre ! On va au parc.", en: "Quick, Pierre! We're going to the park." },
     { pic: "👕👖", fr: "Pierre met [son t-shirt|0] et [son pantalon|1].", en: "Pierre puts on his T-shirt and his trousers." },
     { pic: "🧦👟", fr: "Il met [ses chaussettes|4] et [ses chaussures|3].", en: "He puts on his socks and his shoes." },
-    { pic: "🐈‍⬛👗👒", fr: "Lou met [une robe|2] et [un chapeau|5].", en: "Lou puts on a dress and a hat." },
-    { pic: "🥶🧥🧣", fr: "Brr ! Il fait froid. [Le manteau|6] et [l'écharpe|7], s'il te plaît !", en: "Brr! It's cold. Coat and scarf, please!" }
+    { pic: "{lou:cheer}👗👒", fr: "Lou met [une robe|2] et [un chapeau|5].", en: "Lou puts on a dress and a hat." },
+    { pic: "{pierre:cold}🧥🧣", fr: "Brr ! Il fait froid. [Le manteau|6] et [l'écharpe|7], s'il te plaît !", en: "Brr! It's cold. Coat and scarf, please!" }
   ], ask: "What does Lou wear on her head?", answer: 5, opts: [5, 3, 4] },
   meteo: { title: "Quel temps !", en: "What weather!", pages: [
-    { pic: "☀️🐰🐈‍⬛", fr: "Le matin, [il fait beau|0].", en: "In the morning, it's sunny." },
+    { pic: "☀️{pierre:cheer}{lou:cheer}", fr: "Le matin, [il fait beau|0].", en: "In the morning, it's sunny." },
     { pic: "☁️☁️", fr: "Oh ! Un gros [nuage|6] arrive.", en: "Oh! A big cloud is coming." },
     { pic: "🌧️☂️", fr: "[Il pleut|1] ! Vite, le parapluie !", en: "It's raining! Quick, the umbrella!" },
     { pic: "🌬️🍂", fr: "Après, [il y a du vent|3].", en: "Then it's windy." },
     { pic: "🌈", fr: "Et puis, un [arc-en-ciel|7] ! C'est beau !", en: "And then, a rainbow! It's beautiful!" }
   ], ask: "What was the weather in the morning?", answer: 0, opts: [0, 1, 2] },
   vingt: { title: "Les étoiles", en: "The stars", pages: [
-    { pic: "🌙🐰🐈‍⬛", fr: "C'est la nuit. Pierre et Lou comptent les étoiles.", en: "It's night. Pierre and Lou count the stars." },
+    { pic: "🌙{pierre:think}{lou:think}", fr: "C'est la nuit. Pierre et Lou comptent les étoiles.", en: "It's night. Pierre and Lou count the stars." },
     { pic: "⭐⭐⭐", fr: "[Onze|0], [douze|1], [treize|2] étoiles !", en: "Eleven, twelve, thirteen stars!" },
     { pic: "⭐⭐⭐<br>⭐⭐⭐", fr: "[Quatorze|3], [quinze|4], [seize|5] étoiles !", en: "Fourteen, fifteen, sixteen stars!" },
     { pic: "✨⭐✨⭐✨", fr: "[Dix-sept|6], [dix-huit|7], [dix-neuf|8] étoiles !", en: "Seventeen, eighteen, nineteen stars!" },
-    { pic: "🌟😴", fr: "Et une grosse étoile : [vingt|9] ! Bonne nuit !", en: "And one big star: twenty! Good night!" }
+    { pic: "🌟{pierre:sleep}{lou:sleep}", fr: "Et une grosse étoile : [vingt|9] ! Bonne nuit !", en: "And one big star: twenty! Good night!" }
   ], ask: "How many stars do they count in the end?", answer: 9, opts: [9, 1, 4] },
 
   ecole: { title: "Le premier jour d'école", en: "The first day of school", pages: [
-    { pic: "🐰🎒🏫", fr: "Pierre va à l'école avec [son sac|6].", en: "Pierre goes to school with his school bag." },
-    { pic: "👩‍🏫👋", fr: "Voici [la maîtresse|7]. Bonjour, maîtresse !", en: "Here's the teacher. Hello, miss!" },
+    { pic: "{pierre:wave}🎒🏫", fr: "Pierre va à l'école avec [son sac|6].", en: "Pierre goes to school with his school bag." },
+    { pic: "{chouette}{pierre:wave}", fr: "Voici [la maîtresse|7]. Bonjour, maîtresse !", en: "Here's the teacher. Hello, miss!" },
     { pic: "📕📓", fr: "Ouvrez [le livre|2] et [le cahier|3] !", en: "Open the book and the exercise book!" },
     { pic: "✏️📏", fr: "Pierre dessine avec [un crayon|0] et [une règle|5].", en: "Pierre draws with a pencil and a ruler." },
-    { pic: "🐈‍⬛✂️⭐", fr: "Lou coupe une étoile avec [les ciseaux|4]. Bravo !", en: "Lou cuts out a star with the scissors. Well done!" }
+    { pic: "{lou:hold}✂️⭐", fr: "Lou coupe une étoile avec [les ciseaux|4]. Bravo !", en: "Lou cuts out a star with the scissors. Well done!" }
   ], ask: "What does Lou use to cut out the star?", answer: 4, opts: [4, 1, 5] },
   jouets: { title: "On joue ensemble ?", en: "Shall we play together?", pages: [
-    { pic: "🐰🧸", fr: "Pierre a [un nounours|1].", en: "Pierre has a teddy bear." },
-    { pic: "🐈‍⬛🤖", fr: "Lou a [un robot|3]. Bip bip !", en: "Lou has a robot. Beep beep!" },
+    { pic: "{pierre:hold}🧸", fr: "Pierre a [un nounours|1].", en: "Pierre has a teddy bear." },
+    { pic: "{lou:cheer}🤖", fr: "Lou a [un robot|3]. Bip bip !", en: "Lou has a robot. Beep beep!" },
     { pic: "🧱🧱🧱💥", fr: "Ils font une tour avec [les cubes|5]. Oh non, elle tombe !", en: "They build a tower with the blocks. Oh no, it falls down!" },
-    { pic: "⚽🐰🐈‍⬛", fr: "On joue [au ballon|0] ? Oui !", en: "Shall we play ball? Yes!" },
+    { pic: "{pierre:cheer}⚽{lou:cheer}", fr: "On joue [au ballon|0] ? Oui !", en: "Shall we play ball? Yes!" },
     { pic: "🪁☁️", fr: "Et maintenant, [le cerf-volant|4] vole très haut !", en: "And now the kite flies very high!" }
   ], ask: "Which toy does Lou have?", answer: 3, opts: [3, 2, 6] },
   maison: { title: "Où est Lou ?", en: "Where is Lou?", pages: [
-    { pic: "🐰🏠", fr: "Pierre cherche Lou dans [la maison|0].", en: "Pierre looks for Lou in the house." },
+    { pic: "{pierre:think}🏠", fr: "Pierre cherche Lou dans [la maison|0].", en: "Pierre looks for Lou in the house." },
     { pic: "🍳❓", fr: "Dans [la cuisine|1] ? Non !", en: "In the kitchen? No!" },
     { pic: "🛁❓", fr: "Dans [la salle de bain|3] ? Non !", en: "In the bathroom? No!" },
     { pic: "🛏️❓", fr: "Dans [la chambre|2] ? Non !", en: "In the bedroom? No!" },
-    { pic: "🌳🐈‍⬛", fr: "Ah ! Lou est dans [le jardin|5]. Coucou !", en: "Ah! Lou is in the garden. Peekaboo!" }
+    { pic: "🌳{lou:wave}{pierre:cheer}", fr: "Ah ! Lou est dans [le jardin|5]. Coucou !", en: "Ah! Lou is in the garden. Peekaboo!" }
   ], ask: "Where is Lou hiding?", answer: 5, opts: [5, 1, 2] },
   jours: { title: "La semaine de Pierre", en: "Pierre's week", pages: [
-    { pic: "🐰🏫", fr: "[Lundi|0], Pierre va à l'école.", en: "On Monday, Pierre goes to school." },
-    { pic: "🎤🛝", fr: "[Mardi|1], il chante. [Mercredi|2], il joue au parc.", en: "On Tuesday, he sings. On Wednesday, he plays in the park." },
+    { pic: "{pierre:wave}🏫", fr: "[Lundi|0], Pierre va à l'école.", en: "On Monday, Pierre goes to school." },
+    { pic: "{pierre:cheer}🎤🛝", fr: "[Mardi|1], il chante. [Mercredi|2], il joue au parc.", en: "On Tuesday, he sings. On Wednesday, he plays in the park." },
     { pic: "📖🎂", fr: "[Jeudi|3], il lit un livre. [Vendredi|4], il fait un gâteau.", en: "On Thursday, he reads a book. On Friday, he bakes a cake." },
-    { pic: "🐰👵", fr: "[Samedi|5], il va chez mamie.", en: "On Saturday, he goes to granny's house." },
-    { pic: "😴💤", fr: "[Dimanche|6], il dort. Quelle [semaine|7] !", en: "On Sunday, he sleeps. What a week!" }
+    { pic: "{pierre:wave}{mamie:wave}", fr: "[Samedi|5], il va chez mamie.", en: "On Saturday, he goes to granny's house." },
+    { pic: "{pierre:sleep}🛏️", fr: "[Dimanche|6], il dort. Quelle [semaine|7] !", en: "On Sunday, he sleeps. What a week!" }
   ], ask: "Which day does Pierre sleep?", answer: 6, opts: [6, 0, 3] },
   transports: { title: "Le grand voyage", en: "The big trip", pages: [
-    { pic: "🐰🐈‍⬛🧳", fr: "Pierre et Lou partent en voyage !", en: "Pierre and Lou are going on a trip!" },
+    { pic: "{pierre:cheer}{lou:cheer}🧳", fr: "Pierre et Lou partent en voyage !", en: "Pierre and Lou are going on a trip!" },
     { pic: "🚲🚌", fr: "D'abord, [le vélo|3]. Puis, [le bus|1].", en: "First, the bike. Then, the bus." },
     { pic: "🚆💨", fr: "Ensuite, [le train|2]. Tchou tchou !", en: "Next, the train. Choo choo!" },
     { pic: "⛵✈️", fr: "Puis [le bateau|5] et [l'avion|4] !", en: "Then the boat and the plane!" },
@@ -1186,7 +1210,7 @@ function speak(text, el, delay) {
 /* Pierre explains in English, for children who can't read the instructions yet. Clips live in audio/en/. */
 function sayEn(text, el) { return speak([{ en: text }], el); }
 function hintHTML(text, cls, spoken) {
-  return `<p class="hint${cls ? " " + cls : ""}"><button class="hear-hint" data-en="${(spoken || text).replace(/"/g, "&quot;")}" aria-label="Pierre reads this out loud"><span aria-hidden="true">🐰🔊</span></button><span>${text}</span></p>`;
+  return `<p class="hint${cls ? " " + cls : ""}"><button class="hear-hint" data-en="${(spoken || text).replace(/"/g, "&quot;")}" aria-label="Pierre reads this out loud"><span aria-hidden="true">${PIERRE_HEAD}🔊</span></button><span>${text}</span></p>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-en]"); if (b) sayEn(b.dataset.en, b); });
 
@@ -1414,8 +1438,12 @@ function picHTML(w) {
   if (w.swatch) return `<div class="pic"><span class="swatch" style="background:${w.swatch}"></span></div>`;
   /* past ten, each full ten is one long bar so the dots still fit */
   if (w.num) return `<div class="pic numwrap"><div class="numpic"><span class="digit">${w.num}</span><span class="dots">${w.num > 10 ? '<i class="ten"></i>'.repeat(Math.floor(w.num / 10)) + "<i></i>".repeat(w.num % 10) : "<i></i>".repeat(w.num)}</span></div></div>`;
-  return `<div class="pic" aria-hidden="true">${w.pic}</div>`;
+  return `<div class="pic" aria-hidden="true">${ART.html(w.pic)}</div>`;
 }
+/* Pierre's face alone, for small buttons and card backs */
+const PIERRE_HEAD = ART.html("{pierre}").replace('viewBox="0 0 100 100"', 'viewBox="22 2 56 70"');
+document.getElementById("logo").innerHTML = PIERRE_HEAD;
+const stickerHTML = id => ART.draw("st_" + id) || STICKERS[id];
 function starsHTML(n) { return `<span class="stars" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i => `<span${i <= n ? "" : ' class="off"'}>⭐</span>`).join("")}</span>`; }
 const ORDER = UNITS.flatMap(u => [...LESSONS.filter(l => l.unit === u.n), u.fete]);
 function bindTap(el, fn) {
@@ -1430,7 +1458,7 @@ function renderHome() {
   const next = ORDER.find(l => !stars[l.id]);
   $app.innerHTML = `
     <section class="card hero">
-      <div class="pierre" aria-hidden="true">🐰</div>
+      <div class="pierre" aria-hidden="true">${ART.html("{pierre:wave}")}</div>
       <div>
         <h1>Bonjour ! I'm Pierre.</h1>
         ${hintHTML("Pick a lesson. Tap the pictures to hear French, then play the games to win stars and stickers!", "hero-hint", SAY_EN.home)}
@@ -1445,7 +1473,7 @@ function renderHome() {
         <a class="card tile${next && next.id === l.id ? " next" : ""}" href="#${l.id}" style="--tone:${l.tone}" aria-label="${l.n ? "Lesson " + l.n : "Finale"}: ${l.title} ${l.en}">
           ${next && next.id === l.id ? '<span class="go">Start here!</span>' : ""}
           <span class="num" aria-hidden="true">${l.n || "🎈"}</span>
-          <span class="bigicon" aria-hidden="true">${l.icon}</span>
+          <span class="bigicon" aria-hidden="true">${ART.html(l.icon)}</span>
           <h2>${l.title}</h2>
           <span class="en">${l.en}</span>
           ${starsHTML(stars[l.id] || 0)}
@@ -1456,12 +1484,12 @@ function renderHome() {
       ${hintHTML(SAY_EN.album)}
       <div class="slots">
         ${ORDER.map(l => stars[l.id]
-          ? `<a class="slot won" href="#${l.id}" style="--tone:${l.tone}" aria-label="${l.title}: sticker won"><span class="stk" aria-hidden="true">${STICKERS[l.id]}</span><small>${l.title}</small></a>`
+          ? `<a class="slot won" href="#${l.id}" style="--tone:${l.tone}" aria-label="${l.title}: sticker won"><span class="stk" aria-hidden="true">${stickerHTML(l.id)}</span><small>${l.title}</small></a>`
           : `<a class="slot" href="#${l.id}" style="--tone:${l.tone}" aria-label="${l.title}: sticker not won yet"><span class="stk" aria-hidden="true">?</span><small>${l.title}</small></a>`).join("")}
       </div>
     </section>
     <details class="card notes grownups">
-      <summary><span aria-hidden="true">🧑‍🏫</span> For the grown-up</summary>
+      <summary><span aria-hidden="true">${ART.html("🧑‍🏫")}</span> For the grown-up</summary>
       <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, read the picture story, sing or play, take the quiz, then say au revoir. In each story Pierre the rabbit and his friend Lou the cat use the lesson's words; tap <b>Read to me</b> and Pierre reads every page in French, then in English (turn off <b>English too</b> once the child knows it). Afterwards, ask the child to tell the story back to you. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice. Tap 🐰🔊 next to any instruction and Pierre reads it aloud, so non-readers can play on their own. In the quiz a child who misses gets a second try; a first-try answer earns a full star point and a second-try answer half a point. Stars and stickers are saved on this device only.</p>
     </details>`;
   document.getElementById("pierreSays").onclick = e => speak("Bonjour, je m'appelle Pierre !", e.currentTarget);
@@ -1471,7 +1499,7 @@ function headHTML(l, kicker, goal) {
   const best = loadStars()[l.id] || 0;
   return `
     <section class="card lesson-head" style="--tone:${l.tone}">
-      <span class="bigicon" aria-hidden="true">${l.icon}</span>
+      <span class="bigicon" aria-hidden="true">${ART.html(l.icon)}</span>
       <div>
         <span class="kicker">${kicker}</span>
         <h1>${l.title}</h1>
@@ -1482,7 +1510,7 @@ function headHTML(l, kicker, goal) {
 }
 function stepsHTML(l, steps, cur) {
   return `<nav class="steps" role="tablist" aria-label="Lesson steps" style="--tone:${l.tone};--n:${steps.length}">
-    ${steps.map(s => `<button class="step" role="tab" data-step="${s.id}" aria-selected="${s.id === cur}"><span class="e" aria-hidden="true">${s.icon}</span>${s.label}</button>`).join("")}
+    ${steps.map(s => `<button class="step" role="tab" data-step="${s.id}" aria-selected="${s.id === cur}"><span class="e" aria-hidden="true">${ART.html(s.icon)}</span>${s.label}</button>`).join("")}
   </nav>`;
 }
 /* A lesson page is split into three big steps, picked by icon: listen to the words, sing, then play the quiz */
@@ -1495,7 +1523,7 @@ function stepper(l, steps, renderers, notes) {
     $app.querySelector("#stepNav").innerHTML = stepsHTML(l, steps, cur);
     const body = $app.querySelector("#stepBody");
     body.innerHTML = `<div class="panel" style="--tone:${l.tone}" role="tabpanel">${renderers[cur].html()}
-      ${nx ? `<div class="next-row"><button class="btn big" id="nextStep" style="--c:${l.tone};--ci:#fff"><span class="e" aria-hidden="true">${nx.icon}</span> Next: ${nx.label} →</button></div>` : ""}</div>`;
+      ${nx ? `<div class="next-row"><button class="btn big" id="nextStep" style="--c:${l.tone};--ci:#fff"><span class="e" aria-hidden="true">${ART.html(nx.icon)}</span> Next: ${nx.label} →</button></div>` : ""}</div>`;
     renderers[cur].bind(body);
     $app.querySelectorAll(".step").forEach(b => b.onclick = () => { cur = b.dataset.step; draw(); });
     const n = body.querySelector("#nextStep");
@@ -1509,7 +1537,7 @@ function renderLesson(l) {
   $app.innerHTML = headHTML(l, `Leçon ${l.n} · ${l.en}`, l.goal);
   const notes = `
     <details class="card notes">
-      <summary><span aria-hidden="true">🧑‍🏫</span> Grown-up notes: games and quick check</summary>
+      <summary><span aria-hidden="true">${ART.html("🧑‍🏫")}</span> Grown-up notes: games and quick check</summary>
       <h4>Games to play</h4>
       <ul>${l.games.map(g => `<li>${g}</li>`).join("")}</ul>
       <h4>Quick check (no marks, just stickers)</h4>
@@ -1625,7 +1653,7 @@ function renderFete(l) {
   $app.innerHTML = headHTML(l, "Finale · Review party", "Show off everything you learned! Get 6 of 8 in the big quiz to earn your certificate.");
   const notes = `
     <details class="card notes">
-      <summary><span aria-hidden="true">🧑‍🏫</span> Grown-up notes: running the party</summary>
+      <summary><span aria-hidden="true">${ART.html("🧑‍🏫")}</span> Grown-up notes: running the party</summary>
       <ul>
         <li><b>Bonjour circle:</b> everyone greets Pierre and says their name and age.</li>
         <li>${l.party}</li>
@@ -1672,7 +1700,7 @@ function runStory(box, l, st) {
       const pg = st.pages[page];
       box.innerHTML = `${top}
         <div class="sb-page">
-          <div class="sb-scene${[...pg.pic.replace(/<br>/g, "")].length > 10 ? " small" : ""}" aria-hidden="true">${pg.pic}</div>
+          <div class="sb-scene${ART.count(pg.pic) > 4 ? " small" : ""}${/🌙|⭐⭐|🌟/.test(pg.pic) ? " night" : ""}" aria-hidden="true">${ART.html(pg.pic)}</div>
           <p class="sb-fr" role="button" tabindex="0" aria-label="Hear this page">${frHTML(pg.fr)}</p>
           <p class="sb-en">${pg.en}</p>
         </div>
@@ -1703,7 +1731,7 @@ function runStory(box, l, st) {
       const ws = st.opts.map(i => ({ ...l.words[i], i }));
       box.innerHTML = `${top}
         <div class="sb-q">
-          <div class="sb-scene" aria-hidden="true">🐰❓🐈‍⬛</div>
+          <div class="sb-scene" aria-hidden="true">${ART.html("{pierre:think}{lou:think}")}</div>
           ${hintHTML(st.ask)}
           <div class="options">${shuffle(ws).map(w => `<button class="card opt" data-a="${w.i}" style="--tone:${l.tone}" aria-label="${w.fr.replace(/"/g, "")}">${picHTML(w)}<span class="fr">${w.fr}</span></button>`).join("")}</div>
           <div class="sb-done" hidden>
@@ -1745,7 +1773,7 @@ function runMatch(box, l) {
   let open = [], found = 0, busy = false;
   box.innerHTML = `<div class="mgrid">${cards.map((w, i) => `
       <button class="mcard" data-m="${i}" aria-label="Card ${i + 1}, face down">
-        <span class="back" aria-hidden="true">🐰</span>
+        <span class="back" aria-hidden="true">${PIERRE_HEAD}</span>
         <span class="face">${picHTML({ ...w, tone: l.tone })}<span class="fr">${w.fr}</span></span>
       </button>`).join("")}</div>
     <div class="mdone" id="mdone" hidden></div>`;
@@ -1764,7 +1792,7 @@ function runMatch(box, l) {
         confetti(70);
         speak(["Bravo !", { en: SAY_EN.pairs }]);
         const d = box.querySelector("#mdone"); d.hidden = false;
-        d.innerHTML = `<div class="pierre cheer" aria-hidden="true">🐰</div><h3>Bravo ! All pairs found!</h3>
+        d.innerHTML = `<div class="pierre cheer" aria-hidden="true">${ART.html("{pierre:cheer}")}</div><h3>Bravo ! All pairs found!</h3>
           <button class="btn white" id="mAgain"><span class="e" aria-hidden="true">🔁</span> Play again</button>`;
         d.querySelector("#mAgain").onclick = () => runMatch(box, l);
       }, 700);
@@ -1781,9 +1809,9 @@ function runMatch(box, l) {
 /* ---------- Quiz ---------- */
 function quizIntro(box, id, pool, count, cert) {
   box.innerHTML = `<div class="result">
-      <div class="pierre" aria-hidden="true">🐰</div>
+      <div class="pierre" aria-hidden="true">${ART.html("{pierre:wave}")}</div>
       <h3>Ready to play?</h3>
-      <p>${count} questions. Pierre says a word, you tap its picture.<br><button class="hear-hint inline" data-en="${SAY_EN.ready}" aria-label="Pierre reads this out loud"><span aria-hidden="true">🐰🔊</span></button></p>
+      <p>${count} questions. Pierre says a word, you tap its picture.<br><button class="hear-hint inline" data-en="${SAY_EN.ready}" aria-label="Pierre reads this out loud"><span aria-hidden="true">${PIERRE_HEAD}🔊</span></button></p>
       <button class="btn big green" id="startQuiz"><span class="e" aria-hidden="true">▶️</span> Let's go!</button></div>`;
   box.querySelector("#startQuiz").onclick = () => runQuiz(box, id, pool, count, cert);
 }
@@ -1805,7 +1833,7 @@ function runQuiz(box, id, pool, count, cert) {
       </div>
       <div class="ask">
         <button class="btn round listen pulse" id="hear" aria-label="Hear the word again">🔊</button>
-        <span class="buddy" id="buddy" aria-hidden="true">🐰</span>
+        <span class="buddy" id="buddy" aria-hidden="true">${ART.html("{pierre}")}</span>
         <div><h3>Which one is it?</h3><span class="reveal" id="reveal" ${canSpeak ? "hidden" : ""}>${cur.ans.fr}</span>
         ${canSpeak ? '<button class="chip" id="showWord">👀 Show the word</button>' : ""}</div>
       </div>
@@ -1824,6 +1852,7 @@ function runQuiz(box, id, pool, count, cert) {
   let tries = 0;
   function buddy(mood) {
     const b = box.querySelector("#buddy"); if (!b) return;
+    b.innerHTML = ART.html(mood === "cheer" ? "{pierre:cheer}" : mood === "think" ? "{pierre:think}" : "{pierre}");
     b.className = "buddy"; void b.offsetWidth; b.classList.add(mood);
   }
   function answer(i) {
@@ -1878,14 +1907,14 @@ function runQuiz(box, id, pool, count, cert) {
     const idx = ORDER.findIndex(x => x.id === id);
     const nextL = ORDER[idx + 1];  /* after a unit's party, this is the next unit's first lesson */
     box.innerHTML = `<div class="result">
-      <div class="pierre" aria-hidden="true">🐰</div>
+      <div class="pierre" aria-hidden="true">${ART.html(stars === 3 ? "{pierre:cheer}" : stars ? "{pierre:wave}" : "{pierre:hold}")}</div>
       ${starsHTML(stars)}
       <h3>${msg}</h3>
       <p>You got ${right} of ${count} right.</p>
-      ${newSticker ? `<div class="newsticker"><span class="stk" aria-hidden="true">${STICKERS[id]}</span><span>New sticker!<small>It's in your album on the home page.</small></span></div>` : ""}
+      ${newSticker ? `<div class="newsticker"><span class="stk" aria-hidden="true">${stickerHTML(id)}</span><span>New sticker!<small>It's in your album on the home page.</small></span></div>` : ""}
       <div class="btns">
         <button class="btn white" id="again"><span class="e" aria-hidden="true">🔁</span> Play again</button>
-        ${nextL ? `<a class="btn" href="#${nextL.id}" style="--c:${nextL.tone};--ci:#fff"><span class="e" aria-hidden="true">${nextL.icon}</span> Next: ${nextL.title}</a>` : ""}
+        ${nextL ? `<a class="btn" href="#${nextL.id}" style="--c:${nextL.tone};--ci:#fff"><span class="e" aria-hidden="true">${ART.html(nextL.icon)}</span> Next: ${nextL.title}</a>` : ""}
         ${!cert ? '<a class="btn white" href="#"><span class="e" aria-hidden="true">🏠</span> Home</a>' : ""}
       </div>
     </div>
@@ -1895,7 +1924,7 @@ function runQuiz(box, id, pool, count, cert) {
       <h3>Petit Français${ORDER[idx].unit > 1 ? " · " + UNITS[ORDER[idx].unit - 1].title : ""}</h3>
       <p>This certificate is awarded to</p>
       <div class="who" id="certName">…</div>
-      <p>for learning ${ORDER[idx].learned} in French.<br>Pierre le Lapin dit : <b>Bravo !</b> 🐰</p>
+      <p>for learning ${ORDER[idx].learned} in French.<br>Pierre le Lapin dit : <b>Bravo !</b></p><div class="cert-cast" aria-hidden="true">${ART.html("{pierre:cheer}{lou:cheer}")}</div>
       <p class="say">${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
       <label for="certInput">Type your name</label>
       <input id="certInput" maxlength="30" placeholder="Je m'appelle…" autocomplete="off">

@@ -8,7 +8,7 @@ The version is a hash of every cached file, so phones pick up the new files on t
 import hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PATTERNS = ["index.html", "manifest.webmanifest", "icons/*", "french-kids/*.html",
+PATTERNS = ["index.html", "manifest.webmanifest", "icons/*", "french-kids/*.html", "french-kids/*.js",
             "french-kids/audio/*.mp3", "french-kids/audio/boy/*.mp3",
             "french-kids/audio/en/*.mp3", "french-kids/audio/en/boy/*.mp3"]
 
