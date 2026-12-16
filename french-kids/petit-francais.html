@@ -447,6 +447,55 @@ details.notes p { max-width: 72ch; }
 .install .btn { min-height: 48px; padding: 8px 18px; font-size: 1.05rem; border-radius: 16px; }
 .install .x { width: 40px; height: 40px; border: 0; background: none; font-size: 1.3rem; cursor: pointer; color: var(--muted); flex: none; }
 @media (max-width: 560px) { .install { flex-wrap: wrap; } .install p { flex-basis: calc(100% - 120px); } .install .btn { flex: 1; } }
+/* ---------- Story time: a picture book, one page at a time ---------- */
+.storybook { padding: 22px; }
+.storybook .sb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.sb-title { font-family: var(--display); font-size: 1.45rem; margin: 0; line-height: 1.15; }
+.sb-title small { display: block; font-family: var(--body); font-size: .95rem; font-weight: 700; color: var(--muted); }
+.sb-count { flex: none; font-family: var(--display); font-weight: 700; color: var(--muted); background: var(--soft); border-radius: 999px; padding: 6px 14px; }
+.sb-page { background: color-mix(in srgb, var(--tone) 12%, var(--card)); border-radius: 24px; padding: 18px 16px 20px; text-align: center; animation: pageIn .35s ease-out; touch-action: pan-y; }
+@keyframes pageIn { from { opacity: 0; transform: scale(.94) rotate(-1deg); } to { opacity: 1; transform: none; } }
+.sb-scene { font-size: 84px; line-height: 1.15; min-height: 120px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; letter-spacing: .04em; }
+.sb-scene.small { font-size: 46px; }
+@media (min-width: 761px) { .sb-scene { font-size: 104px; min-height: 140px; } .sb-scene.small { font-size: 56px; } }
+.sb-fr { font-family: var(--display); font-weight: 600; font-size: 1.7rem; line-height: 1.5; margin: 12px 0 4px; cursor: pointer; border-radius: 16px; padding: 4px 8px; border: 3px solid transparent; }
+.sb-fr.playing, .storybook.playing .sb-fr { border-color: var(--tone); background: var(--card); }
+.sw { font: inherit; color: inherit; border: 0; cursor: pointer; padding: 0 6px; margin: 0 1px; border-radius: 12px; background: color-mix(in srgb, var(--tone) 26%, transparent); box-shadow: inset 0 -4px 0 var(--tone); }
+.sw.playing { background: var(--sun); color: #2b2300; box-shadow: inset 0 -4px 0 #d9a800; }
+.sb-en { color: var(--muted); font-weight: 700; font-size: 1.05rem; margin: 0; }
+.storybook.no-en .sb-en { visibility: hidden; }
+.sb-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 6px; }
+.sb-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--soft); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tone) 40%, transparent); }
+.sb-dots i.on { background: var(--tone); transform: scale(1.25); }
+.sb-nav { display: grid; grid-template-columns: 76px minmax(0, 1fr) 76px; gap: 12px; align-items: center; margin-top: 10px; }
+.sb-nav .btn { padding-inline: 10px; min-width: 0; white-space: nowrap; }
+.sb-nav .arrow { font-size: 1.8rem; }
+.sb-nav .btn[disabled] { opacity: .35; cursor: default; }
+.sb-read.playing, .storybook.playing .sb-read { --c: var(--miss); }
+.sb-read .go, .sb-read .stop { display: inline-flex; align-items: center; gap: 8px; }
+.sb-read .stop, .storybook.playing .sb-read .go { display: none; }
+.storybook.playing .sb-read .stop { display: inline-flex; }
+.sb-fr .nw { white-space: nowrap; }
+.sb-fr .nw .sw { white-space: normal; }
+.sb-opts { display: flex; justify-content: center; margin-top: 8px; }
+.sb-q { text-align: center; }
+.sb-q .hint { justify-content: center; font-size: 1.25rem; color: var(--ink); }
+.sb-q .opt .fr { font-size: 1.2rem; }
+.sb-done { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sb-done h3 { font-size: 1.6rem; margin: 0; }
+@media (max-width: 560px) {
+  .storybook { padding: 14px; }
+  .sb-scene { font-size: 64px; min-height: 92px; }
+  .sb-scene.small { font-size: 36px; }
+  .sb-fr { font-size: 1.4rem; }
+  .sb-title { font-size: 1.2rem; }
+  .sb-nav { grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 8px; }
+  .sb-nav .btn { font-size: 1.1rem; }
+}
+@media (max-width: 380px) {
+  .sb-nav .btn { font-size: 1rem; padding-inline: 6px; }
+  .sb-read .e { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .confetti { display: none; }
@@ -920,6 +969,123 @@ const LESSONS = [
 const STICKERS = { bonjour: "🌈", nombres: "🚀", couleurs: "🦋", famille: "🍦", animaux: "🦖", fete: "👑",
   corps: "🤸", miam: "🍓", habits: "🕶️", meteo: "⛄", vingt: "🏆", fete2: "🦄",
   ecole: "🦉", jouets: "🪀", maison: "🏰", jours: "🌟", transports: "🛸", fete3: "🐉" };
+/* ---------- Stories: one short picture story per lesson, starring Pierre the rabbit and his friend Lou the cat ----------
+   Each page has a scene (emoji), a French line and its English. In the French, "[shown text|i]" marks a word from
+   the lesson (i = its index in the lesson's words): it is coloured, and tapping it says that word.
+   Every French line (markers removed) has a clip in audio/, and every English line (en, ask) one in audio/en/.
+   After the last page, a picture question (ask) checks the child followed the story: answer is the right word's
+   index, opts are the three words shown. */
+const STORIES = {
+  bonjour: { title: "Pierre rencontre Lou", en: "Pierre meets Lou", pages: [
+    { pic: "☀️🐰", fr: "[Bonjour|0] ! [Je m'appelle|3] Pierre.", en: "Hello! My name is Pierre." },
+    { pic: "🐰❓🐈‍⬛", fr: "Pierre voit un chat. [Comment tu t'appelles ?|4]", en: "Pierre sees a cat. What's your name?" },
+    { pic: "🐈‍⬛👋", fr: "[Salut|1] ! [Je m'appelle|3] Lou.", en: "Hi! My name is Lou." },
+    { pic: "🐰🤔🐈‍⬛", fr: "[Ça va ?|5] Oui, [ça va bien|6], [merci|7] !", en: "How are you? Yes, I'm fine, thank you!" },
+    { pic: "🐰👋🐈‍⬛🌙", fr: "À demain, Lou ! [Au revoir|2] !", en: "See you tomorrow, Lou! Goodbye!" }
+  ], ask: "What does Pierre say at the end of the story?", answer: 2, opts: [2, 0, 7] },
+  nombres: { title: "Les carottes de Pierre", en: "Pierre's carrots", pages: [
+    { pic: "🐰🧺", fr: "Pierre a un panier de carottes.", en: "Pierre has a basket of carrots." },
+    { pic: "🥕🥕🥕", fr: "[Un|0], [deux|1], [trois|2] carottes !", en: "One, two, three carrots!" },
+    { pic: "🥕🥕🥕🥕🥕🥕🥕", fr: "[Quatre|3], [cinq|4], [six|5], [sept|6] carottes !", en: "Four, five, six, seven carrots!" },
+    { pic: "🥕🥕🥕🥕🥕<br>🥕🥕🥕🥕🥕", fr: "[Huit|7], [neuf|8], [dix|9] ! Dix carottes !", en: "Eight, nine, ten! Ten carrots!" },
+    { pic: "🐰🥕🐈‍⬛", fr: "Pierre donne une carotte à Lou. Il reste [neuf|8] carottes.", en: "Pierre gives Lou a carrot. Nine carrots are left." }
+  ], ask: "How many carrots are left at the end?", answer: 8, opts: [8, 9, 2] },
+  couleurs: { title: "La peinture de Lou", en: "Lou's painting", pages: [
+    { pic: "🐈‍⬛🎨", fr: "Lou fait une peinture.", en: "Lou is painting a picture." },
+    { pic: "☀️", fr: "Le soleil est [jaune|2].", en: "The sun is yellow." },
+    { pic: "🌳🍎", fr: "L'arbre est [vert|3]. La pomme est [rouge|0].", en: "The tree is green. The apple is red." },
+    { pic: "🐰🐈‍⬛", fr: "Pierre est [blanc|7]. Lou est [noir|6].", en: "Pierre is white. Lou is black." },
+    { pic: "🌤️💙", fr: "Et le ciel ? Le ciel est [bleu|1] ! J'aime le bleu !", en: "And the sky? The sky is blue! I love blue!" }
+  ], ask: "What colour is the sun in Lou's painting?", answer: 2, opts: [2, 1, 0] },
+  famille: { title: "La famille de Pierre", en: "Pierre's family", pages: [
+    { pic: "🐈‍⬛🏡", fr: "Lou va chez Pierre.", en: "Lou goes to Pierre's house." },
+    { pic: "👩🐰👨", fr: "Voici [maman|0] et [papa|1].", en: "Here are mum and dad." },
+    { pic: "👦👧", fr: "Voici [le frère|2] et [la sœur|3] de Pierre.", en: "Here are Pierre's brother and sister." },
+    { pic: "👶💤", fr: "Et voici [le bébé|4]. Chut ! Il dort.", en: "And here's the baby. Shh! He's asleep." },
+    { pic: "👵🎂👴", fr: "[Mamie|5] et [papi|6] font un gâteau. Quelle grande [famille|7] !", en: "Granny and grandpa are making a cake. What a big family!" }
+  ], ask: "Who is asleep?", answer: 4, opts: [4, 1, 5] },
+  animaux: { title: "À la ferme", en: "On the farm", pages: [
+    { pic: "🐰🐈‍⬛🚜", fr: "Pierre et Lou vont à la ferme.", en: "Pierre and Lou go to the farm." },
+    { pic: "🐮", fr: "[La vache|2] dit meuh !", en: "The cow says moo!" },
+    { pic: "🐷🦆", fr: "[Le cochon|3] est rose. [Le canard|4] dit coin coin !", en: "The pig is pink. The duck says quack quack!" },
+    { pic: "🐓🌅", fr: "[Le coq|5] chante : cocorico !", en: "The rooster sings: cock-a-doodle-doo!" },
+    { pic: "🐶👀🐟", fr: "Oh ! [Le chien|0] regarde [le poisson|7].", en: "Oh! The dog is looking at the fish." }
+  ], ask: "Which animal says meuh?", answer: 2, opts: [2, 5, 0] },
+
+  corps: { title: "Le matin de Pierre", en: "Pierre's morning", pages: [
+    { pic: "☀️🛏️🐰", fr: "C'est le matin. Pierre se lève.", en: "It's morning. Pierre gets up." },
+    { pic: "🙆", fr: "Il touche [sa tête|0] et [ses épaules|1].", en: "He touches his head and his shoulders." },
+    { pic: "🦵🦶", fr: "Il touche [ses genoux|2] et [ses pieds|3].", en: "He touches his knees and his feet." },
+    { pic: "👀👂", fr: "Il ouvre [les yeux|4]. Il bouge [les oreilles|5] !", en: "He opens his eyes. He wiggles his ears!" },
+    { pic: "👃🥕😋", fr: "[Son nez|7] sent une carotte. Il ouvre [la bouche|6] : miam !", en: "His nose smells a carrot. He opens his mouth: yum!" }
+  ], ask: "What smells the carrot?", answer: 7, opts: [7, 3, 4] },
+  miam: { title: "Le goûter", en: "Snack time", pages: [
+    { pic: "🐈‍⬛😋", fr: "Lou a faim !", en: "Lou is hungry!" },
+    { pic: "🥖🧀", fr: "Lou mange [du pain|2] et [du fromage|3].", en: "Lou eats bread and cheese." },
+    { pic: "🐰🍎🍌", fr: "Pierre mange [une pomme|0] et [une banane|1].", en: "Pierre eats an apple and a banana." },
+    { pic: "🥛💧", fr: "Lou boit [du lait|4]. Pierre boit [de l'eau|5].", en: "Lou drinks milk. Pierre drinks water." },
+    { pic: "🎂🍦", fr: "Et pour finir, [un gâteau|6] et [une glace|7] ! C'est bon !", en: "And to finish, a cake and an ice cream! Yummy!" }
+  ], ask: "What does Lou drink?", answer: 4, opts: [4, 5, 7] },
+  habits: { title: "Vite, habille-toi !", en: "Quick, get dressed!", pages: [
+    { pic: "🐰⏰🛝", fr: "Vite, Pierre ! On va au parc.", en: "Quick, Pierre! We're going to the park." },
+    { pic: "👕👖", fr: "Pierre met [son t-shirt|0] et [son pantalon|1].", en: "Pierre puts on his T-shirt and his trousers." },
+    { pic: "🧦👟", fr: "Il met [ses chaussettes|4] et [ses chaussures|3].", en: "He puts on his socks and his shoes." },
+    { pic: "🐈‍⬛👗👒", fr: "Lou met [une robe|2] et [un chapeau|5].", en: "Lou puts on a dress and a hat." },
+    { pic: "🥶🧥🧣", fr: "Brr ! Il fait froid. [Le manteau|6] et [l'écharpe|7], s'il te plaît !", en: "Brr! It's cold. Coat and scarf, please!" }
+  ], ask: "What does Lou wear on her head?", answer: 5, opts: [5, 3, 4] },
+  meteo: { title: "Quel temps !", en: "What weather!", pages: [
+    { pic: "☀️🐰🐈‍⬛", fr: "Le matin, [il fait beau|0].", en: "In the morning, it's sunny." },
+    { pic: "☁️☁️", fr: "Oh ! Un gros [nuage|6] arrive.", en: "Oh! A big cloud is coming." },
+    { pic: "🌧️☂️", fr: "[Il pleut|1] ! Vite, le parapluie !", en: "It's raining! Quick, the umbrella!" },
+    { pic: "🌬️🍂", fr: "Après, [il y a du vent|3].", en: "Then it's windy." },
+    { pic: "🌈", fr: "Et puis, un [arc-en-ciel|7] ! C'est beau !", en: "And then, a rainbow! It's beautiful!" }
+  ], ask: "What was the weather in the morning?", answer: 0, opts: [0, 1, 2] },
+  vingt: { title: "Les étoiles", en: "The stars", pages: [
+    { pic: "🌙🐰🐈‍⬛", fr: "C'est la nuit. Pierre et Lou comptent les étoiles.", en: "It's night. Pierre and Lou count the stars." },
+    { pic: "⭐⭐⭐", fr: "[Onze|0], [douze|1], [treize|2] étoiles !", en: "Eleven, twelve, thirteen stars!" },
+    { pic: "⭐⭐⭐<br>⭐⭐⭐", fr: "[Quatorze|3], [quinze|4], [seize|5] étoiles !", en: "Fourteen, fifteen, sixteen stars!" },
+    { pic: "✨⭐✨⭐✨", fr: "[Dix-sept|6], [dix-huit|7], [dix-neuf|8] étoiles !", en: "Seventeen, eighteen, nineteen stars!" },
+    { pic: "🌟😴", fr: "Et une grosse étoile : [vingt|9] ! Bonne nuit !", en: "And one big star: twenty! Good night!" }
+  ], ask: "How many stars do they count in the end?", answer: 9, opts: [9, 1, 4] },
+
+  ecole: { title: "Le premier jour d'école", en: "The first day of school", pages: [
+    { pic: "🐰🎒🏫", fr: "Pierre va à l'école avec [son sac|6].", en: "Pierre goes to school with his school bag." },
+    { pic: "👩‍🏫👋", fr: "Voici [la maîtresse|7]. Bonjour, maîtresse !", en: "Here's the teacher. Hello, miss!" },
+    { pic: "📕📓", fr: "Ouvrez [le livre|2] et [le cahier|3] !", en: "Open the book and the exercise book!" },
+    { pic: "✏️📏", fr: "Pierre dessine avec [un crayon|0] et [une règle|5].", en: "Pierre draws with a pencil and a ruler." },
+    { pic: "🐈‍⬛✂️⭐", fr: "Lou coupe une étoile avec [les ciseaux|4]. Bravo !", en: "Lou cuts out a star with the scissors. Well done!" }
+  ], ask: "What does Lou use to cut out the star?", answer: 4, opts: [4, 1, 5] },
+  jouets: { title: "On joue ensemble ?", en: "Shall we play together?", pages: [
+    { pic: "🐰🧸", fr: "Pierre a [un nounours|1].", en: "Pierre has a teddy bear." },
+    { pic: "🐈‍⬛🤖", fr: "Lou a [un robot|3]. Bip bip !", en: "Lou has a robot. Beep beep!" },
+    { pic: "🧱🧱🧱💥", fr: "Ils font une tour avec [les cubes|5]. Oh non, elle tombe !", en: "They build a tower with the blocks. Oh no, it falls down!" },
+    { pic: "⚽🐰🐈‍⬛", fr: "On joue [au ballon|0] ? Oui !", en: "Shall we play ball? Yes!" },
+    { pic: "🪁☁️", fr: "Et maintenant, [le cerf-volant|4] vole très haut !", en: "And now the kite flies very high!" }
+  ], ask: "Which toy does Lou have?", answer: 3, opts: [3, 2, 6] },
+  maison: { title: "Où est Lou ?", en: "Where is Lou?", pages: [
+    { pic: "🐰🏠", fr: "Pierre cherche Lou dans [la maison|0].", en: "Pierre looks for Lou in the house." },
+    { pic: "🍳❓", fr: "Dans [la cuisine|1] ? Non !", en: "In the kitchen? No!" },
+    { pic: "🛁❓", fr: "Dans [la salle de bain|3] ? Non !", en: "In the bathroom? No!" },
+    { pic: "🛏️❓", fr: "Dans [la chambre|2] ? Non !", en: "In the bedroom? No!" },
+    { pic: "🌳🐈‍⬛", fr: "Ah ! Lou est dans [le jardin|5]. Coucou !", en: "Ah! Lou is in the garden. Peekaboo!" }
+  ], ask: "Where is Lou hiding?", answer: 5, opts: [5, 1, 2] },
+  jours: { title: "La semaine de Pierre", en: "Pierre's week", pages: [
+    { pic: "🐰🏫", fr: "[Lundi|0], Pierre va à l'école.", en: "On Monday, Pierre goes to school." },
+    { pic: "🎤🛝", fr: "[Mardi|1], il chante. [Mercredi|2], il joue au parc.", en: "On Tuesday, he sings. On Wednesday, he plays in the park." },
+    { pic: "📖🎂", fr: "[Jeudi|3], il lit un livre. [Vendredi|4], il fait un gâteau.", en: "On Thursday, he reads a book. On Friday, he bakes a cake." },
+    { pic: "🐰👵", fr: "[Samedi|5], il va chez mamie.", en: "On Saturday, he goes to granny's house." },
+    { pic: "😴💤", fr: "[Dimanche|6], il dort. Quelle [semaine|7] !", en: "On Sunday, he sleeps. What a week!" }
+  ], ask: "Which day does Pierre sleep?", answer: 6, opts: [6, 0, 3] },
+  transports: { title: "Le grand voyage", en: "The big trip", pages: [
+    { pic: "🐰🐈‍⬛🧳", fr: "Pierre et Lou partent en voyage !", en: "Pierre and Lou are going on a trip!" },
+    { pic: "🚲🚌", fr: "D'abord, [le vélo|3]. Puis, [le bus|1].", en: "First, the bike. Then, the bus." },
+    { pic: "🚆💨", fr: "Ensuite, [le train|2]. Tchou tchou !", en: "Next, the train. Choo choo!" },
+    { pic: "⛵✈️", fr: "Puis [le bateau|5] et [l'avion|4] !", en: "Then the boat and the plane!" },
+    { pic: "🚀🌙", fr: "Et enfin, [la fusée|7] ! Direction la lune !", en: "And at last, the rocket! Off to the moon!" }
+  ], ask: "How do Pierre and Lou get to the moon?", answer: 7, opts: [7, 0, 6] }
+};
+const storyText = fr => fr.replace(/\[([^\]|]+)\|\d+\]/g, "$1");
+
 /* Each unit is five lessons and a review party with Simon dit and a big quiz for a certificate */
 const UNITS = [
   { n: 1, title: "Unité 1", en: "First words",
@@ -1214,6 +1380,7 @@ window.allClips = () => {
     l.words.forEach(w => { t.push(w.speak || w.fr); if (w.sound) t.push(w.sound); });
     l.phrases.forEach(p => t.push(p.fr));
     l.song.lines.forEach(s => t.push(s.fr));
+    if (STORIES[l.id]) STORIES[l.id].pages.forEach(p => t.push(storyText(p.fr)));
   });
   const seen = {}; return t.map(clean).filter(x => !seen[x] && (seen[x] = 1)).map(x => ({ text: x, id: clipId(x) }));
 };
@@ -1230,9 +1397,14 @@ const SAY_EN = {
   bigquiz: "Words from all five lessons. Eight questions! Get six right to win your certificate.",
   album: "These are your stickers! Finish a lesson quiz to win a new one.",
   sticker: "Wow! You won a new sticker for your album!",
-  pairs: "You found all the pairs! Well done!"
+  pairs: "You found all the pairs! Well done!",
+  story: "Story time! Tap Read to me and I'll read you the story. Tap a coloured word to hear it again.",
+  storyend: "The end! Now answer my question about the story."
 };
-window.allEnClips = () => Object.values(SAY_EN).map(clean).map(x => ({ text: x, id: clipId(x) }));
+window.allEnClips = () => {
+  const t = [...Object.values(SAY_EN), ...Object.values(STORIES).flatMap(s => [...s.pages.map(p => p.en), s.ask])];
+  const seen = {}; return t.map(clean).filter(x => !seen[x] && (seen[x] = 1)).map(x => ({ text: x, id: clipId(x) }));
+};
 
 /* ---------- Helpers ---------- */
 const $app = document.getElementById("app");
@@ -1290,7 +1462,7 @@ function renderHome() {
     </section>
     <details class="card notes grownups">
       <summary><span aria-hidden="true">🧑‍🏫</span> For the grown-up</summary>
-      <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, sing or play, take the quiz, then say au revoir. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice. Tap 🐰🔊 next to any instruction and Pierre reads it aloud, so non-readers can play on their own. In the quiz a child who misses gets a second try; a first-try answer earns a full star point and a second-try answer half a point. Stars and stickers are saved on this device only.</p>
+      <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, read the picture story, sing or play, take the quiz, then say au revoir. In each story Pierre the rabbit and his friend Lou the cat use the lesson's words; tap <b>Read to me</b> and Pierre reads every page in French, then in English (turn off <b>English too</b> once the child knows it). Afterwards, ask the child to tell the story back to you. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice. Tap 🐰🔊 next to any instruction and Pierre reads it aloud, so non-readers can play on their own. In the quiz a child who misses gets a second try; a first-try answer earns a full star point and a second-try answer half a point. Stars and stickers are saved on this device only.</p>
     </details>`;
   document.getElementById("pierreSays").onclick = e => speak("Bonjour, je m'appelle Pierre !", e.currentTarget);
 }
@@ -1342,10 +1514,15 @@ function renderLesson(l) {
       <ul>${l.games.map(g => `<li>${g}</li>`).join("")}</ul>
       <h4>Quick check (no marks, just stickers)</h4>
       <ul>${l.checks.map(g => `<li>${g}</li>`).join("")}</ul>
-      ${l.note ? `<h4>Note</h4><ul><li>${l.note}</li></ul>` : ""}
+      ${STORIES[l.id] ? `<h4>Story time</h4><ul>
+        <li>Read “${STORIES[l.id].title}” together: tap <b>Read to me</b>, or turn the pages yourself and let the child tap the coloured words.</li>
+        <li>Then close the screen and ask the child to tell the story back from memory, using the coloured words. Pointing and acting it out count too.</li>
+        <li>Turn off <b>English too</b> once the child knows the story, so they hear only the French.</li></ul>` : ""}
     </details>`;
+  const story = STORIES[l.id];
   const steps = [
     { id: "words", icon: "👂", label: "Listen" },
+    ...(story ? [{ id: "story", icon: "📖", label: "Story" }] : []),
     { id: "song", icon: "🎵", label: "Sing" },
     { id: "match", icon: "🃏", label: "Match" },
     { id: "quiz", icon: "⭐", label: "Quiz" }
@@ -1378,6 +1555,13 @@ function renderLesson(l) {
         body.querySelectorAll("[data-sound]").forEach(b => b.onclick = () => speak(l.words[+b.dataset.sound].sound, b.closest(".word")));
         body.querySelectorAll("[data-p]").forEach(b => b.onclick = () => speak(l.phrases[+b.dataset.p].fr, b));
       }
+    },
+    story: story && {
+      html: () => `
+        <h2 class="panel-title">L'histoire · Story time</h2>
+        ${hintHTML(SAY_EN.story)}
+        <div class="card storybook" id="story" style="--tone:${l.tone}"></div>`,
+      bind: body => runStory(body.querySelector("#story"), l, story)
     },
     song: {
       html: () => `
@@ -1469,6 +1653,89 @@ function renderFete(l) {
       bind: body => quizIntro(body.querySelector("#quiz"), l.id, all, 8, true)
     }
   }, notes);
+}
+
+/* ---------- Story: turn the pages, hear each line in French (then English if wanted), tap a coloured word to hear it.
+   "Read to me" reads every page in turn and ends on a picture question about the story. ---------- */
+let storyEn = (() => { try { return localStorage.getItem("pf-story-en") !== "0"; } catch (e) { return true; } })();
+function runStory(box, l, st) {
+  const n = st.pages.length;
+  let page = 0;
+  /* keep a coloured word with the comma after it, and French " !" / " ?" with the word before, so lines don't start with punctuation */
+  const frHTML = fr => fr.replace(/ ([!?:;])/g, "\u00a0$1")
+    .replace(/\[([^\]|]+)\|(\d+)\]([,.!?:;\u00a0]*)/g, (_, txt, i, after) => `<span class="nw"><button class="sw" data-w="${i}" aria-label="Hear ${l.words[+i].fr.replace(/"/g, "")}">${txt}</button>${after}</span>`);
+  function draw() {
+    box.classList.toggle("no-en", !storyEn);
+    const dots = `<div class="sb-dots" aria-hidden="true">${[...Array(n + 1)].map((_, i) => `<i${i === page ? ' class="on"' : ""}></i>`).join("")}</div>`;
+    const top = `<div class="sb-top"><h3 class="sb-title">${st.title}<small>${st.en}</small></h3><span class="sb-count">${page < n ? `${page + 1} / ${n}` : "❓"}</span></div>`;
+    if (page < n) {
+      const pg = st.pages[page];
+      box.innerHTML = `${top}
+        <div class="sb-page">
+          <div class="sb-scene${[...pg.pic.replace(/<br>/g, "")].length > 10 ? " small" : ""}" aria-hidden="true">${pg.pic}</div>
+          <p class="sb-fr" role="button" tabindex="0" aria-label="Hear this page">${frHTML(pg.fr)}</p>
+          <p class="sb-en">${pg.en}</p>
+        </div>
+        ${dots}
+        <div class="sb-nav">
+          <button class="btn white sb-prev" aria-label="Previous page"${page === 0 ? " disabled" : ""}><span class="arrow" aria-hidden="true">◀</span></button>
+          <button class="btn green sb-read"><span class="go"><span class="e" aria-hidden="true">🔊</span> Read to me</span><span class="stop"><span class="e" aria-hidden="true">⏹️</span> Stop</span></button>
+          <button class="btn white sb-next" aria-label="Next page"><span class="arrow" aria-hidden="true">▶</span></button>
+        </div>
+        <div class="sb-opts"><button class="chip sb-en-toggle" aria-pressed="${storyEn}"><span aria-hidden="true">🇬🇧</span> English too</button></div>`;
+      const fr = box.querySelector(".sb-fr");
+      bindTap(fr, e => { if (!e.target.closest(".sw")) speak(pageItems(page), fr); });
+      box.querySelectorAll(".sw").forEach(b => b.onclick = e => { e.stopPropagation(); const w = l.words[+b.dataset.w]; speak(w.speak || w.fr, b); });
+      box.querySelector(".sb-prev").onclick = () => go(page - 1);
+      box.querySelector(".sb-next").onclick = () => go(page + 1);
+      box.querySelector(".sb-read").onclick = () => { if (box.classList.contains("playing")) return stopAudio(); audioCtx(); readFrom(page); };
+      box.querySelector(".sb-en-toggle").onclick = e => {
+        storyEn = !storyEn;
+        try { localStorage.setItem("pf-story-en", storyEn ? "1" : "0"); } catch (err) {}
+        e.currentTarget.setAttribute("aria-pressed", String(storyEn));
+        box.classList.toggle("no-en", !storyEn);
+      };
+      /* swipe the page to turn it */
+      const pgEl = box.querySelector(".sb-page"); let x0 = null;
+      pgEl.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+      pgEl.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) go(page + (dx < 0 ? 1 : -1)); });
+    } else {
+      const ws = st.opts.map(i => ({ ...l.words[i], i }));
+      box.innerHTML = `${top}
+        <div class="sb-q">
+          <div class="sb-scene" aria-hidden="true">🐰❓🐈‍⬛</div>
+          ${hintHTML(st.ask)}
+          <div class="options">${shuffle(ws).map(w => `<button class="card opt" data-a="${w.i}" style="--tone:${l.tone}" aria-label="${w.fr.replace(/"/g, "")}">${picHTML(w)}<span class="fr">${w.fr}</span></button>`).join("")}</div>
+          <div class="sb-done" hidden>
+            <h3>Bravo ! <span aria-hidden="true">🎉</span></h3>
+            <button class="btn white sb-again"><span class="e" aria-hidden="true">📖</span> Read it again</button>
+          </div>
+        </div>
+        ${dots}`;
+      box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+        const i = +b.dataset.a, w = l.words[i];
+        if (i === st.answer) {
+          box.querySelectorAll(".opt").forEach(x => x.disabled = true);
+          b.classList.add("right"); chime(true); confetti(40);
+          speak([w.speak || w.fr, "Bravo !"], b);
+          box.querySelector(".sb-done").hidden = false;
+        } else {
+          b.classList.add("tried"); b.disabled = true; chime(false);
+          speak([w.speak || w.fr, "Essaie encore !"], b);
+        }
+      });
+      box.querySelector(".sb-again").onclick = () => go(0);
+    }
+  }
+  const pageItems = p => [storyText(st.pages[p].fr), ...(storyEn ? [{ en: st.pages[p].en }] : [])];
+  function go(p) { stopAudio(); page = Math.max(0, Math.min(n, p)); draw(); }
+  /* Read this page, then turn to the next one and carry on; any other tap stops it (stopAudio clears the queue) */
+  function readFrom(p, delay) {
+    stopAudio(); page = p; draw();
+    if (p >= n) { speak([{ en: SAY_EN.storyend }, { en: st.ask }]); return; }
+    speak([...pageItems(p), () => readFrom(p + 1, 700)], box, delay);
+  }
+  draw();
 }
 
 /* ---------- Match: a memory game. Every card says its French word when it turns over. ---------- */
