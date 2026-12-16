@@ -470,54 +470,132 @@ details.notes p { max-width: 72ch; }
 .install .btn { min-height: 48px; padding: 8px 18px; font-size: 1.05rem; border-radius: 16px; }
 .install .x { width: 40px; height: 40px; border: 0; background: none; font-size: 1.3rem; cursor: pointer; color: var(--muted); flex: none; }
 @media (max-width: 560px) { .install { flex-wrap: wrap; } .install p { flex-basis: calc(100% - 120px); } .install .btn { flex: 1; } }
-/* ---------- Story time: a picture book, one page at a time ---------- */
-.storybook { padding: 22px; }
-.storybook .sb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.sb-title { font-family: var(--display); font-size: 1.45rem; margin: 0; line-height: 1.15; }
-.sb-title small { display: block; font-family: var(--body); font-size: .95rem; font-weight: 700; color: var(--muted); }
-.sb-count { flex: none; font-family: var(--display); font-weight: 700; color: var(--muted); background: var(--soft); border-radius: 999px; padding: 6px 14px; }
-.sb-page { background: color-mix(in srgb, var(--tone) 12%, var(--card)); border-radius: 24px; padding: 18px 16px 20px; text-align: center; animation: pageIn .35s ease-out; touch-action: pan-y; }
-@keyframes pageIn { from { opacity: 0; transform: scale(.94) rotate(-1deg); } to { opacity: 1; transform: none; } }
-.sb-scene { font-size: 84px; line-height: 1.15; min-height: 120px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; letter-spacing: .04em; }
-.sb-scene.small { font-size: 46px; }
-@media (min-width: 761px) { .sb-scene { font-size: 104px; min-height: 140px; } .sb-scene.small { font-size: 56px; } }
-.sb-fr { font-family: var(--display); font-weight: 600; font-size: 1.7rem; line-height: 1.5; margin: 12px 0 4px; cursor: pointer; border-radius: 16px; padding: 4px 8px; border: 3px solid transparent; }
-.sb-fr.playing, .storybook.playing .sb-fr { border-color: var(--tone); background: var(--card); }
+/* ---------- Story time: a book cover in the lesson, and a full-screen picture book when it opens ---------- */
+.sb-cover { padding: 22px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.sb-cover .cv-art { width: 100%; border-radius: 24px; padding: 18px 10px 12px; font-size: clamp(84px, 16vw, 130px); line-height: 1;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 14%, var(--card)) 62%, color-mix(in srgb, #5cc66a 30%, var(--card)) 62%);
+  display: flex; justify-content: center; align-items: flex-end; gap: 4px; }
+.sb-cover .cv-art svg.art.cast { width: 1.1em; height: 1.1em; animation: bob 2.4s ease-in-out infinite; }
+.sb-cover .cv-art svg.art.cast + svg.art.cast { animation-delay: -1.2s; }
+.sb-cover h3 { font-size: 1.8rem; margin: 4px 0 0; }
+.sb-cover h3 small { display: block; font-family: var(--body); font-size: 1rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+.sb-cover .cv-best { font-family: var(--display); font-weight: 700; color: var(--muted); }
+.sb-cover .btn { width: min(100%, 420px); }
+.sb-cover .cv-what { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sb-cover .cv-what li { background: var(--soft); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: .9rem; }
+
+.stage { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; color: var(--ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 22%, var(--sky-top)), var(--sky-bottom));
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  animation: stageIn .3s ease-out; overscroll-behavior: contain; }
+@keyframes stageIn { from { opacity: 0; transform: scale(.97); } }
+html.story-open, html.story-open body { overflow: hidden; }
+.st-bar { display: flex; align-items: center; gap: 10px; flex: none; }
+.st-x { width: 52px; height: 52px; border-radius: 18px; border: 0; background: var(--card); color: var(--ink); font-size: 1.5rem; font-weight: 700;
+  cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.12); flex: none; }
+.st-title { flex: 1; min-width: 0; font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-title small { display: block; font-family: var(--body); font-size: .9rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.st-stars { flex: none; font-family: var(--display); font-weight: 700; font-size: 1.15rem; background: var(--card); border-radius: 999px; padding: 8px 14px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.12); white-space: nowrap; }
+.st-stars.bump { animation: boing .5s ease-out; }
+.st-bar .chip { margin: 0; flex: none; }
+.st-main { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; margin: 10px 0; }
+.st-page { display: contents; }
+.st-scene { position: relative; container-type: size; min-height: 0; border-radius: 28px; overflow: hidden; touch-action: pan-y;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 10%, #e9f6ff) 0 70%, #9ddc8a 70% 100%);
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,.06), 0 6px 18px var(--lift); animation: pageIn .4s ease-out; }
+:root[data-theme="dark"] .st-scene { background: linear-gradient(180deg, #2a3a73 0 70%, #2f5a3a 70% 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .st-scene { background: linear-gradient(180deg, #2a3a73 0 70%, #2f5a3a 70% 100%); } }
+.st-scene.night { background: radial-gradient(circle at 80% 15%, #5664bd, #1d2558 70%) !important; }
+.st-scene.night svg.art { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .8)); }
+.st-items { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; align-items: flex-end; padding: 4cqh 2cqw 18cqh;
+  --s: min(66cqh / var(--rows, 1), 92cqw / var(--cols, 1), 320px); }
+.st-it { width: var(--s); height: var(--s); padding: 0; border: 0; background: none; cursor: pointer; position: relative; display: grid; place-items: center;
+  border-radius: 24px; color: inherit; font-size: calc(var(--s) * .78); line-height: 1; transition: transform .15s; }
+.st-it svg.art, .st-it svg.art.cast { width: 100%; height: 100%; }
+.st-it .emo { font-size: calc(var(--s) * .78); }
+.st-it.cast { animation: bob 2.6s ease-in-out infinite; }
+.st-it.cast:nth-child(2n) { animation-delay: -1.3s; }
+.st-it:active { transform: scale(.94); }
+.st-it.hop { animation: cheer .7s ease-out; }
+.st-it.wig { animation: wiggle .4s ease-in-out 2; }
+.st-it.found { animation: boing .6s ease-out; }
+.st-it.found::after { content: "⭐"; position: absolute; top: -4%; right: -2%; font-size: calc(var(--s) * .3); animation: star-pop .4s ease-out; }
+.st-it .say { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); background: var(--card); color: var(--ink); border-radius: 16px;
+  padding: 6px 12px; font-family: var(--display); font-weight: 700; font-size: clamp(1rem, 4cqh, 1.6rem); white-space: nowrap; box-shadow: 0 4px 10px var(--lift);
+  animation: pop-in .25s ease-out; pointer-events: none; z-index: 2; }
+.st-it .num { position: absolute; top: 2%; left: 50%; transform: translateX(-50%); background: var(--tone); color: #fff; border-radius: 999px; min-width: 1.6em;
+  padding: 2px 8px; font-family: var(--display); font-weight: 700; font-size: clamp(1rem, calc(var(--s) * .22), 2rem); animation: star-pop .3s ease-out; }
+.st-text { background: var(--card); border-radius: 24px; padding: 10px 14px 12px; text-align: center; box-shadow: 0 5px 0 rgba(0,0,0,.08); }
+.st-task { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.st-task .tk { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; border-radius: 999px; padding: 6px 16px; min-height: 44px;
+  background: var(--sun); color: #2b2300; font: inherit; box-shadow: 0 3px 0 #d9a800; }
+.st-task .tk.playing { animation: pulse .6s ease-in-out infinite; }
+.st-task.done .tk { background: var(--good-bg); color: var(--good); box-shadow: none; }
+.st-task .tk .pic { width: 1.6em; height: 1.6em; font-size: 1.2em; display: inline-grid; place-items: center; }
+.st-task .tk .pic svg.art { width: 1.3em; height: 1.3em; }
+.st-text .sb-fr { font-size: clamp(1.4rem, 3.6vh, 2.2rem); margin: 2px 0; }
+.st-text .sb-en { font-size: clamp(1rem, 2.2vh, 1.25rem); }
+.stage.no-en .sb-en { display: none; }
+.sw.flash { animation: boing .6s ease-out; background: var(--sun); color: #2b2300; }
+.sw.found { background: var(--good-bg); box-shadow: inset 0 -4px 0 var(--good); }
+.sw.nope { animation: shake .4s ease-in-out; }
+.sb-fr.playing { border-color: var(--tone); }
+.st-nav { flex: none; display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px; gap: 12px; align-items: center; }
+.st-nav .btn { min-width: 0; padding-inline: 10px; white-space: nowrap; min-height: 68px; }
+.st-nav .arrow { font-size: 2rem; }
+.st-nav .btn[disabled] { opacity: .35; cursor: default; }
+.st-nav .st-next.ready { animation: pulse 1s ease-in-out infinite; --c: var(--sun); --ci: #2b2300; }
+.st-mid { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.st-mid .sb-dots { margin: 0; }
+.sb-read .go, .sb-read .stop { display: inline-flex; align-items: center; gap: 8px; }
+.sb-read .stop, .stage.reading .sb-read .go { display: none; }
+.stage.reading .sb-read .stop { display: inline-flex; }
+.stage.reading .sb-read { --c: var(--miss); }
+.sb-fr { font-family: var(--display); font-weight: 600; line-height: 1.5; cursor: pointer; border-radius: 16px; padding: 4px 8px; border: 3px solid transparent; }
 .sw { font: inherit; color: inherit; border: 0; cursor: pointer; padding: 0 6px; margin: 0 1px; border-radius: 12px; background: color-mix(in srgb, var(--tone) 26%, transparent); box-shadow: inset 0 -4px 0 var(--tone); }
 .sw.playing { background: var(--sun); color: #2b2300; box-shadow: inset 0 -4px 0 #d9a800; }
-.sb-en { color: var(--muted); font-weight: 700; font-size: 1.05rem; margin: 0; }
-.storybook.no-en .sb-en { visibility: hidden; }
-.sb-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 6px; }
-.sb-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--soft); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tone) 40%, transparent); }
-.sb-dots i.on { background: var(--tone); transform: scale(1.25); }
-.sb-nav { display: grid; grid-template-columns: 76px minmax(0, 1fr) 76px; gap: 12px; align-items: center; margin-top: 10px; }
-.sb-nav .btn { padding-inline: 10px; min-width: 0; white-space: nowrap; }
-.sb-nav .arrow { font-size: 1.8rem; }
-.sb-nav .btn[disabled] { opacity: .35; cursor: default; }
-.sb-read.playing, .storybook.playing .sb-read { --c: var(--miss); }
-.sb-read .go, .sb-read .stop { display: inline-flex; align-items: center; gap: 8px; }
-.sb-read .stop, .storybook.playing .sb-read .go { display: none; }
-.storybook.playing .sb-read .stop { display: inline-flex; }
+.sb-en { color: var(--muted); font-weight: 700; margin: 0; }
 .sb-fr .nw { white-space: nowrap; }
 .sb-fr .nw .sw { white-space: normal; }
-.sb-opts { display: flex; justify-content: center; margin-top: 8px; }
-.sb-q { text-align: center; }
-.sb-q .hint { justify-content: center; font-size: 1.25rem; color: var(--ink); }
-.sb-q .opt .fr { font-size: 1.2rem; }
-.sb-done { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.sb-done h3 { font-size: 1.6rem; margin: 0; }
-@media (max-width: 560px) {
-  .storybook { padding: 14px; }
-  .sb-scene { font-size: 64px; min-height: 92px; }
-  .sb-scene.small { font-size: 36px; }
-  .sb-fr { font-size: 1.4rem; }
-  .sb-title { font-size: 1.2rem; }
-  .sb-nav { grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 8px; }
-  .sb-nav .btn { font-size: 1.1rem; }
+.sb-dots { display: flex; justify-content: center; gap: 8px; }
+.sb-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tone) 40%, transparent); }
+.sb-dots i.on { background: var(--tone); transform: scale(1.25); }
+/* the end of the book: a question, then put three pictures in order */
+.st-end { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin: 10px 0; text-align: center; }
+.st-end .hint { justify-content: center; font-size: 1.3rem; color: var(--ink); margin: 0; }
+.st-end .options { width: min(100%, 760px); }
+.st-end .opt .fr { font-size: 1.2rem; }
+.st-end .who { font-size: clamp(70px, 14vh, 130px); line-height: 1; }
+.st-order { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: min(100%, 860px); }
+.st-card { position: relative; border: 4px solid transparent; border-radius: 24px; background: var(--card); cursor: pointer; padding: 10px 6px; aspect-ratio: 1;
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center; font-size: clamp(40px, min(15vh, 9vw), 130px); line-height: 1; box-shadow: 0 5px 0 rgba(0,0,0,.1); color: inherit; }
+.st-card.small { font-size: clamp(24px, min(7vh, 4.5vw), 64px); }
+.st-card svg.art { width: 1.05em; height: 1.05em; }
+.st-card.got { border-color: var(--good); background: var(--good-bg); cursor: default; }
+.st-card.nope { animation: shake .4s ease-in-out; }
+.st-card .n { position: absolute; top: -12px; left: -10px; width: 46px; height: 46px; border-radius: 50%; background: var(--good); color: #fff;
+  font-family: var(--display); font-weight: 700; font-size: 1.5rem; display: grid; place-items: center; animation: star-pop .35s ease-out; }
+.st-done h3 { font-size: 2rem; margin: 0; }
+.st-done .big-stars { font-family: var(--display); font-weight: 700; font-size: 2.2rem; }
+.st-done .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+/* landscape tablets and phones: picture on the left, words on the right */
+@media (min-aspect-ratio: 5/4) {
+  .st-main { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr); }
+  .st-text { display: flex; flex-direction: column; justify-content: center; }
+  .st-text .sb-fr { font-size: clamp(1.4rem, 4.4vh, 2.4rem); }
 }
-@media (max-width: 380px) {
-  .sb-nav .btn { font-size: 1rem; padding-inline: 6px; }
-  .sb-read .e { display: none; }
+@media (max-width: 560px) {
+  .st-title { font-size: 1.1rem; }
+  .st-bar .chip .t { display: none; }
+  .st-nav { grid-template-columns: 60px minmax(0, 1fr) 60px; gap: 8px; }
+  .st-nav .btn { min-height: 60px; font-size: 1.15rem; }
+  .st-order { gap: 8px; }
+}
+@media (max-height: 520px) {
+  .st-nav .btn { min-height: 52px; }
+  .st-x { width: 44px; height: 44px; }
+  .st-main { margin: 6px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1422,8 +1500,13 @@ const SAY_EN = {
   album: "These are your stickers! Finish a lesson quiz to win a new one.",
   sticker: "Wow! You won a new sticker for your album!",
   pairs: "You found all the pairs! Well done!",
-  story: "Story time! Tap Read to me and I'll read you the story. Tap a coloured word to hear it again.",
-  storyend: "The end! Now answer my question about the story."
+  story: "Story time! Open the book. Tap the pictures to hear them, and find the words to win stars!",
+  storyfind: "Can you find this in the picture?",
+  storyword: "Can you find this word?",
+  storycount: "Tap each one to count them in French!",
+  storyend: "The end! Now answer my question about the story.",
+  storyorder: "What happened first? Tap the pictures in story order!",
+  storydone: "What a great reader! Look at all your stars!"
 };
 window.allEnClips = () => {
   const t = [...Object.values(SAY_EN), ...Object.values(STORIES).flatMap(s => [...s.pages.map(p => p.en), s.ask])];
@@ -1490,7 +1573,7 @@ function renderHome() {
     </section>
     <details class="card notes grownups">
       <summary><span aria-hidden="true">${ART.html("🧑‍🏫")}</span> For the grown-up</summary>
-      <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, read the picture story, sing or play, take the quiz, then say au revoir. In each story Pierre the rabbit and his friend Lou the cat use the lesson's words; tap <b>Read to me</b> and Pierre reads every page in French, then in English (turn off <b>English too</b> once the child knows it). Afterwards, ask the child to tell the story back to you. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice. Tap 🐰🔊 next to any instruction and Pierre reads it aloud, so non-readers can play on their own. In the quiz a child who misses gets a second try; a first-try answer earns a full star point and a second-try answer half a point. Stars and stickers are saved on this device only.</p>
+      <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, read the picture story, sing or play, take the quiz, then say au revoir. In each story Pierre the rabbit and his friend Lou the cat use the lesson's words; tap <b>Open the book</b> and the story fills the screen; <b>Read to me</b> reads every page in French, then in English (turn off <b>English</b> once the child knows it), and waits on each page while the child finds a word or counts the pictures to win a star. Afterwards, ask the child to tell the story back to you. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice. Tap 🐰🔊 next to any instruction and Pierre reads it aloud, so non-readers can play on their own. In the quiz a child who misses gets a second try; a first-try answer earns a full star point and a second-try answer half a point. Stars and stickers are saved on this device only.</p>
     </details>`;
   document.getElementById("pierreSays").onclick = e => speak("Bonjour, je m'appelle Pierre !", e.currentTarget);
 }
@@ -1543,9 +1626,10 @@ function renderLesson(l) {
       <h4>Quick check (no marks, just stickers)</h4>
       <ul>${l.checks.map(g => `<li>${g}</li>`).join("")}</ul>
       ${STORIES[l.id] ? `<h4>Story time</h4><ul>
-        <li>Read “${STORIES[l.id].title}” together: tap <b>Read to me</b>, or turn the pages yourself and let the child tap the coloured words.</li>
+        <li>Open “${STORIES[l.id].title}” together. It fills the screen, so a tablet or a TV works well. Tap <b>Read to me</b>, or turn the pages yourself and let the child tap the pictures and the coloured words.</li>
+        <li>Each page has a little job for a star: find a word in the picture, count the things, or find the coloured word. With <b>Read to me</b>, Pierre waits for the child to do it. At the end there's a question and a “put the pictures in order” game.</li>
         <li>Then close the screen and ask the child to tell the story back from memory, using the coloured words. Pointing and acting it out count too.</li>
-        <li>Turn off <b>English too</b> once the child knows the story, so they hear only the French.</li></ul>` : ""}
+        <li>Turn off <b>English</b> once the child knows the story, so they hear only the French.</li></ul>` : ""}
     </details>`;
   const story = STORIES[l.id];
   const steps = [
@@ -1588,7 +1672,7 @@ function renderLesson(l) {
       html: () => `
         <h2 class="panel-title">L'histoire · Story time</h2>
         ${hintHTML(SAY_EN.story)}
-        <div class="card storybook" id="story" style="--tone:${l.tone}"></div>`,
+        <div class="card sb-cover" id="story" style="--tone:${l.tone}"></div>`,
       bind: body => runStory(body.querySelector("#story"), l, story)
     },
     song: {
@@ -1683,87 +1767,312 @@ function renderFete(l) {
   }, notes);
 }
 
-/* ---------- Story: turn the pages, hear each line in French (then English if wanted), tap a coloured word to hear it.
-   "Read to me" reads every page in turn and ends on a picture question about the story. ---------- */
+/* ---------- Story: a book cover in the lesson; "Open the book" fills the whole screen with the story.
+   Every picture can be tapped: a lesson word says itself in French, a character hops. Each page also has a little
+   job that earns a star: find a word's picture, count the things in the picture, or find the coloured word.
+   "Read to me" reads every page in turn, waits on each page's job, then ends with a question and a
+   "put the pictures in order" game. ---------- */
 let storyEn = (() => { try { return localStorage.getItem("pf-story-en") !== "0"; } catch (e) { return true; } })();
+const storyBest = () => { try { return JSON.parse(localStorage.getItem("pf-story-stars") || "{}"); } catch (e) { return {}; } };
+/* the family words are drawn as emoji in the word cards but as the cast in the stories */
+const STORY_ALIAS = { "👩": "maman", "👨": "papa", "👦": "frere", "👧": "soeur", "👶": "bebe", "👵": "mamie", "👴": "papi" };
+const graphemesOf = s => typeof Intl !== "undefined" && Intl.Segmenter ? [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(s)].map(x => x.segment) : [...s];
+/* a pic string as a list of rows of { tok, key } so each drawing can be its own button */
+function sceneItems(pic) {
+  const rows = [[]];
+  String(pic || "").split(/(\{[a-z]+(?::[a-z]+)?\}|<br>)/).forEach(part => {
+    if (!part) return;
+    if (part === "<br>") { rows.push([]); return; }
+    if (part[0] === "{") { rows[rows.length - 1].push({ tok: part, key: part.slice(1, -1).split(":")[0], cast: true }); return; }
+    graphemesOf(part).forEach(g => { if (g.trim()) rows[rows.length - 1].push({ tok: g, key: artKey(g) }); });
+  });
+  return rows;
+}
+function artKey(g) { return STORY_ALIAS[g] || ART.MAP[g] || ART.MAP[g.replace(/️/g, "")] || ART.MAP[g + "️"] || g; }
+function wordKey(w) { return w && w.pic ? artKey(graphemesOf(w.pic.replace(/\{|\}/g, ""))[0] || "") : null; }
+/* what the child does on a page to earn its star */
+function pageTask(l, pg, rows) {
+  const items = rows.flat();
+  const marks = [...pg.fr.matchAll(/\[([^\]|]+)\|(\d+)\]/g)].map(m => +m[2]);
+  if (!marks.length) return null;
+  /* all the same thing, and the page counts: tap each one to count it */
+  const nums = marks.map(i => l.words[i].num).filter(Boolean);
+  if (items.length > 1 && items.every(it => it.key === items[0].key) && nums.length) {
+    const start = Math.max(...nums) - items.length + 1;
+    const say = [...Array(items.length)].map((_, k) => l.words.find(w => w.num === start + k));
+    if (start >= 1 && say.every(Boolean)) return { kind: "count", say };
+  }
+  const inPic = marks.filter(i => { const k = wordKey(l.words[i]); return k && items.some(it => it.key === k); });
+  if (inPic.length) return { kind: "find", w: inPic[Math.floor(Math.random() * inPic.length)] };
+  return { kind: "word", w: marks[Math.floor(Math.random() * marks.length)] };
+}
+/* a little "boing" for a character and a "pop" for anything else, made in the browser */
+function sfx(kind) {
+  const ac = audioCtx(); if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.type = kind === "boing" ? "sine" : "triangle";
+  o.frequency.setValueAtTime(kind === "boing" ? 220 : 660, t);
+  o.frequency.exponentialRampToValueAtTime(kind === "boing" ? 520 : 990, t + (kind === "boing" ? 0.18 : 0.06));
+  if (kind === "boing") o.frequency.exponentialRampToValueAtTime(300, t + 0.35);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.4);
+}
+
 function runStory(box, l, st) {
+  const best = storyBest()[l.id];
+  const total = st.pages.filter(pg => pg.fr.includes("|")).length + 2;
+  box.innerHTML = `
+    <div class="cv-art" aria-hidden="true">${ART.html("{pierre:wave}{lou:wave}")}</div>
+    <h3>${st.title}<small>${st.en}</small></h3>
+    <ul class="cv-what"><li>👆 Tap the pictures</li><li>⭐ Find the words</li><li>🔊 Listen to Pierre</li></ul>
+    <button class="btn big green cv-open"><span class="e" aria-hidden="true">📖</span> Open the book</button>
+    ${best ? `<p class="cv-best">Best: ⭐ ${best} / ${total}</p>` : ""}`;
+  box.querySelector(".cv-open").onclick = () => { audioCtx(); openStory(l, st, () => runStory(box, l, st)); };
+}
+
+function openStory(l, st, onClose) {
   const n = st.pages.length;
-  let page = 0;
-  /* keep a coloured word with the comma after it, and French " !" / " ?" with the word before, so lines don't start with punctuation */
-  const frHTML = fr => fr.replace(/ ([!?:;])/g, "\u00a0$1")
-    .replace(/\[([^\]|]+)\|(\d+)\]([,.!?:;\u00a0]*)/g, (_, txt, i, after) => `<span class="nw"><button class="sw" data-w="${i}" aria-label="Hear ${l.words[+i].fr.replace(/"/g, "")}">${txt}</button>${after}</span>`);
-  function draw() {
-    box.classList.toggle("no-en", !storyEn);
-    const dots = `<div class="sb-dots" aria-hidden="true">${[...Array(n + 1)].map((_, i) => `<i${i === page ? ' class="on"' : ""}></i>`).join("")}</div>`;
-    const top = `<div class="sb-top"><h3 class="sb-title">${st.title}<small>${st.en}</small></h3><span class="sb-count">${page < n ? `${page + 1} / ${n}` : "❓"}</span></div>`;
-    if (page < n) {
-      const pg = st.pages[page];
-      box.innerHTML = `${top}
-        <div class="sb-page">
-          <div class="sb-scene${ART.count(pg.pic) > 4 ? " small" : ""}${/🌙|⭐⭐|🌟/.test(pg.pic) ? " night" : ""}" aria-hidden="true">${ART.html(pg.pic)}</div>
+  let page = 0, reading = false, stars = 0, solved = {}, phase = "pages", askTries = 0;
+  const total = st.pages.filter(pg => pg.fr.includes("|")).length + 2;
+  const stage = document.createElement("div");
+  stage.className = "stage"; stage.style.setProperty("--tone", l.tone);
+  stage.setAttribute("role", "dialog"); stage.setAttribute("aria-modal", "true"); stage.setAttribute("aria-label", `${st.title}, ${st.en}`);
+  document.body.appendChild(stage);
+  document.documentElement.classList.add("story-open");
+  const opener = document.activeElement;
+  /* fill the screen where the browser allows it (not on iPhone, where the book still covers the page) */
+  try { if (stage.requestFullscreen && !matchMedia("(display-mode: standalone)").matches) stage.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); } catch (e) {}
+  /* the phone's Back button closes the book instead of leaving the lesson */
+  try { history.pushState({ story: 1 }, ""); } catch (e) {}
+  const onPop = () => close(true);
+  window.addEventListener("popstate", onPop);
+  const onKey = e => {
+    if (e.key === "Escape") close();
+    else if (phase === "pages" && e.key === "ArrowRight") go(page + 1);
+    else if (phase === "pages" && e.key === "ArrowLeft") go(page - 1);
+  };
+  document.addEventListener("keydown", onKey);
+  function close(fromBack) {
+    stopAudio(); reading = false;
+    window.removeEventListener("popstate", onPop); document.removeEventListener("keydown", onKey);
+    try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+    stage.remove(); document.documentElement.classList.remove("story-open");
+    if (!fromBack) try { history.back(); } catch (e) {}
+    if (onClose) onClose();
+    try { (document.querySelector(".cv-open") || opener).focus({ preventScroll: true }); } catch (e) {}
+  }
+  const setReading = on => { reading = on; stage.classList.toggle("reading", on); };
+  const frHTML = fr => fr.replace(/ ([!?:;])/g, " $1")
+    .replace(/\[([^\]|]+)\|(\d+)\]([,.!?:; ]*)/g, (_, txt, i, after) => `<span class="nw"><button class="sw" data-w="${i}" aria-label="Hear ${l.words[+i].fr.replace(/"/g, "")}">${txt}</button>${after}</span>`);
+  const sayOf = w => w.speak || w.fr;
+  const bar = () => `<header class="st-bar">
+      <button class="st-x" aria-label="Close the book">✕</button>
+      <div class="st-title">${st.title}<small>${st.en}</small></div>
+      <span class="st-stars" role="status" aria-label="${stars} stars">⭐ ${stars} / ${total}</span>
+      <button class="chip st-en" aria-pressed="${storyEn}"><span aria-hidden="true">🇬🇧</span><span class="t"> English</span></button>
+    </header>`;
+  const dots = () => `<div class="sb-dots" aria-hidden="true">${[...Array(n + 1)].map((_, i) => `<i${i === Math.min(page, n) ? ' class="on"' : ""}></i>`).join("")}</div>`;
+  function bindBar() {
+    stage.querySelector(".st-x").onclick = () => close();
+    stage.querySelector(".st-en").onclick = e => {
+      storyEn = !storyEn;
+      try { localStorage.setItem("pf-story-en", storyEn ? "1" : "0"); } catch (err) {}
+      e.currentTarget.setAttribute("aria-pressed", String(storyEn));
+      stage.classList.toggle("no-en", !storyEn);
+    };
+  }
+  function addStar() {
+    stars++;
+    const s = stage.querySelector(".st-stars");
+    if (s) { s.textContent = `⭐ ${stars} / ${total}`; s.setAttribute("aria-label", `${stars} stars`); s.classList.remove("bump"); void s.offsetWidth; s.classList.add("bump"); }
+  }
+
+  /* ---- one page of the book ---- */
+  let task = null, counted = [];
+  function drawPage() {
+    phase = "pages";
+    stage.classList.toggle("no-en", !storyEn);
+    const pg = st.pages[page], rows = sceneItems(pg.pic);
+    task = solved[page] ? solved[page] : pageTask(l, pg, rows);
+    counted = [];
+    const cols = Math.max(...rows.map(r => r.length), 1);
+    let idx = 0;
+    const scene = rows.map((r, ri) => (ri ? '<span class="art-br"></span>' : "") + r.map(it => {
+      const wi = l.words.findIndex(w => wordKey(w) === it.key);
+      const label = wi >= 0 ? `Hear ${l.words[wi].fr}` : (it.cast ? ART.NAMES[it.key] || it.key : "Tap me");
+      return `<button class="st-it${it.cast ? " cast" : ""}" data-i="${idx++}" data-key="${it.key}"${wi >= 0 ? ` data-w="${wi}"` : ""} aria-label="${label.replace(/"/g, "")}">${ART.html(it.tok)}</button>`;
+    }).join("")).join("");
+    const night = /🌙|⭐⭐|🌟/.test(pg.pic);
+    const taskHTML = !task ? "" : task.kind === "count"
+      ? `<div class="st-task${task.done ? " done" : ""}"><button class="tk"><span aria-hidden="true">${task.done ? "✅" : "👆"}</span> Count them in French!</button></div>`
+      : `<div class="st-task${task.done ? " done" : ""}"><span>${task.done ? "✅" : "⭐"} ${task.kind === "find" ? "Find it in the picture:" : "Find the word:"}</span>
+          <button class="tk" aria-label="Hear the word to find"><span aria-hidden="true">🔊</span>${task.done ? l.words[task.w].fr : "?"}</button></div>`;
+    stage.innerHTML = `${bar()}
+      <div class="st-main">
+        <div class="st-scene${night ? " night" : ""}"><div class="st-items" style="--cols:${cols};--rows:${rows.length}">${scene}</div></div>
+        <div class="st-text">
+          ${taskHTML}
           <p class="sb-fr" role="button" tabindex="0" aria-label="Hear this page">${frHTML(pg.fr)}</p>
           <p class="sb-en">${pg.en}</p>
         </div>
-        ${dots}
-        <div class="sb-nav">
-          <button class="btn white sb-prev" aria-label="Previous page"${page === 0 ? " disabled" : ""}><span class="arrow" aria-hidden="true">◀</span></button>
-          <button class="btn green sb-read"><span class="go"><span class="e" aria-hidden="true">🔊</span> Read to me</span><span class="stop"><span class="e" aria-hidden="true">⏹️</span> Stop</span></button>
-          <button class="btn white sb-next" aria-label="Next page"><span class="arrow" aria-hidden="true">▶</span></button>
-        </div>
-        <div class="sb-opts"><button class="chip sb-en-toggle" aria-pressed="${storyEn}"><span aria-hidden="true">🇬🇧</span> English too</button></div>`;
-      const fr = box.querySelector(".sb-fr");
-      bindTap(fr, e => { if (!e.target.closest(".sw")) speak(pageItems(page), fr); });
-      box.querySelectorAll(".sw").forEach(b => b.onclick = e => { e.stopPropagation(); const w = l.words[+b.dataset.w]; speak(w.speak || w.fr, b); });
-      box.querySelector(".sb-prev").onclick = () => go(page - 1);
-      box.querySelector(".sb-next").onclick = () => go(page + 1);
-      box.querySelector(".sb-read").onclick = () => { if (box.classList.contains("playing")) return stopAudio(); audioCtx(); readFrom(page); };
-      box.querySelector(".sb-en-toggle").onclick = e => {
-        storyEn = !storyEn;
-        try { localStorage.setItem("pf-story-en", storyEn ? "1" : "0"); } catch (err) {}
-        e.currentTarget.setAttribute("aria-pressed", String(storyEn));
-        box.classList.toggle("no-en", !storyEn);
-      };
-      /* swipe the page to turn it */
-      const pgEl = box.querySelector(".sb-page"); let x0 = null;
-      pgEl.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-      pgEl.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60) go(page + (dx < 0 ? 1 : -1)); });
-    } else {
-      const ws = st.opts.map(i => ({ ...l.words[i], i }));
-      box.innerHTML = `${top}
-        <div class="sb-q">
-          <div class="sb-scene" aria-hidden="true">${ART.html("{pierre:think}{lou:think}")}</div>
-          ${hintHTML(st.ask)}
-          <div class="options">${shuffle(ws).map(w => `<button class="card opt" data-a="${w.i}" style="--tone:${l.tone}" aria-label="${w.fr.replace(/"/g, "")}">${picHTML(w)}<span class="fr">${w.fr}</span></button>`).join("")}</div>
-          <div class="sb-done" hidden>
-            <h3>Bravo ! <span aria-hidden="true">🎉</span></h3>
-            <button class="btn white sb-again"><span class="e" aria-hidden="true">📖</span> Read it again</button>
-          </div>
-        </div>
-        ${dots}`;
-      box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
-        const i = +b.dataset.a, w = l.words[i];
-        if (i === st.answer) {
-          box.querySelectorAll(".opt").forEach(x => x.disabled = true);
-          b.classList.add("right"); chime(true); confetti(40);
-          speak([w.speak || w.fr, "Bravo !"], b);
-          box.querySelector(".sb-done").hidden = false;
-        } else {
-          b.classList.add("tried"); b.disabled = true; chime(false);
-          speak([w.speak || w.fr, "Essaie encore !"], b);
-        }
-      });
-      box.querySelector(".sb-again").onclick = () => go(0);
-    }
+      </div>
+      <nav class="st-nav">
+        <button class="btn white st-prev" aria-label="Previous page"${page === 0 ? " disabled" : ""}><span class="arrow" aria-hidden="true">◀</span></button>
+        <div class="st-mid">${dots()}
+          <button class="btn green sb-read"><span class="go"><span class="e" aria-hidden="true">🔊</span> Read to me</span><span class="stop"><span class="e" aria-hidden="true">⏹️</span> Stop</span></button></div>
+        <button class="btn white st-next${task && task.done ? " ready" : ""}" aria-label="Next page"><span class="arrow" aria-hidden="true">▶</span></button>
+      </nav>`;
+    bindBar();
+    const fr = stage.querySelector(".sb-fr");
+    bindTap(fr, e => { if (!e.target.closest(".sw")) speak(pageItems(page), fr); });
+    stage.querySelectorAll(".sw").forEach(b => b.onclick = e => { e.stopPropagation(); tapWord(b); });
+    stage.querySelectorAll(".st-it").forEach(b => b.onclick = () => tapItem(b));
+    const tk = stage.querySelector(".st-task .tk");
+    if (tk) tk.onclick = () => sayTask(tk);
+    stage.querySelector(".st-prev").onclick = () => { setReading(false); go(page - 1); };
+    stage.querySelector(".st-next").onclick = () => { setReading(false); go(page + 1); };
+    stage.querySelector(".sb-read").onclick = () => { if (reading) { setReading(false); return stopAudio(); } audioCtx(); readFrom(page); };
+    /* swipe the picture to turn the page */
+    const sc = stage.querySelector(".st-scene"); let x0 = null;
+    sc.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    sc.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) { setReading(false); go(page + (dx < 0 ? 1 : -1)); } });
   }
   const pageItems = p => [storyText(st.pages[p].fr), ...(storyEn ? [{ en: st.pages[p].en }] : [])];
-  function go(p) { stopAudio(); page = Math.max(0, Math.min(n, p)); draw(); }
-  /* Read this page, then turn to the next one and carry on; any other tap stops it (stopAudio clears the queue) */
-  function readFrom(p, delay) {
-    stopAudio(); page = p; draw();
-    if (p >= n) { speak([{ en: SAY_EN.storyend }, { en: st.ask }]); return; }
-    speak([...pageItems(p), () => readFrom(p + 1, 700)], box, delay);
+  function taskSpeech() {
+    if (!task || task.done) return [];
+    if (task.kind === "count") return [{ en: SAY_EN.storycount }];
+    return [{ en: task.kind === "find" ? SAY_EN.storyfind : SAY_EN.storyword }, sayOf(l.words[task.w])];
   }
-  draw();
+  function sayTask(el) { if (task && task.done) return speak(task.kind === "count" ? task.say.map(sayOf) : sayOf(l.words[task.w]), el); speak(taskSpeech(), el); }
+  function bubble(el, text) {
+    el.querySelectorAll(".say").forEach(x => x.remove());
+    const b = document.createElement("span"); b.className = "say"; b.textContent = text; el.appendChild(b);
+    setTimeout(() => b.remove(), 1600);
+  }
+  function anim(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 900); }
+  function solve(el) {
+    task.done = true; solved[page] = task; addStar(); chime(true); confetti(24);
+    const t = stage.querySelector(".st-task");
+    if (t) {
+      t.classList.add("done");
+      t.querySelector(".tk").innerHTML = `<span aria-hidden="true">✅</span>${task.kind === "count" ? " Bravo!" : " " + l.words[task.w].fr}`;
+      if (task.kind !== "count") t.firstElementChild.textContent = t.firstElementChild.textContent.replace("⭐", "✅");
+    }
+    stage.querySelector(".st-next").classList.add("ready");
+    const after = reading ? [() => { if (reading) readFrom(page + 1, 600); }] : [];
+    speak([...(task.kind === "count" ? [] : [sayOf(l.words[task.w])]), "Bravo !", ...after], el, task.kind === "count" ? 500 : 0);
+  }
+  function tapItem(b) {
+    const k = b.dataset.key, wi = b.dataset.w !== undefined ? +b.dataset.w : -1;
+    if (task && task.kind === "count" && !task.done) {
+      if (!counted.includes(b)) {
+        counted.push(b);
+        const w = task.say[counted.length - 1];
+        const num = document.createElement("span"); num.className = "num"; num.textContent = w.num; b.appendChild(num);
+        anim(b, "hop"); speak(sayOf(w), b);
+        if (counted.length === task.say.length) solve(b);
+      } else { anim(b, "wig"); sfx("pop"); }
+      return;
+    }
+    if (task && task.kind === "find" && !task.done && wordKey(l.words[task.w]) === k) {
+      b.classList.add("found"); anim(b, "hop"); bubble(b, l.words[task.w].fr); flashWord(task.w); solve(b); return;
+    }
+    if (wi >= 0) { anim(b, b.classList.contains("cast") ? "hop" : "wig"); bubble(b, l.words[wi].fr); flashWord(wi); speak(sayOf(l.words[wi]), b); return; }
+    if (b.classList.contains("cast")) { anim(b, "hop"); sfx("boing"); bubble(b, ART.NAMES[k] || ""); return; }
+    anim(b, "wig"); sfx("pop");
+  }
+  function flashWord(wi) { stage.querySelectorAll(`.sw[data-w="${wi}"]`).forEach(s => anim(s, "flash")); }
+  function tapWord(b) {
+    const wi = +b.dataset.w, w = l.words[wi];
+    if (task && task.kind === "word" && !task.done) {
+      if (wi === task.w) { b.classList.add("found"); solve(b); return; }
+      anim(b, "nope"); chime(false); speak(sayOf(w), b); return;
+    }
+    stage.querySelectorAll(`.st-it[data-w="${wi}"]`).forEach(it => anim(it, "wig"));
+    speak(sayOf(w), b);
+  }
+  function go(p) { stopAudio(); page = Math.max(0, Math.min(n, p)); if (page < n) drawPage(); else drawAsk(); }
+  /* Read this page, then its job (wait for the child), then turn the page and carry on. Stop or any page turn ends it. */
+  function readFrom(p, delay) {
+    stopAudio(); setReading(true); page = p;
+    if (p >= n) { setReading(false); drawAsk(true); return; }
+    drawPage(); setReading(true);
+    const job = taskSpeech();
+    speak([...pageItems(p), ...(job.length ? job : [() => { if (reading) readFrom(p + 1, 700); }])], stage.querySelector(".sb-fr"), delay);
+  }
+
+  /* ---- the end: a question about the story ---- */
+  function drawAsk(spoken) {
+    phase = "ask"; page = n; askTries = 0;
+    const ws = st.opts.map(i => ({ ...l.words[i], i }));
+    stage.innerHTML = `${bar()}
+      <div class="st-end">
+        <div class="who" aria-hidden="true">${ART.html("{pierre:think}{lou:think}")}</div>
+        ${hintHTML(st.ask)}
+        <div class="options">${shuffle(ws).map(w => `<button class="card opt" data-a="${w.i}" style="--tone:${l.tone}" aria-label="${w.fr.replace(/"/g, "")}">${picHTML(w)}<span class="fr">${w.fr}</span></button>`).join("")}</div>
+      </div>
+      <nav class="st-nav"><button class="btn white st-prev" aria-label="Previous page"><span class="arrow" aria-hidden="true">◀</span></button><div class="st-mid">${dots()}</div><span></span></nav>`;
+    bindBar();
+    stage.querySelector(".st-prev").onclick = () => go(n - 1);
+    stage.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const i = +b.dataset.a, w = l.words[i];
+      if (i === st.answer) {
+        stage.querySelectorAll(".opt").forEach(x => x.disabled = true);
+        b.classList.add("right"); chime(true); confetti(40);
+        if (!askTries) addStar();
+        speak([sayOf(w), "Bravo !", () => drawOrder(true)], b);
+      } else {
+        askTries++; b.classList.add("tried"); b.disabled = true; chime(false);
+        speak([sayOf(w), "Essaie encore !"], b);
+      }
+    });
+    if (spoken) speak([{ en: SAY_EN.storyend }, { en: st.ask }]);
+  }
+
+  /* ---- then: tap three pictures from the story in the order they happened ---- */
+  function drawOrder(spoken) {
+    phase = "order";
+    const picks = [0, Math.floor((n - 1) / 2), n - 1];
+    let next = 0, misses = 0;
+    stage.innerHTML = `${bar()}
+      <div class="st-end">
+        ${hintHTML(SAY_EN.storyorder)}
+        <div class="st-order">${shuffle(picks).map(p => `<button class="st-card${ART.count(st.pages[p].pic) > 4 ? " small" : ""}" data-p="${p}" aria-label="${st.pages[p].en.replace(/"/g, "")}">${ART.html(st.pages[p].pic)}</button>`).join("")}</div>
+      </div>
+      <nav class="st-nav"><span></span><div class="st-mid">${dots()}</div><span></span></nav>`;
+    bindBar();
+    stage.querySelectorAll(".st-card").forEach(b => b.onclick = () => {
+      if (b.classList.contains("got")) return;
+      const p = +b.dataset.p;
+      if (p === picks[next]) {
+        next++; b.classList.add("got"); b.insertAdjacentHTML("beforeend", `<span class="n" aria-hidden="true">${next}</span>`); chime(true);
+        if (next === picks.length) { if (!misses) addStar(); speak(["Bravo !", () => setTimeout(drawDone, 300)], b); }
+        else speak(storyText(st.pages[p].fr), b);
+      } else { misses++; anim(b, "nope"); chime(false); }
+    });
+    if (spoken) speak([{ en: SAY_EN.storyorder }]);
+  }
+
+  function drawDone() {
+    phase = "done";
+    const all = storyBest(); if (!all[l.id] || stars > all[l.id]) { all[l.id] = stars; try { localStorage.setItem("pf-story-stars", JSON.stringify(all)); } catch (e) {} }
+    stage.innerHTML = `${bar()}
+      <div class="st-end st-done">
+        <div class="who" aria-hidden="true">${ART.html("{pierre:cheer}{lou:cheer}")}</div>
+        <h3>Fin ! The end! <span aria-hidden="true">🎉</span></h3>
+        <p class="big-stars">⭐ ${stars} / ${total}</p>
+        <div class="row">
+          <button class="btn white st-again"><span class="e" aria-hidden="true">📖</span> Read it again</button>
+          <button class="btn green st-close"><span class="e" aria-hidden="true">✅</span> Close the book</button>
+        </div>
+      </div>`;
+    bindBar(); confetti(70);
+    speak([{ en: SAY_EN.storydone }]);
+    stage.querySelector(".st-again").onclick = () => { stars = 0; solved = {}; go(0); };
+    stage.querySelector(".st-close").onclick = () => close();
+  }
+  drawPage();
+  stage.querySelector(".st-x").focus({ preventScroll: true });
 }
 
 /* ---------- Match: a memory game. Every card says its French word when it turns over. ---------- */
