@@ -176,6 +176,23 @@ svg.art.cast { width: 1.15em; height: 1.15em; }
 .tile h2 { font-size: 1.55rem; }
 .tile .en { color: var(--muted); font-weight: 700; }
 .tile.next { border-color: var(--sun); }
+.tile.locked .bigicon, .tile.locked .num { filter: grayscale(1); opacity: .45; }
+.tile.locked h2, .tile.locked .en { opacity: .55; }
+.tile.locked:hover { transform: none; }
+.tile.locked:hover .bigicon { animation: none; }
+.tile .lock { position: absolute; top: 10px; right: 12px; font-size: 1.6rem; }
+.unit-lock { font-family: var(--body, inherit); font-size: 1rem; font-weight: 700; color: var(--muted); background: var(--soft); border-radius: 999px; padding: 4px 14px; }
+.unlock { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px; }
+.unlock input { font: inherit; font-size: 1.1rem; width: 6em; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--soft); background: var(--card); color: inherit; }
+.unlock-msg { color: var(--muted); font-weight: 700; }
+.locked-view { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px; }
+.locked-view .pierre { font-size: 100px; }
+.locked-view .need { display: grid; gap: 12px; width: min(100%, 460px); margin: 6px 0 10px; }
+.need-item { display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none; padding: 10px 16px; border: 3px solid var(--tone); }
+.need-item .bigicon { width: 58px; height: 58px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 32px; background: var(--tone); }
+.need-item .bigicon svg.art { width: 1.2em; height: 1.2em; }
+.need-item b { display: block; font-family: var(--display); font-size: 1.25rem; }
+.need-item small { color: var(--muted); font-weight: 700; font-size: .95rem; }
 .tile .go { position: absolute; top: -14px; right: 14px; background: var(--sun); color: #2b2300; font-family: var(--display);
   font-weight: 700; font-size: .95rem; padding: 4px 12px; border-radius: 999px; box-shadow: 0 3px 0 #d9a800; animation: bob 1.4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-4px) } }
@@ -1235,6 +1252,39 @@ function saveStars(id, s) {
   try { localStorage.setItem("pf-stars", JSON.stringify(all)); } catch (e) {}
 }
 
+/* ---------- Unit locks ----------
+   A unit opens only when the unit before it is finished: every lesson quiz done (at least one star)
+   and the unit's big quiz passed (6 of 8). Inside an open unit the lessons can be taken in any order;
+   the review party opens once all of its lessons are done. A grown-up can unlock everything. */
+function loadPassed() {
+  let p = {};
+  try { p = JSON.parse(localStorage.getItem("pf-passed") || "{}"); } catch (e) {}
+  /* a perfect big quiz from before locks existed is a pass too */
+  const st = loadStars();
+  FETES.forEach(f => { if (st[f.id] === 3) p[f.id] = true; });
+  return p;
+}
+function savePassed(id) {
+  const p = loadPassed(); p[id] = true;
+  try { localStorage.setItem("pf-passed", JSON.stringify(p)); } catch (e) {}
+}
+const unlockedAll = () => { try { return localStorage.getItem("pf-unlock-all") === "1"; } catch (e) { return false; } };
+const isDone = (l, st = loadStars(), ps = loadPassed()) => l.n ? (st[l.id] || 0) > 0 : !!ps[l.id];
+/* what is still needed before l opens (empty when it is open) */
+function needsFor(l) {
+  if (unlockedAll()) return [];
+  const st = loadStars(), ps = loadPassed(), need = [];
+  /* only the earliest unit that is still unfinished, so the list stays short */
+  for (const u of UNITS.filter(u => u.n <= l.unit)) {
+    if (u.n < l.unit || !l.n) LESSONS.filter(x => x.unit === u.n && !isDone(x, st, ps)).forEach(x => need.push(x));
+    if (u.n < l.unit && !ps[u.fete.id]) need.push(u.fete);
+    if (need.length) break;
+  }
+  return need;
+}
+const isOpen = l => !needsFor(l).length;
+const unitOpen = n => n === 1 || isOpen(LESSONS.find(x => x.unit === n));
+
 /* ---------- Audio ----------
    Every word is pre-recorded with a neural French voice and published beside the page as audio/<id>.mp3.
    The file name is a hash of the spoken text, so the French strings above must not change without new clips.
@@ -1510,7 +1560,9 @@ const SAY_EN = {
   storycount: "Tap each one to count them in French!",
   storyend: "The end! Now answer my question about the story.",
   storyorder: "What happened first? Tap the pictures in story order!",
-  storydone: "What a great reader! Look at all your stars!"
+  storydone: "What a great reader! Look at all your stars!",
+  locked: "Not yet! Finish these first, then this one opens.",
+  unlocked: "Hooray! You passed! The next unit is open!"
 };
 window.allEnClips = () => {
   const t = [...Object.values(SAY_EN), ...Object.values(STORIES).flatMap(s => [...s.pages.map(p => p.en), s.ask])];
@@ -1542,7 +1594,8 @@ function bindTap(el, fn) {
 function renderHome() {
   const stars = loadStars();
   const total = ORDER.reduce((s, l) => s + (stars[l.id] || 0), 0);
-  const next = ORDER.find(l => !stars[l.id]);
+  const passed = loadPassed();
+  const next = ORDER.find(l => !isDone(l, stars, passed));
   $app.innerHTML = `
     <section class="card hero">
       <div class="pierre" aria-hidden="true">${ART.html("{pierre:wave}")}</div>
@@ -1554,17 +1607,18 @@ function renderHome() {
       </div>
     </section>
     ${UNITS.map(u => `
-    <h2 class="unit-title"><span class="unit-n">${u.title}</span> ${u.en}</h2>
+    <h2 class="unit-title"><span class="unit-n">${u.title}</span> ${u.en}${unitOpen(u.n) ? "" : `<span class="unit-lock"><span aria-hidden="true">🔒</span> Pass ${UNITS[u.n - 2].title} to open</span>`}</h2>
     <div class="lessons">
-      ${ORDER.filter(l => l.unit === u.n).map(l => `
-        <a class="card tile${next && next.id === l.id ? " next" : ""}" href="#${l.id}" style="--tone:${l.tone}" aria-label="${l.n ? "Lesson " + l.n : "Finale"}: ${l.title} ${l.en}">
-          ${next && next.id === l.id ? '<span class="go">Start here!</span>' : ""}
+      ${ORDER.filter(l => l.unit === u.n).map(l => { const open = isOpen(l); return `
+        <a class="card tile${next && next.id === l.id && open ? " next" : ""}${open ? "" : " locked"}" href="#${l.id}" style="--tone:${l.tone}" aria-label="${l.n ? "Lesson " + l.n : "Finale"}: ${l.title} ${l.en}${open ? "" : " (locked)"}">
+          ${next && next.id === l.id && open ? '<span class="go">Start here!</span>' : ""}
+          ${open ? "" : '<span class="lock" aria-hidden="true">🔒</span>'}
           <span class="num" aria-hidden="true">${l.n || "🎈"}</span>
           <span class="bigicon" aria-hidden="true">${ART.html(l.icon)}</span>
           <h2>${l.title}</h2>
           <span class="en">${l.en}</span>
           ${starsHTML(stars[l.id] || 0)}
-        </a>`).join("")}
+        </a>`; }).join("")}
     </div>`).join("")}
     <section class="card album" aria-labelledby="albumTitle">
       <h2 id="albumTitle"><span aria-hidden="true">📒</span> Mon album · My stickers</h2>
@@ -1578,8 +1632,30 @@ function renderHome() {
     <details class="card notes grownups">
       <summary><span aria-hidden="true">${ART.html("🧑‍🏫")}</span> For the grown-up</summary>
       <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, read the picture story, sing or play, take the quiz, then say au revoir. In each story Pierre the rabbit and his friend Lou the cat use the lesson's words; tap <b>Open the book</b> and the story fills the screen; <b>Read to me</b> reads every page in French, then in English (turn off <b>English</b> once the child knows it), and waits on each page while the child finds a word or counts the pictures to win a star. Afterwards, ask the child to tell the story back to you. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice. Tap 🐰🔊 next to any instruction and Pierre reads it aloud, so non-readers can play on their own. In the quiz a child who misses gets a second try; a first-try answer earns a full star point and a second-try answer half a point. Stars and stickers are saved on this device only.</p>
+      <p><b>Units open one at a time.</b> To open the next unit, the child finishes every lesson quiz in the unit and then passes the big quiz at the review party (6 of 8). The review party opens once all its lessons are done. If the child already knows a unit, you can open everything:</p>
+      <div class="unlock" id="unlockBox">${unlockedAll()
+        ? '<button class="btn white" id="relock"><span class="e" aria-hidden="true">🔒</span> Lock the units again</button>'
+        : '<button class="btn white" id="unlockAll"><span class="e" aria-hidden="true">🔓</span> Open all units</button>'}</div>
     </details>`;
   document.getElementById("pierreSays").onclick = e => speak("Bonjour, je m'appelle Pierre !", e.currentTarget);
+  const ub = document.getElementById("unlockBox");
+  const rl = document.getElementById("relock");
+  if (rl) rl.onclick = () => { try { localStorage.removeItem("pf-unlock-all"); } catch (e) {} renderHome(); document.querySelector(".grownups").open = true; };
+  const ua = document.getElementById("unlockAll");
+  /* a sum a 6-year-old can't do yet keeps the button for grown-ups */
+  if (ua) ua.onclick = () => {
+    const a = 12 + Math.floor(Math.random() * 8), b = 6 + Math.floor(Math.random() * 4);
+    ub.innerHTML = `<label for="unlockAns">Grown-ups only: what is ${a} × ${b}?</label>
+      <input id="unlockAns" inputmode="numeric" maxlength="4" autocomplete="off">
+      <button class="btn white" id="unlockGo">Open</button> <span class="unlock-msg" role="status"></span>`;
+    const inp = ub.querySelector("#unlockAns"); inp.focus();
+    const go = () => {
+      if (+inp.value.trim() === a * b) { try { localStorage.setItem("pf-unlock-all", "1"); } catch (e) {} renderHome(); document.querySelector(".grownups").open = true; }
+      else { ub.querySelector(".unlock-msg").textContent = "Not quite. Try again."; inp.select(); }
+    };
+    ub.querySelector("#unlockGo").onclick = go;
+    inp.onkeydown = e => { if (e.key === "Enter") go(); };
+  };
 }
 
 function headHTML(l, kicker, goal) {
@@ -1733,6 +1809,24 @@ function renderLesson(l) {
       bind: body => quizIntro(body.querySelector("#quiz"), l.id, l.words.map(w => ({ ...w, tone: l.tone })), 5)
     }
   }, notes);
+}
+
+function renderLocked(l) {
+  const need = needsFor(l);
+  $app.innerHTML = `
+    <section class="card locked-view" style="--tone:${l.tone}">
+      <div class="pierre" aria-hidden="true">${ART.html("{pierre:hold}")}</div>
+      <span class="kicker"><span aria-hidden="true">🔒</span> ${UNITS[l.unit - 1].title} · ${l.title}</span>
+      <h1>Pas encore ! Not yet!</h1>
+      ${hintHTML("Finish these first, then this one opens:", "", SAY_EN.locked, true)}
+      <div class="need">${need.map(x => `
+        <a class="card need-item" href="#${x.id}" style="--tone:${x.tone}">
+          <span class="bigicon" aria-hidden="true">${ART.html(x.icon)}</span>
+          <span><b>${x.title}</b><small>${x.n ? `Lesson ${x.n}: do the quiz` : "Pass the big quiz (6 of 8)"}${isOpen(x) ? "" : " <span aria-hidden=\"true\">🔒</span>"}</small></span>
+        </a>`).join("")}</div>
+      <a class="btn white" href="#"><span class="e" aria-hidden="true">🏠</span> Home</a>
+    </section>`;
+  sayEn(SAY_EN.locked);
 }
 
 function renderFete(l) {
@@ -2213,9 +2307,12 @@ function runQuiz(box, id, pool, count, cert) {
     const score = results.reduce((a, b) => a + b, 0);
     const ratio = score / count;
     const stars = ratio === 1 ? 3 : ratio >= .6 ? 2 : right > 0 ? 1 : 0;
+    const unitN = ORDER.find(x => x.id === id).unit;
+    const wasOpen = !UNITS[unitN] || unitOpen(unitN + 1);  /* to cheer only the first time a unit opens */
     const newSticker = stars > 0 && !loadStars()[id];
     saveStars(id, stars);
     const passed = cert && score >= 6;
+    if (passed) savePassed(id);
     const msg = stars === 3 ? "Parfait ! Perfect!" : stars === 2 ? "Très bien ! Very good!" : "Bon effort ! Good try!";
     const idx = ORDER.findIndex(x => x.id === id);
     const nextL = ORDER[idx + 1];  /* after a unit's party, this is the next unit's first lesson */
@@ -2224,11 +2321,12 @@ function runQuiz(box, id, pool, count, cert) {
       ${starsHTML(stars)}
       <h3>${msg}</h3>
       <p>You got ${right} of ${count} right.</p>
+      ${passed && !wasOpen && nextL ? `<div class="newsticker unlocked"><span class="stk" aria-hidden="true">🔓</span><span>${UNITS[nextL.unit - 1].title} is open!<small>${UNITS[nextL.unit - 1].en}: new lessons are waiting.</small></span></div>` : ""}
       ${newSticker ? `<div class="newsticker"><span class="stk" aria-hidden="true">${stickerHTML(id)}</span><span>New sticker!<small>It's in your album on the home page.</small></span></div>` : ""}
       <div class="btns">
         <button class="btn white" id="again"><span class="e" aria-hidden="true">🔁</span> Play again</button>
-        ${nextL ? `<a class="btn" href="#${nextL.id}" style="--c:${nextL.tone};--ci:#fff"><span class="e" aria-hidden="true">${ART.html(nextL.icon)}</span> Next: ${nextL.title}</a>` : ""}
-        ${!cert ? '<a class="btn white" href="#"><span class="e" aria-hidden="true">🏠</span> Home</a>' : ""}
+        ${nextL && isOpen(nextL) ? `<a class="btn" href="#${nextL.id}" style="--c:${nextL.tone};--ci:#fff"><span class="e" aria-hidden="true">${ART.html(nextL.icon)}</span> Next: ${nextL.title}</a>` : ""}
+        ${!cert || !passed ? '<a class="btn white" href="#"><span class="e" aria-hidden="true">🏠</span> Home</a>' : ""}
       </div>
     </div>
     ${passed ? `<div class="cert">
@@ -2244,7 +2342,7 @@ function runQuiz(box, id, pool, count, cert) {
       <div><button class="btn white" id="printCert"><span class="e" aria-hidden="true">🖨️</span> Print it</button></div>
     </div>` : cert ? `<p class="hint" style="text-align:center">Get 6 of 8 to earn your certificate (a second-try answer counts as half). Essaie encore ! (Try again!)</p>` : ""}`;
     if (stars >= 2 || passed) confetti(passed ? 140 : 80);
-    speak(newSticker ? [msg.split("!")[0] + " !", { en: SAY_EN.sticker }] : msg.split("!")[0] + " !");
+    speak(passed && !wasOpen && nextL ? [msg.split("!")[0] + " !", { en: SAY_EN.unlocked }] : newSticker ? [msg.split("!")[0] + " !", { en: SAY_EN.sticker }] : msg.split("!")[0] + " !");
     box.querySelector("#again").onclick = () => runQuiz(box, id, pool, count, cert);
     const ci = box.querySelector("#certInput");
     if (ci) ci.oninput = () => { box.querySelector("#certName").textContent = ci.value.trim() || "…"; };
@@ -2261,7 +2359,8 @@ function route() {
   stopAudio();
   document.getElementById("confetti").innerHTML = "";
   const f = FETES.find(x => x.id === h);
-  if (l) renderLesson(l); else if (f) renderFete(f); else renderHome();
+  if ((l || f) && !isOpen(l || f)) renderLocked(l || f);
+  else if (l) renderLesson(l); else if (f) renderFete(f); else renderHome();
   window.scrollTo(0, 0);
   updatePill();
 }
