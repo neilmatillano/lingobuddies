@@ -1287,8 +1287,12 @@ function speak(text, el, delay) {
 
 /* Pierre explains in English, for children who can't read the instructions yet. Clips live in audio/en/. */
 function sayEn(text, el) { return speak([{ en: text }], el); }
-function hintHTML(text, cls, spoken) {
-  return `<p class="hint${cls ? " " + cls : ""}"><button class="hear-hint" data-en="${(spoken || text).replace(/"/g, "&quot;")}" aria-label="Pierre reads this out loud"><span aria-hidden="true">${PIERRE_HEAD}🔊</span></button><span>${text}</span></p>`;
+/* Instructions Pierre reads aloud show only his button: the words are in the audio,
+   and the full sentence stays in the button's label for screen readers.
+   Pass show = true to keep the words on screen too (the story question). */
+function hintHTML(text, cls, spoken, show) {
+  const said = spoken || text;
+  return `<p class="hint${cls ? " " + cls : ""}${show ? "" : " voice-only"}"><button class="hear-hint" data-en="${said.replace(/"/g, "&quot;")}" aria-label="Pierre reads this out loud: ${said.replace(/"/g, "&quot;")}"><span aria-hidden="true">${PIERRE_HEAD}🔊</span></button>${show ? `<span>${text}</span>` : ""}</p>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-en]"); if (b) sayEn(b.dataset.en, b); });
 
@@ -2008,7 +2012,7 @@ function openStory(l, st, onClose) {
     stage.innerHTML = `${bar()}
       <div class="st-end">
         <div class="who" aria-hidden="true">${ART.html("{pierre:think}{lou:think}")}</div>
-        ${hintHTML(st.ask)}
+        ${hintHTML(st.ask, "", "", true)}
         <div class="options">${shuffle(ws).map(w => `<button class="card opt" data-a="${w.i}" style="--tone:${l.tone}" aria-label="${w.fr.replace(/"/g, "")}">${picHTML(w)}<span class="fr">${w.fr}</span></button>`).join("")}</div>
       </div>
       <nav class="st-nav"><button class="btn white st-prev" aria-label="Previous page"><span class="arrow" aria-hidden="true">◀</span></button><div class="st-mid">${dots()}</div><span></span></nav>`;
@@ -2120,7 +2124,7 @@ function quizIntro(box, id, pool, count, cert) {
   box.innerHTML = `<div class="result">
       <div class="pierre" aria-hidden="true">${ART.html("{pierre:wave}")}</div>
       <h3>Ready to play?</h3>
-      <p>${count} questions. Pierre says a word, you tap its picture.<br><button class="hear-hint inline" data-en="${SAY_EN.ready}" aria-label="Pierre reads this out loud"><span aria-hidden="true">${PIERRE_HEAD}🔊</span></button></p>
+      <p><button class="hear-hint inline" data-en="${SAY_EN.ready}" aria-label="Pierre reads this out loud: ${SAY_EN.ready}"><span aria-hidden="true">${PIERRE_HEAD}🔊</span></button></p>
       <button class="btn big green" id="startQuiz"><span class="e" aria-hidden="true">▶️</span> Let's go!</button></div>`;
   box.querySelector("#startQuiz").onclick = () => runQuiz(box, id, pool, count, cert);
 }
