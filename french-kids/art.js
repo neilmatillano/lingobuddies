@@ -81,7 +81,7 @@
   const zzz = (x, y) => `<text x="${x}" y="${y}" font-family="Fredoka,sans-serif" font-weight="700" font-size="14" fill="#7c8db5" stroke="none">z<tspan dy="-7" font-size="10">z</tspan></text>`;
   const scarf = (col) => P("M30 66 q20 10 40 0 l1 6 q-21 10 -42 0z", col) + P("M56 70 l8 2 l2 14 l-8 -2z", col) + L("M58 78 l6 1.5", 2, "#fff");
 
-  /* Pierre's French things: a red beret, a striped marinière, a red neckerchief and a baguette under his arm */
+  /* Pierre's French things: a blue beret, a striped marinière, a red neckerchief and a baguette under his arm */
   /* a floppy painter's beret, tipped well over to one side, with its little stalk on top */
   const beret = (col, dark) => P("M29 35 q-3 -10 10 -15 q14 -6 30 -1 q13 5 12 12 q-26 9 -52 4z", col) + L("M32 34.5 q24 5 47 -3", 2.4, dark) + E(48, 23, 10, 3, "#fff", false, -10).replace("/>", ' opacity=".3"/>') + P("M47 19.5 q-1 -6 4 -8", "none").replace('fill="none"', 'fill="none" stroke-width="3.6"');
   /* a sailor's marinière: navy stripes across the body, cut to fit the round tummy */
@@ -92,7 +92,7 @@
 
   /* the family */
   const FAM = {
-    pierre: m => rabbit({ mood: m, tummy: false, under: "", stripes: mariniere(50, 80, 17, 15, "#2f4a9e"), neck: neckerchief("#e03131"), top: beret("#e03131", "#a51d1d"), prop: baguette }),
+    pierre: m => rabbit({ mood: m, tummy: false, under: "", stripes: mariniere(50, 80, 17, 15, "#2f4a9e"), neck: neckerchief("#e03131"), top: beret("#2f5bd3", "#1f3f9e"), prop: baguette }),
     maman: m => rabbit({ mood: m, fur: "#f3e7da", body: "#f783ac", tummy: "#ffd8e6",
       top: C(66, 30, 5, "#ffd43b") + [0, 72, 144, 216, 288].map(a => C(66 + 6 * Math.cos(a * Math.PI / 180), 30 + 6 * Math.sin(a * Math.PI / 180), 3.6, "#fff")).join("") + C(66, 30, 3.4, "#ffd43b"),
       top2: [40, 45, 50, 55, 60].map((x, i) => C(x, 70.5 + (i === 2 ? 1.2 : i % 4 ? .8 : 0), 2.2, "#fff")).join("") }),
@@ -317,7 +317,7 @@
   A.pique = A.panier;
 
   /* walking away: Pierre from behind with his tail */
-  A.walk = E(39, 21, 8, 19, "#fdfbf7", true, -12) + E(62, 21, 8, 19, "#fdfbf7", true, 18) + E(50, 80, 17, 15, "#fdfbf7") + mariniere(50, 80, 17, 15, "#2f4a9e") + C(50, 86, 6, "#fff") + E(40, 94, 8, 4.5, "#fdfbf7") + E(62, 92, 8, 4.5, "#fdfbf7", true, -20) + G(baguette, "translate(100 0) scale(-1 1)") + E(32, 76, 5, 8, "#fdfbf7", true, 30) + E(68, 76, 5, 8, "#fdfbf7", true, -30) + E(50, 49, 24, 20.5, "#fdfbf7") + neckerchief("#e03131") + beret("#e03131", "#a51d1d") + E(78, 28, 0, 0, "none") + C(80, 30, 9, "#ffe066", false).replace("/>", ' opacity=".7"/>') + `<text x="74" y="36" font-size="16" stroke="none" fill="${INK}" font-family="Fredoka,sans-serif" font-weight="700">♪</text>`;
+  A.walk = E(39, 21, 8, 19, "#fdfbf7", true, -12) + E(62, 21, 8, 19, "#fdfbf7", true, 18) + E(50, 80, 17, 15, "#fdfbf7") + mariniere(50, 80, 17, 15, "#2f4a9e") + C(50, 86, 6, "#fff") + E(40, 94, 8, 4.5, "#fdfbf7") + E(62, 92, 8, 4.5, "#fdfbf7", true, -20) + G(baguette, "translate(100 0) scale(-1 1)") + E(32, 76, 5, 8, "#fdfbf7", true, 30) + E(68, 76, 5, 8, "#fdfbf7", true, -30) + E(50, 49, 24, 20.5, "#fdfbf7") + neckerchief("#e03131") + beret("#2f5bd3", "#1f3f9e") + E(78, 28, 0, 0, "none") + C(80, 30, 9, "#ffe066", false).replace("/>", ' opacity=".7"/>') + `<text x="74" y="36" font-size="16" stroke="none" fill="${INK}" font-family="Fredoka,sans-serif" font-weight="700">♪</text>`;
 
   /* ---- emoji → drawing ---- */
   const MAP = {
