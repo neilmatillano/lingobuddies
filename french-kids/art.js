@@ -91,23 +91,39 @@
   const baguette = G(E(0, 0, 5.2, 22, "#e8a84c") + E(-1.6, -4, 1.6, 12, "#fff", false).replace("/>", ' opacity=".35"/>') + L("M-3 -13 l5 -3 M-3 -3 l5 -3 M-3 7 l5 -3", 1.8, "#a8641f"), "translate(27 77) rotate(32)");
 
   /* the family */
+  /* more French things for the rest of the cast */
+  const flower = (x, y) => C(x, y, 5, "#ffd43b") + [0, 72, 144, 216, 288].map(a => C(x + 6 * Math.cos(a * Math.PI / 180), y + 6 * Math.sin(a * Math.PI / 180), 3.6, "#fff")).join("") + C(x, y, 3.4, "#ffd43b");
+  const tricolourBow = (x, y, s) => P(`M${x} ${y} l${-9 * s} ${-5 * s} v${10 * s}z`, "#2f5bd3") + P(`M${x} ${y} l${9 * s} ${-5 * s} v${10 * s}z`, "#e03131") + C(x, y, 2.8 * s, "#fff");
+  const curlyMoustache = col => P("M50 60 q-5 -4 -10 -1 q-4 2 -6 -2 q-1 6 5 6 q6 1 11 -2 q5 3 11 2 q6 0 5 -6 q-2 4 -6 2 q-5 -3 -10 1z", col);
+  const croissant = G(E(-8, 2, 5, 4.5, "#f0a94a", true, 35) + E(8, 2, 5, 4.5, "#f0a94a", true, -35) + E(0, -2, 6.5, 6, "#f5b95e") + L("M-3 -6 q3 4 0 8 M3 -6 q-3 4 0 8", 1.6, "#b8732a"), "translate(25 78) rotate(-25) scale(1.35)");
+  const lavender = [[-5, 0], [0, -3], [5, 0]].map(([dx, dy]) => L(`M${28 + dx * .4} 96 L${24 + dx} ${66 + dy}`, 2, "#2f9e44") + [0, 4, 8, 12].map(k => E(24 + dx + k * .13, 64 + dy + k, 2.6, 2, "#9775fa", false)).join("")).join("") + R(21, 84, 14, 6, 3, "#fff", true, -12);
+  const flag = L("M25 98 V60", 2.6, "#8a5a3b") + R(4, 61, 7, 14, 0, "#2f5bd3") + R(11, 61, 7, 14, 0, "#fff") + R(18, 61, 7, 14, 0, "#e03131") + C(25, 59, 2.2, "#ffd43b");
+  const boule = C(25, 84, 8, "#ced4da") + L("M18 81 q7 4 14 0 M18 87 q7 -4 14 0", 1.4, "#868e96") + E(22, 80, 2.6, 1.4, "#fff", false, -30);
+
   const FAM = {
     pierre: m => rabbit({ mood: m, tummy: false, under: "", stripes: mariniere(50, 80, 17, 15, "#2f4a9e"), neck: neckerchief("#e03131"), top: beret("#2f5bd3", "#1f3f9e"), prop: baguette }),
+    /* maman: a chic pink beret with her flower pinned on it, and her pearls */
     maman: m => rabbit({ mood: m, fur: "#f3e7da", body: "#f783ac", tummy: "#ffd8e6",
-      top: C(66, 30, 5, "#ffd43b") + [0, 72, 144, 216, 288].map(a => C(66 + 6 * Math.cos(a * Math.PI / 180), 30 + 6 * Math.sin(a * Math.PI / 180), 3.6, "#fff")).join("") + C(66, 30, 3.4, "#ffd43b"),
+      top: beret("#f06595", "#c2255c") + flower(70, 25),
       top2: [40, 45, 50, 55, 60].map((x, i) => C(x, 70.5 + (i === 2 ? 1.2 : i % 4 ? .8 : 0), 2.2, "#fff")).join("") }),
-    papa: m => rabbit({ mood: m, fur: "#d8b08a", inner: "#f4b7a6", body: "#4dabf7", tummy: "#d0ebff",
-      top2: P("M50 72 l-9 -5 v10z M50 72 l9 -5 v10z", "#e03131") + C(50, 72, 2.6, "#c92a2a") }),
-    frere: m => rabbit({ mood: m, fur: "#eadfd0", body: "#40c057", tummy: "#d3f9d8",
+    /* papa: a curly moustache, a bleu-blanc-rouge bow tie and a white-striped shirt */
+    papa: m => rabbit({ mood: m, fur: "#d8b08a", inner: "#f4b7a6", body: "#4dabf7", tummy: false, stripes: mariniere(50, 80, 17, 15, "#fff"),
+      top: curlyMoustache("#6b4226"), top2: tricolourBow(50, 72, 1) }),
+    /* frère: the yellow jersey of the Tour de France, his cap and a little French flag */
+    frere: m => rabbit({ mood: m, fur: "#eadfd0", body: "#ffd43b", tummy: "#fff3bf", prop: flag,
       top: P("M28 36 q22 -20 44 0 z", "#40c057") + R(48, 32, 32, 6, 3, "#2f9e44", true, 0) + C(50, 24, 3, "#2f9e44") }),
-    soeur: m => rabbit({ mood: m, fur: "#fff4e6", body: "#b197fc", tummy: "#e5dbff",
-      top: P("M29 23 l-10 -7 v14z M29 23 l10 -7 v14z", "#9c36b5") + C(29, 23, 3, "#9c36b5") }),
+    /* sœur: a bleu-blanc-rouge bow and a croissant */
+    soeur: m => rabbit({ mood: m, fur: "#fff4e6", body: "#b197fc", tummy: "#e5dbff", prop: croissant,
+      top: tricolourBow(29, 23, 1.1) }),
+    /* bébé: a tiny beret */
     bebe: m => G(rabbit({ mood: m === "happy" ? "sleep" : m, fur: "#fffaf0", body: "#99e9f2", tummy: "#e3fafc",
-      neck: "", top: "" }) + C(50, 62, 4.5, "#ffd43b") + C(50, 62, 2, "#fab005", false), "translate(15 22) scale(.7)"),
-    mamie: m => rabbit({ mood: m, fur: "#dcdce4", body: "#9775fa", tummy: "#e5dbff",
+      neck: "", top: beret("#4dabf7", "#1c7ed6") }) + C(50, 62, 4.5, "#ffd43b") + C(50, 62, 2, "#fab005", false), "translate(15 22) scale(.7)"),
+    /* mamie: glasses, her shawl and a bunch of Provence lavender */
+    mamie: m => rabbit({ mood: m, fur: "#dcdce4", body: "#9775fa", tummy: "#e5dbff", prop: lavender,
       top: C(41, 48, 7, "none") + C(59, 48, 7, "none") + L("M48 48 h4", 2.4),
       neck: P("M30 64 q20 14 40 0 l2 8 q-22 14 -44 0z", "#cc5de8") }),
-    papi: m => rabbit({ mood: m, fur: "#cfd1da", body: "#868e96", tummy: "#e9ecef",
+    /* papi: his old beret, his moustache, a red neckerchief and a pétanque boule */
+    papi: m => rabbit({ mood: m, fur: "#cfd1da", body: "#868e96", tummy: "#e9ecef", prop: boule, neck: neckerchief("#e03131"),
       top: P("M31 31 q19 -16 40 -2 q-20 6 -40 2z", "#343a40") + C(51, 18.5, 2.6, "#343a40"),
       top2: P("M39 59 q5 -4 11 0 q6 -4 11 0 q-5 6 -11 2 q-6 4 -11 -2z", "#fff") }),
     lapin: m => rabbit({ mood: m, fur: "#c9a27e", inner: "#f4b7a6", body: "#c9a27e", tummy: "#f1e3d3" })
@@ -132,6 +148,7 @@
     s += mouth(50, 57, face).replace(/<path d/g, `<path stroke="#d9dbf0" d`).replace(/stroke-width="2.6"/g, 'stroke-width="2.4"');
     s += L("M32 52 h-11 M32 56 l-10 3 M68 52 h11 M68 56 l10 3", 1.6, "#d9dbf0");
     s += P("M33 65 q17 9 34 0 l0 5 q-17 9 -34 0z", "#ffd43b") + C(50, 73, 3.8, "#fcc419") + L("M48.5 74 h3", 1.4);
+    s += G(beret("#e03131", "#a51d1d"), "translate(14 9) scale(.72)"); /* a little red beret */
     if (face === "sleep") s += zzz(76, 26);
     if (face === "think") s += `<text x="76" y="30" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#f59f00" stroke="none">?</text>`;
     return s;
@@ -143,6 +160,7 @@
     let s = "";
     s += E(50, 60, 30, 34, "#a9744f") + E(50, 68, 19, 22, "#f1d9b5", false);
     s += [62, 70, 78].map(y => L(`M44 ${y} q3 3 6 0 M51 ${y} q3 3 6 0`, 1.8, "#c99b6d")).join("");
+    s += P("M28 62 q22 11 44 0 l1 7 q-23 12 -46 0z", "#2f5bd3") + P("M50 71 l-9 15 l10 -3z", "#fff") + P("M50 71 l9 15 l-10 -3z", "#e03131") + C(50, 71, 4.2, "#2f5bd3"); /* a Parisian silk foulard */
     s += E(22, 64, 8, 18, "#8a5a3b", true, 15) + E(78, 64, 8, 18, "#8a5a3b", true, -15);
     s += P("M24 34 l2 -16 l12 10z M76 34 l-2 -16 l-12 10z", "#8a5a3b");
     s += C(38, 44, 11, "#fff") + C(62, 44, 11, "#fff");
