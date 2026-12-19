@@ -525,6 +525,31 @@ html.story-open, html.story-open body { overflow: hidden; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .st-scene { background: linear-gradient(180deg, #2a3a73 0 70%, #2f5a3a 70% 100%); } }
 .st-scene.night { background: radial-gradient(circle at 80% 15%, #5664bd, #1d2558 70%) !important; }
 .st-scene.night svg.art { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .8)); }
+.st-scene { display: flex; flex-direction: column; }
+.st-pic { position: relative; flex: 1; min-height: 0; container-type: size; }
+/* the French, drawn in the picture like a comic: narrator boxes and speech balloons */
+.st-talk { flex: none; position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.6cqh 3cqw;
+  padding: 2.6cqh 3cqw 0; font-family: var(--display); font-weight: 600; line-height: 1.35; font-size: clamp(1.15rem, min(5.2cqh, 6.2cqw), 2.3rem);
+  color: #23305e; cursor: pointer; }
+.st-talk .cap { flex: 1 1 100%; background: #fff4c2; border: 3px solid #23305e; border-radius: 8px; padding: .25em .6em; box-shadow: 4px 4px 0 rgba(35,48,94,.25); text-align: center; }
+.st-talk .bal { position: relative; max-width: 100%; background: #fff; border: 3px solid #23305e; border-radius: 1.3em; padding: .3em .75em; margin-bottom: 26px;
+  box-shadow: 0 4px 0 rgba(35,48,94,.15); animation: pop-in .3s ease-out backwards; }
+.st-talk .bal + .bal { animation-delay: .25s; }
+.st-talk .bal::before, .st-talk .bal::after { content: ""; position: absolute; top: 100%; left: var(--tx, 50%); transform-origin: top center;
+  transform: translateX(-50%) rotate(var(--tilt, 0deg)); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.st-talk .bal::before { width: 30px; height: 30px; background: #23305e; }
+.st-talk .bal::after { width: 20px; height: 21px; margin-top: -3px; background: #fff; }
+.st-talk .bal.no-tail::before, .st-talk .bal.no-tail::after { display: none; }
+.st-talk.playing .cap, .st-talk.playing .bal { border-color: #d9a800; box-shadow: 0 0 0 4px var(--sun); }
+.st-talk .nw { white-space: nowrap; }
+.wd { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0 .05em; margin: 0; border-radius: .35em; }
+.wd:hover { background: rgba(35,48,94,.08); }
+.wd:focus-visible { outline: 3px solid var(--tone); outline-offset: 1px; }
+.wd.playing { background: var(--sun); color: #2b2300; }
+.wd.flash { animation: boing .6s ease-out; background: var(--sun); color: #2b2300; }
+.wd.found { background: #c9f2d3; color: #13612e; box-shadow: inset 0 -.18em 0 #22b35e; }
+.wd.nope { animation: shake .4s ease-in-out; background: #ffd9d9; }
+.stage.no-en .st-text.bare { display: none; }
 .st-items { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; align-items: flex-end; padding: 4cqh 2cqw 18cqh;
   --s: min(66cqh / var(--rows, 1), 92cqw / var(--cols, 1), 320px); }
 .st-it { width: var(--s); height: var(--s); padding: 0; border: 0; background: none; cursor: pointer; position: relative; display: grid; place-items: center;
@@ -551,13 +576,8 @@ html.story-open, html.story-open body { overflow: hidden; }
 .st-task.done .tk { background: var(--good-bg); color: var(--good); box-shadow: none; }
 .st-task .tk .pic { width: 1.6em; height: 1.6em; font-size: 1.2em; display: inline-grid; place-items: center; }
 .st-task .tk .pic svg.art { width: 1.3em; height: 1.3em; }
-.st-text .sb-fr { font-size: clamp(1.4rem, 3.6vh, 2.2rem); margin: 2px 0; }
 .st-text .sb-en { font-size: clamp(1rem, 2.2vh, 1.25rem); }
 .stage.no-en .sb-en { display: none; }
-.sw.flash { animation: boing .6s ease-out; background: var(--sun); color: #2b2300; }
-.sw.found { background: var(--good-bg); box-shadow: inset 0 -4px 0 var(--good); }
-.sw.nope { animation: shake .4s ease-in-out; }
-.sb-fr.playing { border-color: var(--tone); }
 .st-nav { flex: none; display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px; gap: 12px; align-items: center; }
 .st-nav .btn { min-width: 0; padding-inline: 10px; white-space: nowrap; min-height: 68px; }
 .st-nav .arrow { font-size: 2rem; }
@@ -569,12 +589,7 @@ html.story-open, html.story-open body { overflow: hidden; }
 .sb-read .stop, .stage.reading .sb-read .go { display: none; }
 .stage.reading .sb-read .stop { display: inline-flex; }
 .stage.reading .sb-read { --c: var(--miss); }
-.sb-fr { font-family: var(--display); font-weight: 600; line-height: 1.5; cursor: pointer; border-radius: 16px; padding: 4px 8px; border: 3px solid transparent; }
-.sw { font: inherit; color: inherit; border: 0; cursor: pointer; padding: 0 6px; margin: 0 1px; border-radius: 12px; background: color-mix(in srgb, var(--tone) 26%, transparent); box-shadow: inset 0 -4px 0 var(--tone); }
-.sw.playing { background: var(--sun); color: #2b2300; box-shadow: inset 0 -4px 0 #d9a800; }
 .sb-en { color: var(--muted); font-weight: 700; margin: 0; }
-.sb-fr .nw { white-space: nowrap; }
-.sb-fr .nw .sw { white-space: normal; }
 .sb-dots { display: flex; justify-content: center; gap: 8px; }
 .sb-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tone) 40%, transparent); }
 .sb-dots i.on { background: var(--tone); transform: scale(1.25); }
@@ -597,10 +612,9 @@ html.story-open, html.story-open body { overflow: hidden; }
 .st-done .big-stars { font-family: var(--display); font-weight: 700; font-size: 2.2rem; }
 .st-done .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 /* landscape tablets and phones: picture on the left, words on the right */
-@media (min-aspect-ratio: 5/4) {
+@media (min-aspect-ratio: 5/4) and (max-height: 600px) {
   .st-main { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr); }
   .st-text { display: flex; flex-direction: column; justify-content: center; }
-  .st-text .sb-fr { font-size: clamp(1.4rem, 4.4vh, 2.4rem); }
 }
 @media (max-width: 560px) {
   .st-title { font-size: 1.1rem; }
@@ -1090,17 +1104,19 @@ const STICKERS = { bonjour: "🌈", nombres: "🚀", couleurs: "🦋", famille: 
   ecole: "🦉", jouets: "🪀", maison: "🏰", jours: "🌟", transports: "🛸", fete3: "🐉" };
 /* ---------- Stories: one short picture story per lesson, starring Pierre the rabbit and his friend Lou the cat ----------
    Each page has a scene (emoji), a French line and its English. In the French, "[shown text|i]" marks a word from
-   the lesson (i = its index in the lesson's words): it is coloured, and tapping it says that word.
+   the lesson (i = its index in the lesson's words): tapping it says that word. The French is drawn inside the picture,
+   comic style: talk splits it into speech balloons, ["who", "text"] where who is a cast key or a picture's emoji
+   (the balloon's tail points at it), and "" is a narrator's caption box. A page with no talk is one caption.
    Every French line (markers removed) has a clip in audio/, and every English line (en, ask) one in audio/en/.
    After the last page, a picture question (ask) checks the child followed the story: answer is the right word's
    index, opts are the three words shown. */
 const STORIES = {
   bonjour: { title: "Pierre rencontre Lou", en: "Pierre meets Lou", pages: [
-    { pic: "☀️{pierre:wave}", fr: "[Bonjour|0] ! [Je m'appelle|3] Pierre.", en: "Hello! My name is Pierre." },
-    { pic: "{pierre:think}{lou}", fr: "Pierre voit un chat. [Comment tu t'appelles ?|4]", en: "Pierre sees a cat. What's your name?" },
-    { pic: "{lou:wave}", fr: "[Salut|1] ! [Je m'appelle|3] Lou.", en: "Hi! My name is Lou." },
-    { pic: "{pierre:cheer}{lou:cheer}", fr: "[Ça va ?|5] Oui, [ça va bien|6], [merci|7] !", en: "How are you? Yes, I'm fine, thank you!" },
-    { pic: "{pierre:wave}🌙{lou:wave}", fr: "À demain, Lou ! [Au revoir|2] !", en: "See you tomorrow, Lou! Goodbye!" }
+    { pic: "☀️{pierre:wave}", fr: "[Bonjour|0] ! [Je m'appelle|3] Pierre.", talk: [["pierre", "[Bonjour|0] ! [Je m'appelle|3] Pierre."]], en: "Hello! My name is Pierre." },
+    { pic: "{pierre:think}{lou}", fr: "Pierre voit un chat. [Comment tu t'appelles ?|4]", talk: [["", "Pierre voit un chat."], ["pierre", "[Comment tu t'appelles ?|4]"]], en: "Pierre sees a cat. What's your name?" },
+    { pic: "{lou:wave}", fr: "[Salut|1] ! [Je m'appelle|3] Lou.", talk: [["lou", "[Salut|1] ! [Je m'appelle|3] Lou."]], en: "Hi! My name is Lou." },
+    { pic: "{pierre:cheer}{lou:cheer}", fr: "[Ça va ?|5] Oui, [ça va bien|6], [merci|7] !", talk: [["pierre", "[Ça va ?|5]"], ["lou", "Oui, [ça va bien|6], [merci|7] !"]], en: "How are you? Yes, I'm fine, thank you!" },
+    { pic: "{pierre:wave}🌙{lou:wave}", fr: "À demain, Lou ! [Au revoir|2] !", talk: [["pierre", "À demain, Lou ! [Au revoir|2] !"]], en: "See you tomorrow, Lou! Goodbye!" }
   ], ask: "What does Pierre say at the end of the story?", answer: 2, opts: [2, 0, 7] },
   nombres: { title: "Les carottes de Pierre", en: "Pierre's carrots", pages: [
     { pic: "{pierre:hold}🧺", fr: "Pierre a un panier de carottes.", en: "Pierre has a basket of carrots." },
@@ -1125,9 +1141,9 @@ const STORIES = {
   ], ask: "Who is asleep?", answer: 4, opts: [4, 1, 5] },
   animaux: { title: "À la ferme", en: "On the farm", pages: [
     { pic: "{pierre:wave}{lou:wave}🚜", fr: "Pierre et Lou vont à la ferme.", en: "Pierre and Lou go to the farm." },
-    { pic: "🐮", fr: "[La vache|2] dit meuh !", en: "The cow says moo!" },
-    { pic: "🐷🦆", fr: "[Le cochon|3] est rose. [Le canard|4] dit coin coin !", en: "The pig is pink. The duck says quack quack!" },
-    { pic: "🐓🌅", fr: "[Le coq|5] chante : cocorico !", en: "The rooster sings: cock-a-doodle-doo!" },
+    { pic: "🐮", fr: "[La vache|2] dit meuh !", talk: [["", "[La vache|2] dit"], ["🐮", "meuh !"]], en: "The cow says moo!" },
+    { pic: "🐷🦆", fr: "[Le cochon|3] est rose. [Le canard|4] dit coin coin !", talk: [["", "[Le cochon|3] est rose. [Le canard|4] dit"], ["🦆", "coin coin !"]], en: "The pig is pink. The duck says quack quack!" },
+    { pic: "🐓🌅", fr: "[Le coq|5] chante : cocorico !", talk: [["", "[Le coq|5] chante :"], ["🐓", "cocorico !"]], en: "The rooster sings: cock-a-doodle-doo!" },
     { pic: "🐶👀🐟", fr: "Oh ! [Le chien|0] regarde [le poisson|7].", en: "Oh! The dog is looking at the fish." }
   ], ask: "Which animal says meuh?", answer: 2, opts: [2, 5, 0] },
 
@@ -1150,7 +1166,7 @@ const STORIES = {
     { pic: "👕👖", fr: "Pierre met [son t-shirt|0] et [son pantalon|1].", en: "Pierre puts on his T-shirt and his trousers." },
     { pic: "🧦👟", fr: "Il met [ses chaussettes|4] et [ses chaussures|3].", en: "He puts on his socks and his shoes." },
     { pic: "{lou:cheer}👗👒", fr: "Lou met [une robe|2] et [un chapeau|5].", en: "Lou puts on a dress and a hat." },
-    { pic: "{pierre:cold}🧥🧣", fr: "Brr ! Il fait froid. [Le manteau|6] et [l'écharpe|7], s'il te plaît !", en: "Brr! It's cold. Coat and scarf, please!" }
+    { pic: "{pierre:cold}🧥🧣", fr: "Brr ! Il fait froid. [Le manteau|6] et [l'écharpe|7], s'il te plaît !", talk: [["pierre", "Brr ! Il fait froid. [Le manteau|6] et [l'écharpe|7], s'il te plaît !"]], en: "Brr! It's cold. Coat and scarf, please!" }
   ], ask: "What does Lou wear on her head?", answer: 5, opts: [5, 3, 4] },
   meteo: { title: "Quel temps !", en: "What weather!", pages: [
     { pic: "☀️{pierre:cheer}{lou:cheer}", fr: "Le matin, [il fait beau|0].", en: "In the morning, it's sunny." },
@@ -1169,16 +1185,16 @@ const STORIES = {
 
   ecole: { title: "Le premier jour d'école", en: "The first day of school", pages: [
     { pic: "{pierre:wave}🎒🏫", fr: "Pierre va à l'école avec [son sac|6].", en: "Pierre goes to school with his school bag." },
-    { pic: "{chouette}{pierre:wave}", fr: "Voici [la maîtresse|7]. Bonjour, maîtresse !", en: "Here's the teacher. Hello, miss!" },
+    { pic: "{chouette}{pierre:wave}", fr: "Voici [la maîtresse|7]. Bonjour, maîtresse !", talk: [["", "Voici [la maîtresse|7]."], ["pierre", "Bonjour, maîtresse !"]], en: "Here's the teacher. Hello, miss!" },
     { pic: "📕📓", fr: "Ouvrez [le livre|2] et [le cahier|3] !", en: "Open the book and the exercise book!" },
     { pic: "✏️📏", fr: "Pierre dessine avec [un crayon|0] et [une règle|5].", en: "Pierre draws with a pencil and a ruler." },
     { pic: "{lou:hold}✂️⭐", fr: "Lou coupe une étoile avec [les ciseaux|4]. Bravo !", en: "Lou cuts out a star with the scissors. Well done!" }
   ], ask: "What does Lou use to cut out the star?", answer: 4, opts: [4, 1, 5] },
   jouets: { title: "On joue ensemble ?", en: "Shall we play together?", pages: [
     { pic: "{pierre:hold}🧸", fr: "Pierre a [un nounours|1].", en: "Pierre has a teddy bear." },
-    { pic: "{lou:cheer}🤖", fr: "Lou a [un robot|3]. Bip bip !", en: "Lou has a robot. Beep beep!" },
+    { pic: "{lou:cheer}🤖", fr: "Lou a [un robot|3]. Bip bip !", talk: [["", "Lou a [un robot|3]."], ["🤖", "Bip bip !"]], en: "Lou has a robot. Beep beep!" },
     { pic: "🧱🧱🧱💥", fr: "Ils font une tour avec [les cubes|5]. Oh non, elle tombe !", en: "They build a tower with the blocks. Oh no, it falls down!" },
-    { pic: "{pierre:cheer}⚽{lou:cheer}", fr: "On joue [au ballon|0] ? Oui !", en: "Shall we play ball? Yes!" },
+    { pic: "{pierre:cheer}⚽{lou:cheer}", fr: "On joue [au ballon|0] ? Oui !", talk: [["pierre", "On joue [au ballon|0] ?"], ["lou", "Oui !"]], en: "Shall we play ball? Yes!" },
     { pic: "🪁☁️", fr: "Et maintenant, [le cerf-volant|4] vole très haut !", en: "And now the kite flies very high!" }
   ], ask: "Which toy does Lou have?", answer: 3, opts: [3, 2, 6] },
   maison: { title: "Où est Lou ?", en: "Where is Lou?", pages: [
@@ -1186,7 +1202,7 @@ const STORIES = {
     { pic: "🍳❓", fr: "Dans [la cuisine|1] ? Non !", en: "In the kitchen? No!" },
     { pic: "🛁❓", fr: "Dans [la salle de bain|3] ? Non !", en: "In the bathroom? No!" },
     { pic: "🛏️❓", fr: "Dans [la chambre|2] ? Non !", en: "In the bedroom? No!" },
-    { pic: "🌳{lou:wave}{pierre:cheer}", fr: "Ah ! Lou est dans [le jardin|5]. Coucou !", en: "Ah! Lou is in the garden. Peekaboo!" }
+    { pic: "🌳{lou:wave}{pierre:cheer}", fr: "Ah ! Lou est dans [le jardin|5]. Coucou !", talk: [["", "Ah ! Lou est dans [le jardin|5]."], ["lou", "Coucou !"]], en: "Ah! Lou is in the garden. Peekaboo!" }
   ], ask: "Where is Lou hiding?", answer: 5, opts: [5, 1, 2] },
   jours: { title: "La semaine de Pierre", en: "Pierre's week", pages: [
     { pic: "{pierre:wave}🏫", fr: "[Lundi|0], Pierre va à l'école.", en: "On Monday, Pierre goes to school." },
@@ -1198,7 +1214,7 @@ const STORIES = {
   transports: { title: "Le grand voyage", en: "The big trip", pages: [
     { pic: "{pierre:cheer}{lou:cheer}🧳", fr: "Pierre et Lou partent en voyage !", en: "Pierre and Lou are going on a trip!" },
     { pic: "🚲🚌", fr: "D'abord, [le vélo|3]. Puis, [le bus|1].", en: "First, the bike. Then, the bus." },
-    { pic: "🚆💨", fr: "Ensuite, [le train|2]. Tchou tchou !", en: "Next, the train. Choo choo!" },
+    { pic: "🚆💨", fr: "Ensuite, [le train|2]. Tchou tchou !", talk: [["", "Ensuite, [le train|2]."], ["🚆", "Tchou tchou !"]], en: "Next, the train. Choo choo!" },
     { pic: "⛵✈️", fr: "Puis [le bateau|5] et [l'avion|4] !", en: "Then the boat and the plane!" },
     { pic: "🚀🌙", fr: "Et enfin, [la fusée|7] ! Direction la lune !", en: "And at last, the rocket! Off to the moon!" }
   ], ask: "How do Pierre and Lou get to the moon?", answer: 7, opts: [7, 0, 6] }
@@ -1952,7 +1968,7 @@ function openStory(l, st, onClose) {
   document.addEventListener("keydown", onKey);
   function close(fromBack) {
     stopAudio(); reading = false;
-    window.removeEventListener("popstate", onPop); document.removeEventListener("keydown", onKey);
+    window.removeEventListener("popstate", onPop); window.removeEventListener("resize", onResize); document.removeEventListener("keydown", onKey);
     try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
     stage.remove(); document.documentElement.classList.remove("story-open");
     if (!fromBack) try { history.back(); } catch (e) {}
@@ -1960,8 +1976,27 @@ function openStory(l, st, onClose) {
     try { (document.querySelector(".cv-open") || opener).focus({ preventScroll: true }); } catch (e) {}
   }
   const setReading = on => { reading = on; stage.classList.toggle("reading", on); };
-  const frHTML = fr => fr.replace(/ ([!?:;])/g, " $1")
-    .replace(/\[([^\]|]+)\|(\d+)\]([,.!?:; ]*)/g, (_, txt, i, after) => `<span class="nw"><button class="sw" data-w="${i}" aria-label="Hear ${l.words[+i].fr.replace(/"/g, "")}">${txt}</button>${after}</span>`);
+  /* a French line as tappable words, all looking the same: a lesson word ([text|i]) stays one button, every other word
+     is its own button, so finding the word you hear is a real search. Punctuation sticks to the word before it. */
+  const nb = t => t.replace(/ ([!?:;])/g, "\u00a0$1");
+  const chunksHTML = fr => {
+    const out = [];
+    fr.split(/(\[[^\]|]+\|\d+\])/).forEach(part => {
+      if (!part) return;
+      const m = part.match(/^\[([^\]|]+)\|(\d+)\]$/);
+      if (m) { out.push({ txt: m[1], w: +m[2], after: "" }); return; }
+      part.split(/\s+/).forEach(t => {
+        if (!t) return;
+        if (/^[!?:;,.…]+$/.test(t) && out.length) out[out.length - 1].after += (/^[,.…]/.test(t) ? "" : " ") + t;
+        else out.push({ txt: t, after: "" });
+      });
+    });
+    return out.map(c => `<span class="nw"><button class="wd"${c.w !== undefined ? ` data-w="${c.w}"` : ""}>${nb(c.txt)}</button>${nb(c.after)}</span>`).join(" ");
+  };
+  /* who says what on this page: balloons from st.pages[].talk, or the whole line as a caption */
+  const strip = t => t.replace(/\s+/g, " ").trim();
+  const pageTalk = pg => (pg.talk && strip(pg.talk.map(t => t[1]).join(" ")) === strip(pg.fr) ? pg.talk : [["", pg.fr]])
+    .map(([who, fr]) => ({ who: who ? (/^[a-z]+$/.test(who) ? who : artKey(who)) : "", fr }));
   const sayOf = w => w.speak || w.fr;
   const bar = () => `<header class="st-bar">
       <button class="st-x" aria-label="Close the book">✕</button>
@@ -2003,14 +2038,19 @@ function openStory(l, st, onClose) {
     const night = /🌙|⭐⭐|🌟/.test(pg.pic);
     const taskHTML = !task ? "" : task.kind === "count"
       ? `<div class="st-task${task.done ? " done" : ""}"><button class="tk"><span aria-hidden="true">${task.done ? "✅" : "👆"}</span> Count them in French!</button></div>`
-      : `<div class="st-task${task.done ? " done" : ""}"><span>${task.done ? "✅" : "⭐"} ${task.kind === "find" ? "Find it in the picture:" : "Find the word:"}</span>
+      : `<div class="st-task${task.done ? " done" : ""}"><span>${task.done ? "✅" : "⭐"} ${task.kind === "find" ? "Find it in the picture:" : "Tap the word you hear:"}</span>
           <button class="tk" aria-label="Hear the word to find"><span aria-hidden="true">🔊</span>${task.done ? l.words[task.w].fr : "?"}</button></div>`;
+    const talk = pageTalk(pg).map(t => t.who
+      ? `<div class="bal" data-who="${t.who}">${chunksHTML(t.fr)}</div>`
+      : `<div class="cap">${chunksHTML(t.fr)}</div>`).join("");
     stage.innerHTML = `${bar()}
       <div class="st-main">
-        <div class="st-scene${night ? " night" : ""}"><div class="st-items" style="--cols:${cols};--rows:${rows.length}">${scene}</div></div>
-        <div class="st-text">
+        <div class="st-scene${night ? " night" : ""}">
+          <div class="st-talk" role="group" aria-label="${storyText(pg.fr).replace(/"/g, "")}">${talk}</div>
+          <div class="st-pic"><div class="st-items" style="--cols:${cols};--rows:${rows.length}">${scene}</div></div>
+        </div>
+        <div class="st-text${task ? "" : " bare"}">
           ${taskHTML}
-          <p class="sb-fr" role="button" tabindex="0" aria-label="Hear this page">${frHTML(pg.fr)}</p>
           <p class="sb-en">${pg.en}</p>
         </div>
       </div>
@@ -2021,9 +2061,11 @@ function openStory(l, st, onClose) {
         <button class="btn white st-next${task && task.done ? " ready" : ""}" aria-label="Next page"><span class="arrow" aria-hidden="true">▶</span></button>
       </nav>`;
     bindBar();
-    const fr = stage.querySelector(".sb-fr");
-    bindTap(fr, e => { if (!e.target.closest(".sw")) speak(pageItems(page), fr); });
-    stage.querySelectorAll(".sw").forEach(b => b.onclick = e => { e.stopPropagation(); tapWord(b); });
+    const fr = stage.querySelector(".st-talk");
+    fr.addEventListener("click", e => { if (!e.target.closest(".wd")) speak(pageItems(page), fr); });
+    stage.querySelectorAll(".wd").forEach(b => b.onclick = e => { e.stopPropagation(); tapWord(b); });
+    if (task && task.done && task.kind === "word") stage.querySelectorAll(`.wd[data-w="${task.w}"]`).forEach(b => b.classList.add("found"));
+    aimTails();
     stage.querySelectorAll(".st-it").forEach(b => b.onclick = () => tapItem(b));
     const tk = stage.querySelector(".st-task .tk");
     if (tk) tk.onclick = () => sayTask(tk);
@@ -2035,6 +2077,21 @@ function openStory(l, st, onClose) {
     sc.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
     sc.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) { setReading(false); go(page + (dx < 0 ? 1 : -1)); } });
   }
+  /* point each balloon's tail at whoever is speaking */
+  function aimTails() {
+    stage.querySelectorAll(".bal").forEach(b => {
+      const who = stage.querySelector(`.st-it[data-key="${b.dataset.who}"]`);
+      b.classList.toggle("no-tail", !who);
+      if (!who) return;
+      const r = b.getBoundingClientRect(), w = who.getBoundingClientRect(), cx = w.left + w.width / 2 - r.left;
+      const x = Math.max(26, Math.min(r.width - 26, cx));
+      b.style.setProperty("--tx", x + "px");
+      const dy = Math.max(40, w.top + w.height * .15 - r.bottom);
+      b.style.setProperty("--tilt", Math.max(-55, Math.min(55, Math.atan2(x - cx, dy) * 180 / Math.PI)) + "deg");
+    });
+  }
+  const onResize = () => { if (phase === "pages") aimTails(); };
+  window.addEventListener("resize", onResize);
   const pageItems = p => [storyText(st.pages[p].fr), ...(storyEn ? [{ en: st.pages[p].en }] : [])];
   function taskSpeech() {
     if (!task || task.done) return [];
@@ -2079,14 +2136,17 @@ function openStory(l, st, onClose) {
     if (b.classList.contains("cast")) { anim(b, "hop"); sfx("boing"); bubble(b, ART.NAMES[k] || ""); return; }
     anim(b, "wig"); sfx("pop");
   }
-  function flashWord(wi) { stage.querySelectorAll(`.sw[data-w="${wi}"]`).forEach(s => anim(s, "flash")); }
+  function flashWord(wi) { stage.querySelectorAll(`.wd[data-w="${wi}"]`).forEach(s => anim(s, "flash")); }
   function tapWord(b) {
-    const wi = +b.dataset.w, w = l.words[wi];
+    const wi = b.dataset.w !== undefined ? +b.dataset.w : -1, w = l.words[wi];
     if (task && task.kind === "word" && !task.done) {
       if (wi === task.w) { b.classList.add("found"); solve(b); return; }
-      anim(b, "nope"); chime(false); speak(sayOf(w), b); return;
+      anim(b, "nope"); chime(false); if (w) speak(sayOf(w), b); return;
     }
-    stage.querySelectorAll(`.st-it[data-w="${wi}"]`).forEach(it => anim(it, "wig"));
+    /* any other word reads the whole page */
+    if (!w) return speak(pageItems(page), stage.querySelector(".st-talk"));
+    /* while a picture is still to be found, its word doesn't point at it */
+    if (!(task && task.kind === "find" && !task.done)) stage.querySelectorAll(`.st-it[data-w="${wi}"]`).forEach(it => anim(it, "wig"));
     speak(sayOf(w), b);
   }
   function go(p) { stopAudio(); page = Math.max(0, Math.min(n, p)); if (page < n) drawPage(); else drawAsk(); }
@@ -2096,7 +2156,7 @@ function openStory(l, st, onClose) {
     if (p >= n) { setReading(false); drawAsk(true); return; }
     drawPage(); setReading(true);
     const job = taskSpeech();
-    speak([...pageItems(p), ...(job.length ? job : [() => { if (reading) readFrom(p + 1, 700); }])], stage.querySelector(".sb-fr"), delay);
+    speak([...pageItems(p), ...(job.length ? job : [() => { if (reading) readFrom(p + 1, 700); }])], stage.querySelector(".st-talk"), delay);
   }
 
   /* ---- the end: a question about the story ---- */
