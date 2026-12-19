@@ -549,7 +549,12 @@ html.story-open, html.story-open body { overflow: hidden; }
 .wd.flash { animation: boing .6s ease-out; background: var(--sun); color: #2b2300; }
 .wd.found { background: #c9f2d3; color: #13612e; box-shadow: inset 0 -.18em 0 #22b35e; }
 .wd.nope { animation: shake .4s ease-in-out; background: #ffd9d9; }
-.stage.no-en .st-text.bare { display: none; }
+.wd-tip { position: absolute; z-index: 5; max-width: min(80vw, 320px); background: #23305e; color: #fff; border-radius: 12px; padding: 6px 12px;
+  font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.25; text-align: center; pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25); animation: pop-in .15s ease-out; }
+.wd-tip::after { content: ""; position: absolute; top: 100%; left: var(--ax, 50%); transform: translateX(-50%); border: 8px solid transparent; border-top-color: #23305e; }
+.wd-tip.below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #23305e; }
+.wd-tip[hidden] { display: none; }
 .st-items { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; align-items: flex-end; padding: 4cqh 2cqw 18cqh;
   --s: min(66cqh / var(--rows, 1), 92cqw / var(--cols, 1), 320px); }
 .st-it { width: var(--s); height: var(--s); padding: 0; border: 0; background: none; cursor: pointer; position: relative; display: grid; place-items: center;
@@ -576,8 +581,6 @@ html.story-open, html.story-open body { overflow: hidden; }
 .st-task.done .tk { background: var(--good-bg); color: var(--good); box-shadow: none; }
 .st-task .tk .pic { width: 1.6em; height: 1.6em; font-size: 1.2em; display: inline-grid; place-items: center; }
 .st-task .tk .pic svg.art { width: 1.3em; height: 1.3em; }
-.st-text .sb-en { font-size: clamp(1rem, 2.2vh, 1.25rem); }
-.stage.no-en .sb-en { display: none; }
 .st-nav { flex: none; display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px; gap: 12px; align-items: center; }
 .st-nav .btn { min-width: 0; padding-inline: 10px; white-space: nowrap; min-height: 68px; }
 .st-nav .arrow { font-size: 2rem; }
@@ -589,7 +592,6 @@ html.story-open, html.story-open body { overflow: hidden; }
 .sb-read .stop, .stage.reading .sb-read .go { display: none; }
 .stage.reading .sb-read .stop { display: inline-flex; }
 .stage.reading .sb-read { --c: var(--miss); }
-.sb-en { color: var(--muted); font-weight: 700; margin: 0; }
 .sb-dots { display: flex; justify-content: center; gap: 8px; }
 .sb-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tone) 40%, transparent); }
 .sb-dots i.on { background: var(--tone); transform: scale(1.25); }
@@ -615,6 +617,7 @@ html.story-open, html.story-open body { overflow: hidden; }
 @media (min-aspect-ratio: 5/4) and (max-height: 600px) {
   .st-main { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr); }
   .st-text { display: flex; flex-direction: column; justify-content: center; }
+  .st-main.solo { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .st-title { font-size: 1.1rem; }
@@ -1110,6 +1113,29 @@ const STICKERS = { bonjour: "🌈", nombres: "🚀", couleurs: "🦋", famille: 
    Every French line (markers removed) has a clip in audio/, and every English line (en, ask) one in audio/en/.
    After the last page, a picture question (ask) checks the child followed the story: answer is the right word's
    index, opts are the three words shown. */
+/* English for every story word that isn't a lesson word (lesson words use their own "en"), shown in a tooltip
+   when a word in a speech balloon is hovered or tapped. Keys are lower case, without punctuation. */
+const GLOSS = {
+  "pierre": "Pierre", "lou": "Lou", "mamie": "Grandma", "voit": "sees", "un": "a", "une": "a", "chat": "cat", "oui": "yes",
+  "à": "to / at", "demain": "tomorrow", "a": "has", "panier": "basket", "de": "of", "carottes": "carrots", "carotte": "carrot",
+  "dix": "ten", "donne": "gives", "il": "he / it", "elle": "she / it", "ils": "they", "on": "we", "reste": "is left",
+  "fait": "makes / does", "font": "make", "peinture": "painting", "le": "the", "la": "the", "les": "the", "l'arbre": "the tree",
+  "soleil": "sun", "est": "is", "pomme": "apple", "et": "and", "ciel": "sky", "j'aime": "I like", "bleu": "blue",
+  "va": "goes", "vont": "go", "chez": "to the home of", "voici": "here is", "chut": "shh!", "dort": "is sleeping",
+  "gâteau": "cake", "quelle": "what a", "grande": "big", "grosse": "big", "gros": "big", "ferme": "farm", "dit": "says",
+  "meuh": "moo", "rose": "pink", "coin": "quack", "chante": "sings", "cocorico": "cock-a-doodle-doo", "oh": "oh!",
+  "regarde": "looks at", "c'est": "it is", "matin": "morning", "se": "himself", "lève": "gets up", "touche": "touches",
+  "ouvre": "opens", "ouvrez": "open", "bouge": "moves", "sent": "smells", "miam": "yum!", "faim": "hungry", "mange": "eats",
+  "boit": "drinks", "pour": "for", "finir": "to finish", "bon": "good", "vite": "quick!", "au": "to the", "parc": "park",
+  "met": "puts on", "brr": "brr!", "froid": "cold", "s'il": "please (s'il te plaît)", "te": "please (s'il te plaît)",
+  "plaît": "please (s'il te plaît)", "arrive": "is coming", "parapluie": "umbrella", "après": "after", "puis": "then",
+  "ensuite": "next", "d'abord": "first", "enfin": "at last", "beau": "lovely", "nuit": "night", "bonne": "good",
+  "comptent": "count", "étoiles": "stars", "étoile": "star", "l'école": "school", "avec": "with", "bonjour": "hello",
+  "maîtresse": "teacher", "dessine": "draws", "coupe": "cuts", "bravo": "well done!", "bip": "beep", "tour": "tower",
+  "non": "no", "tombe": "falls", "joue": "plays", "maintenant": "now", "vole": "flies", "très": "very", "haut": "high",
+  "cherche": "looks for", "dans": "in", "ah": "ah!", "coucou": "peekaboo!", "lit": "reads", "livre": "book",
+  "partent": "are leaving", "en": "on", "voyage": "a trip", "tchou": "choo", "direction": "off to", "lune": "the moon"
+};
 const STORIES = {
   bonjour: { title: "Pierre rencontre Lou", en: "Pierre meets Lou", pages: [
     { pic: "☀️{pierre:wave}", fr: "[Bonjour|0] ! [Je m'appelle|3] Pierre.", talk: [["pierre", "[Bonjour|0] ! [Je m'appelle|3] Pierre."]], en: "Hello! My name is Pierre." },
@@ -1991,7 +2017,8 @@ function openStory(l, st, onClose) {
         else out.push({ txt: t, after: "" });
       });
     });
-    return out.map(c => `<span class="nw"><button class="wd"${c.w !== undefined ? ` data-w="${c.w}"` : ""}>${nb(c.txt)}</button>${nb(c.after)}</span>`).join(" ");
+    const mean = c => c.w !== undefined ? l.words[c.w].en.replace(/…$/, "") : GLOSS[c.txt.toLowerCase().replace(/^[!?:;,.…«»]+|[!?:;,.…«»]+$/g, "")] || "";
+    return out.map(c => `<span class="nw"><button class="wd"${c.w !== undefined ? ` data-w="${c.w}"` : ""} data-en="${mean(c).replace(/"/g, "")}">${nb(c.txt)}</button>${nb(c.after)}</span>`).join(" ");
   };
   /* who says what on this page: balloons from st.pages[].talk, or the whole line as a caption */
   const strip = t => t.replace(/\s+/g, " ").trim();
@@ -2002,7 +2029,7 @@ function openStory(l, st, onClose) {
       <button class="st-x" aria-label="Close the book">✕</button>
       <div class="st-title">${st.title}<small>${st.en}</small></div>
       <span class="st-stars" role="status" aria-label="${stars} stars">⭐ ${stars} / ${total}</span>
-      <button class="chip st-en" aria-pressed="${storyEn}"><span aria-hidden="true">🇬🇧</span><span class="t"> English</span></button>
+      <button class="chip st-en" aria-pressed="${storyEn}" title="Pierre also reads each page in English"><span aria-hidden="true">🇬🇧</span><span class="t"> English</span></button>
     </header>`;
   const dots = () => `<div class="sb-dots" aria-hidden="true">${[...Array(n + 1)].map((_, i) => `<i${i === Math.min(page, n) ? ' class="on"' : ""}></i>`).join("")}</div>`;
   function bindBar() {
@@ -2044,15 +2071,12 @@ function openStory(l, st, onClose) {
       ? `<div class="bal" data-who="${t.who}">${chunksHTML(t.fr)}</div>`
       : `<div class="cap">${chunksHTML(t.fr)}</div>`).join("");
     stage.innerHTML = `${bar()}
-      <div class="st-main">
+      <div class="st-main${task ? "" : " solo"}">
         <div class="st-scene${night ? " night" : ""}">
           <div class="st-talk" role="group" aria-label="${storyText(pg.fr).replace(/"/g, "")}">${talk}</div>
           <div class="st-pic"><div class="st-items" style="--cols:${cols};--rows:${rows.length}">${scene}</div></div>
         </div>
-        <div class="st-text${task ? "" : " bare"}">
-          ${taskHTML}
-          <p class="sb-en">${pg.en}</p>
-        </div>
+        ${task ? `<div class="st-text">${taskHTML}</div>` : ""}
       </div>
       <nav class="st-nav">
         <button class="btn white st-prev" aria-label="Previous page"${page === 0 ? " disabled" : ""}><span class="arrow" aria-hidden="true">◀</span></button>
@@ -2063,7 +2087,13 @@ function openStory(l, st, onClose) {
     bindBar();
     const fr = stage.querySelector(".st-talk");
     fr.addEventListener("click", e => { if (!e.target.closest(".wd")) speak(pageItems(page), fr); });
-    stage.querySelectorAll(".wd").forEach(b => b.onclick = e => { e.stopPropagation(); tapWord(b); });
+    stage.querySelectorAll(".wd").forEach(b => {
+      b.onclick = e => { e.stopPropagation(); showTip(b, 2200); tapWord(b); };
+      b.onpointerenter = e => { if (e.pointerType === "mouse") showTip(b); };
+      b.onpointerleave = e => { if (e.pointerType === "mouse") hideTip(); };
+      b.onfocus = () => { if (b.matches(":focus-visible")) showTip(b); };
+      b.onblur = () => { if (!tipTimer) hideTip(); };
+    });
     if (task && task.done && task.kind === "word") stage.querySelectorAll(`.wd[data-w="${task.w}"]`).forEach(b => b.classList.add("found"));
     aimTails();
     stage.querySelectorAll(".st-it").forEach(b => b.onclick = () => tapItem(b));
@@ -2077,6 +2107,25 @@ function openStory(l, st, onClose) {
     sc.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
     sc.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) { setReading(false); go(page + (dx < 0 ? 1 : -1)); } });
   }
+  /* a little label above a word in a balloon with its English meaning */
+  let tipTimer = 0;
+  function showTip(b, ms) {
+    const en = b.dataset.en; if (!en) return hideTip();
+    let t = stage.querySelector(".wd-tip");
+    if (!t) { t = document.createElement("div"); t.className = "wd-tip"; t.setAttribute("role", "tooltip"); t.id = "wd-tip"; stage.appendChild(t); }
+    t.textContent = en; t.classList.remove("below");
+    const r = b.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    t.style.left = "0px"; t.style.top = "0px"; t.hidden = false;
+    const w = t.offsetWidth, h = t.offsetHeight;
+    let top = r.top - sr.top - h - 10;
+    if (top < 4) { top = r.bottom - sr.top + 10; t.classList.add("below"); }
+    const left = Math.max(6, Math.min(sr.width - w - 6, r.left - sr.left + r.width / 2 - w / 2));
+    t.style.left = left + "px"; t.style.top = top + "px";
+    t.style.setProperty("--ax", (r.left - sr.left + r.width / 2 - left) + "px");
+    b.setAttribute("aria-describedby", "wd-tip");
+    clearTimeout(tipTimer); tipTimer = ms ? setTimeout(hideTip, ms) : 0;
+  }
+  function hideTip() { clearTimeout(tipTimer); tipTimer = 0; const t = stage.querySelector(".wd-tip"); if (t) t.hidden = true; }
   /* point each balloon's tail at whoever is speaking */
   function aimTails() {
     stage.querySelectorAll(".bal").forEach(b => {
