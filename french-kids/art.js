@@ -20,16 +20,28 @@
     col = col || INK;
     if (mood === "sleep") return L(`M${x1 - 4} ${y} q4 3 8 0 M${x2 - 4} ${y} q4 3 8 0`, 2.6);
     if (mood === "cheer" || mood === "yum") return L(`M${x1 - 4} ${y + 1} q4 -5 8 0 M${x2 - 4} ${y + 1} q4 -5 8 0`, 2.8);
+    if (mood === "tired") return L(`M${x1 - 5} ${y - 1} h9 M${x2 - 4} ${y - 1} h9`, 2.6) + P(`M${x1 - 3.5} ${y} q3 5 6 0z M${x2 - 2.5} ${y} q3 5 6 0z`, col, false) + L(`M${x1 - 3} ${y + 7} q3 2 6 0 M${x2 - 3} ${y + 7} q3 2 6 0`, 1.6, "#9aa0b8");
+    if (mood === "sick") return L(`M${x1 - 3} ${y - 3} l5 3 l-5 3 M${x2 + 3} ${y - 3} l-5 3 l5 3`, 2.6);
+    if (mood === "surprised" || mood === "scared") return C(x1, y, 5.6, "#fff") + C(x2, y, 5.6, "#fff") + C(x1, y, 2.2, col, false) + C(x2, y, 2.2, col, false) + (mood === "scared" ? L(`M${x1 - 5} ${y - 8} l7 -3 M${x2 - 2} ${y - 11} l7 3`, 2.4) : L(`M${x1 - 4} ${y - 9} q4 -3 8 0 M${x2 - 4} ${y - 9} q4 -3 8 0`, 2.4));
+    if (mood === "shy") return E(x1, y + 1, 3, 3.8, col, false) + E(x2, y + 1, 3, 3.8, col, false) + C(x1 - 1, y + 2.6, 1.2, "#fff", false) + C(x2 - 1, y + 2.6, 1.2, "#fff", false);
     const ey = mood === "think" ? y - 1 : y;
     let s = E(x1, ey, 3.4, 4.3, col, false) + E(x2, ey, 3.4, 4.3, col, false) + C(x1 + 1.1, ey - 1.6, 1.3, "#fff", false) + C(x2 + 1.1, ey - 1.6, 1.3, "#fff", false);
     if (mood === "think") s += L(`M${x1 - 4} ${y - 8} l7 -2 M${x2 - 3} ${y - 9} l7 1`, 2.4);
+    if (mood === "angry") s += L(`M${x1 - 5} ${y - 9} l9 4 M${x2 - 4} ${y - 5} l9 -4`, 3);
     if (mood === "cold" || mood === "sad") s += L(`M${x1 - 4} ${y - 6} l7 -3 M${x2 - 3} ${y - 9} l7 3`, 2.4);
     return s;
   }
   function mouth(x, y, mood) {
     if (mood === "cheer") return P(`M${x - 6} ${y} q6 9 12 0 z`, "#e8506a") + E(x, y + 4, 3, 1.6, "#ff9fb0", false);
     if (mood === "yum") return L(`M${x - 5} ${y} q5 5 10 0`, 2.6) + P(`M${x + 1} ${y + 2} q3 5 6 0`, "#ff7b93");
-    if (mood === "think" || mood === "sad") return L(`M${x - 3} ${y + 2} q3 -2 6 0`, 2.6);
+    if (mood === "angry") return L(`M${x - 5} ${y + 4} q5 -5 10 0`, 2.8);
+    if (mood === "sick") return L(`M${x - 6} ${y + 3} q3 -4 6 -1 q3 3 6 -1`, 2.6);
+    if (mood === "tired") return E(x, y + 3, 4, 4.6, "#e8506a") + E(x, y + 5, 2.4, 1.6, "#ff9fb0", false);
+    if (mood === "surprised") return E(x, y + 3, 3.2, 4, "#e8506a");
+    if (mood === "scared") return P(`M${x - 6} ${y + 5} q0 -5 6 -5 q6 0 6 5 l-3 -1.5 l-3 1.5 l-3 -1.5z`, "#fff");
+    if (mood === "shy") return L(`M${x - 3} ${y + 1} q3 2.5 6 0`, 2.4);
+    if (mood === "sad") return L(`M${x - 4} ${y + 4} q4 -5 8 0`, 2.6);
+    if (mood === "think") return L(`M${x - 3} ${y + 2} q3 -2 6 0`, 2.6);
     if (mood === "cold") return L(`M${x - 5} ${y + 1} l2.5 -2 l2.5 2 l2.5 -2 l2.5 2`, 2.2);
     if (mood === "sleep") return E(x, y + 1, 2, 2.4, "#e8506a", false);
     return L(`M${x - 5} ${y} q2.5 3.5 5 0 q2.5 3.5 5 0`, 2.6);
@@ -54,7 +66,7 @@
     const pose = poseOf(m), face = faceOf(m);
     let s = "";
     /* ears: one flops a little when he's thinking or sleepy */
-    const flop = (face === "think" || face === "sleep" || face === "sad") ? 32 : 12;
+    const flop = (face === "think" || face === "sleep" || face === "sad" || face === "tired" || face === "sick") ? 32 : 12;
     s += E(39, 21, 8, 19, fur, true, -12) + E(39, 22, 3.8, 13, inner, false, -12);
     s += E(62, 21, 8, 19, fur, true, flop) + E(62, 22, 3.8, 13, inner, false, flop);
     if (o.under) s += o.under;
@@ -65,7 +77,7 @@
     /* head */
     s += E(50, 49, 24, 20.5, fur);
     s += shine(38, 39, 7, 3.5, -25);
-    s += eyes(41, 59, 48, face) + blush(34, 66, 56);
+    s += eyes(41, 59, 48, face) + blush(34, 66, 56, face === "shy" || face === "angry" ? "#ff5c7c" : face === "sick" ? "#a9d86e" : "");
     s += P("M47 53 q3 -2 6 0 q-3 4 -6 0z", "#ff7b9c", false);
     s += mouth(50, 56.5, face);
     s += L("M33 53 h-9 M33 56 l-8 3 M67 53 h9 M67 56 l8 3", 1.6, "#9aa0b8");
@@ -337,6 +349,145 @@
   /* walking away: Pierre from behind with his tail */
   A.walk = E(39, 21, 8, 19, "#fdfbf7", true, -12) + E(62, 21, 8, 19, "#fdfbf7", true, 18) + E(50, 80, 17, 15, "#fdfbf7") + mariniere(50, 80, 17, 15, "#2f4a9e") + C(50, 86, 6, "#fff") + E(40, 94, 8, 4.5, "#fdfbf7") + E(62, 92, 8, 4.5, "#fdfbf7", true, -20) + G(baguette, "translate(100 0) scale(-1 1)") + E(32, 76, 5, 8, "#fdfbf7", true, 30) + E(68, 76, 5, 8, "#fdfbf7", true, -30) + E(50, 49, 24, 20.5, "#fdfbf7") + neckerchief("#e03131") + beret("#2f5bd3", "#1f3f9e") + E(78, 28, 0, 0, "none") + C(80, 30, 9, "#ffe066", false).replace("/>", ' opacity=".7"/>') + `<text x="74" y="36" font-size="16" stroke="none" fill="${INK}" font-family="Fredoka,sans-serif" font-weight="700">♪</text>`;
 
+  /* ==== Unit 4: around town ==== */
+  /* little stars and flowers with no outline, which would swallow them at this size */
+  const twinkle = (x, y, r, f) => star(x, y, r, f).replace("/>", ' stroke="none"/>');
+  const blossom = (x, y, r, f) => [0, 72, 144, 216, 288].map(a => C(x + r * Math.cos(a * Math.PI / 180), y + r * Math.sin(a * Math.PI / 180), r * .75, f, false)).join("") + C(x, y, r * .5, "#ffd43b", false);
+  /* a shop front: coloured wall, striped awning, door and window, with its own sign on top */
+  const awning = (y, a, b) => [0, 1, 2, 3, 4, 5].map(i => P(`M${11 + i * 13} ${y} h13 v12 q-6.5 8 -13 0z`, i % 2 ? b : a)).join("");
+  const shop = (wall, a, b, sign) => R(14, 34, 72, 58, 3, wall) + awning(34, a, b) + R(58, 62, 18, 30, 2, "#a0663a") + C(72, 78, 1.8, "#ffd43b", false) + R(21, 60, 30, 20, 2, "#d0ebff") + sign + L("M4 92 h92", 3.5, "#adb5bd");
+  A.boulangerie = shop("#ffe8cc", "#e8590c", "#fff", G(croissant, "translate(20 -72) scale(1.2)")) + G(E(0, 0, 3, 11, "#e8a84c"), "translate(30 71) rotate(20)") + G(E(0, 0, 3, 11, "#e8a84c"), "translate(41 71) rotate(20)");
+  A.marche = L("M16 40 v52 M84 40 v52", 4, "#8a5a3b") + P("M20 12 h60 l8 22 h-76z", "#fff") + [0, 2, 4].map(i => P(`M${20 + i * 12} 12 h12 l${-1 + i * .9} 22 h-13z`, "#40c057")).join("") + awning(34, "#40c057", "#fff") + C(26, 60, 6, "#fa5252") + C(37, 60, 6, "#fa5252") + C(31, 53, 6, "#fa5252") + C(50, 60, 6, "#ff922b") + C(61, 60, 6, "#ff922b") + C(55, 53, 6, "#ff922b") + E(74, 58, 8, 7, "#51cf66") + R(12, 65, 76, 14, 3, "#e8a35a") + R(16, 79, 68, 13, 2, "#c98b4a") + L("M38 66 v12 M64 66 v12", 2.4, "#8a5a3b");
+  A.parc = P("M2 70 q24 -14 48 -6 q26 -10 48 4 v28 h-96z", "#8ce99a") + R(22, 44, 8, 28, 2, "#a0663a") + C(26, 32, 18, "#51cf66") + shine(20, 24, 5, 3, -30) + C(78, 20, 9, "#ffd43b") + L("M46 66 h42 M46 58 h42", 6, "#e8a35a") + L("M46 66 h42 M46 58 h42", 2) + L("M52 68 v14 M82 68 v14 M52 58 v8 M82 58 v8", 4) + blossom(14, 86, 5, "#ff8fb3") + blossom(38, 88, 5, "#fff");
+  A.piscine = R(6, 34, 88, 56, 12, "#e9ecef") + R(13, 41, 74, 42, 8, "#4dabf7") + L("M20 54 q6 -5 12 0 q6 5 12 0 M54 70 q6 -5 12 0 q6 5 12 0 M24 73 q6 -5 12 0", 3, "#d0ebff") + L("M70 58 v-38 q0 -8 7 -8 M84 58 v-38 q0 -8 7 -8 M70 30 h14 M70 43 h14", 3.6) + C(44, 60, 10, "#fa5252") + C(44, 60, 4.5, "#4dabf7") + L("M44 50 v5 M44 65 v5 M34 60 h5 M49 60 h5", 3, "#fff");
+  A.biblio = R(10, 10, 80, 82, 4, "#c98b4a") + [16, 43, 69].map(y => R(17, y, 66, 21, 1, "#7a4b2a")).join("")
+    + [[20, 19, "#fa5252"], [29, 16, "#4dabf7"], [38, 18, "#ffd43b"], [47, 15, "#51cf66"], [68, 18, "#b197fc"]].map(([x, h, c]) => R(x, 37 - h, 8, h, 1, c)).join("") + R(57, 21, 8, 16, 1, "#ff922b", true, 14)
+    + [[22, 17, "#b197fc"], [31, 19, "#ff922b"], [48, 16, "#fa5252"], [57, 19, "#4dabf7"], [66, 15, "#ffd43b"]].map(([x, h, c]) => R(x, 64 - h, 8, h, 1, c)).join("")
+    + [[20, 18, "#51cf66"], [36, 15, "#ffd43b"], [45, 18, "#f783ac"], [54, 17, "#4dabf7"], [71, 16, "#fa5252"]].map(([x, h, c]) => R(x, 90 - h, 8, h, 1, c)).join("");
+  A.cinema = R(12, 42, 76, 44, 5, "#495057") + G(R(12, 28, 76, 13, 2, "#fff") + [0, 1, 2, 3].map(i => P(`M${16 + i * 19} 28 h9 l-6 13 h-9z`, INK, false)).join(""), "rotate(-9 12 41)") + R(12, 42, 76, 12, 2, "#fff") + [0, 1, 2, 3].map(i => P(`M${18 + i * 19} 42 h9 l6 12 h-9z`, INK, false)).join("") + star(50, 70, 11);
+  A.resto = C(50, 52, 27, "#fff") + C(50, 52, 17, "#e7f5ff") + L("M12 22 v16 q0 6 5 6 q5 0 5 -6 v-16 M17 22 v62", 4) + P("M84 20 q-10 10 -8 32 h8z", "#dee2e6") + L("M84 20 v64", 4) + P("M50 62 q-13 -9 -13 -16 q0 -6 6 -6 q5 0 7 5 q2 -5 7 -5 q6 0 6 6 q0 7 -13 16z", "#ff6b8a");
+  A.gare = R(8, 40, 84, 50, 3, "#ffd8a8") + P("M4 42 l24 -14 h44 l24 14z", "#4c6ef5") + R(36, 12, 28, 40, 3, "#ffe8cc") + C(50, 30, 10, "#fff") + L("M50 30 v-6 M50 30 l4 3", 2.6) + P("M36 90 v-20 q0 -12 14 -12 q14 0 14 12 v20z", "#495057") + R(40, 66, 20, 18, 5, "#fa5252") + R(43, 69, 14, 7, 2, "#d0ebff") + C(44, 80, 1.8, "#ffe066", false) + C(56, 80, 1.8, "#ffe066", false) + R(15, 54, 13, 16, 2, "#d0ebff") + R(72, 54, 13, 16, 2, "#d0ebff") + L("M4 92 h92", 3.5, "#868e96");
+  /* jobs: rabbits of the town, each dressed for work */
+  const cap = (col, dark, badge) => P("M30 33 q-4 -16 20 -17 q24 1 20 17 q-20 -7 -40 0z", col) + P("M31 33 q19 -8 38 0 q2 5 -3 6 q-16 -6 -32 0 q-5 -1 -3 -6z", dark) + (badge || "");
+  A.boulanger = rabbit({ fur: "#f3e7da", body: "#fff", tummy: "#e9ecef", prop: baguette, neck: neckerchief("#e8590c"), top: P("M34 34 v-11 q-10 -1 -8 -10 q3 -8 12 -5 q4 -7 12 -7 q8 0 12 7 q9 -3 12 5 q2 9 -8 10 v11 q-16 -6 -32 0z", "#fff") + L("M42 28 v-8 M50 27 v-9 M58 28 v-8", 2, "#ced4da") });
+  A.medecin = rabbit({ fur: "#dcdce4", body: "#fff", tummy: false, neck: L("M38 67 q0 16 10 16 M62 67 q0 8 -4 10", 3, "#4c6ef5") + C(49, 84, 4, "#ced4da"), prop: R(8, 74, 24, 18, 4, "#fff") + L("M15 74 v-4 h10 v4", 2.8) + L("M20 78 v10 M15 83 h10", 3.6, "#e03131"), top: L("M28 40 q22 -14 44 0", 4, "#adb5bd") + C(50, 32, 6.5, "#e7f5ff") });
+  A.pompier = rabbit({ fur: "#d8b08a", inner: "#f4b7a6", body: "#364fc7", tummy: false, neck: L("M36 78 h28 M35 86 h30", 4, "#ffd43b"), prop: L("M8 92 q-4 -14 10 -14 q8 0 8 -8", 5, "#868e96") + drop(26, 58, .45), top: P("M28 37 q0 -23 22 -23 q22 0 22 23z", "#e03131") + P("M22 37 q28 -9 56 0 q-2 6 -8 4 q-20 -6 -40 0 q-6 2 -8 -4z", "#c92a2a") + P("M43 32 v-10 l7 -4 l7 4 v10z", "#ffd43b") });
+  A.policiere = rabbit({ fur: "#fff4e6", body: "#4c6ef5", tummy: false, neck: P("M47 68 h6 l2 14 l-5 5 l-5 -5z", "#2b2d6f") + twinkle(59, 79, 7), prop: G(C(0, 0, 9, "#fff") + C(0, 0, 9, "none") + L("M-5 0 h10", 3.4, "#e03131") + L("M0 9 v14", 3.6, "#8a5a3b"), "translate(20 66)"), top: cap("#364fc7", "#1f2a6b", twinkle(50, 25, 8)) });
+  A.veto = rabbit({ fur: "#eadfd0", body: "#38d9a9", tummy: false, neck: G(E(0, 2, 5, 4, "#fff", false) + C(-5, -3, 2, "#fff", false) + C(0, -5, 2, "#fff", false) + C(5, -3, 2, "#fff", false), "translate(54 80)"), top: tricolourBow(70, 25, 1) }) + G(A.chien, "translate(0 58) scale(.42)");
+  A.facteur = rabbit({ fur: "#cfd1da", body: "#ffd43b", tummy: false, neck: L("M36 68 L62 90", 4, "#1864ab"), prop: R(6, 70, 28, 20, 2, "#fff", true, -8) + L("M8 73 l13 9 l11 -12", 2.6), top: cap("#1c7ed6", "#1864ab", C(50, 25, 3.6, "#ffd43b")) });
+  A.chanteuse = rabbit({ mood: "cheer", fur: "#fffaf0", body: "#f06595", tummy: false, neck: twinkle(50, 82, 9), top: blossom(30, 28, 6, "#ffa94d") }) + G(P("M-3 4 h6 l-1.5 20 h-3z", INK) + C(0, 0, 6.5, "#ced4da"), "translate(32 64) rotate(18)") + `<text x="78" y="26" font-size="24" stroke="none" fill="#be4bdb">♪</text><text x="4" y="34" font-size="20" stroke="none" fill="#4c6ef5">♫</text>`;
+  A.astronaute = twinkle(10, 16, 8) + twinkle(90, 26, 9) + twinkle(91, 80, 7) + E(50, 80, 27, 18, "#f1f3f5") + rabbit({ body: "#f1f3f5", tummy: false, neck: R(41, 76, 18, 11, 3, "#4dabf7") + C(46, 81, 2, "#fa5252", false) + C(53, 81, 2, "#ffd43b", false) }) + E(50, 37, 33, 36, "#a5d8ff").replace("/>", ' fill-opacity=".28"/>') + L("M28 26 q5 -14 16 -18", 3.4, "#fff") + P("M28 66 q22 10 44 0 l1 6 q-23 10 -46 0z", "#ff922b");
+  /* zoo */
+  A.lion = [...Array(12).keys()].map(i => C(50 + 29 * Math.cos(i * Math.PI / 6), 48 + 29 * Math.sin(i * Math.PI / 6), 11, "#e8590c")).join("") + C(50, 48, 30, "#e8590c", false) + C(30, 27, 7, "#ffc078") + C(70, 27, 7, "#ffc078") + C(50, 50, 25, "#ffc078") + eyes(41, 59, 46, "happy") + P("M45 53 h10 l-5 6z", INK) + mouth(50, 61, "happy") + blush(33, 67, 57) + shine(40, 33, 6, 3, -20);
+  A.elephant = E(22, 44, 19, 24, "#91a7c4") + E(78, 44, 19, 24, "#91a7c4") + E(23, 45, 11, 15, "#ffc9d6", false) + E(77, 45, 11, 15, "#ffc9d6", false) + C(50, 44, 26, "#a9bcd6") + P("M41 54 q-2 26 6 34 q8 6 14 -2 q2 -6 -4 -6 q-4 4 -5 -2 q-1 -10 7 -24z", "#a9bcd6") + L("M44 66 h9 M45 74 h7", 2, "#7089ab") + eyes(38, 62, 42, "happy") + blush(32, 68, 53) + P("M37 60 q-6 8 -1 14 q5 -4 4 -11z M63 60 q6 8 1 14 q-5 -4 -4 -11z", "#fff") + shine(42, 26, 7, 3, -15);
+  A.girafe = P("M44 50 h22 l8 48 h-30z", "#ffd43b") + L("M38 20 v-10 M56 20 v-10", 3.6) + C(38, 9, 4, "#a0663a") + C(56, 9, 4, "#a0663a") + E(21, 28, 9, 5, "#ffd43b", true, 20) + E(73, 28, 9, 5, "#ffd43b", true, -20) + E(47, 34, 21, 19, "#ffd43b") + E(47, 49, 17, 11, "#ffe8cc") + eyes(39, 55, 32, "happy") + C(42, 47, 1.8, "#a0663a", false) + C(52, 47, 1.8, "#a0663a", false) + L("M41 53 q6 4 12 0", 2.4) + E(57, 69, 5, 4, "#c77a2b", false) + E(65, 80, 4, 5, "#c77a2b", false) + E(52, 85, 5, 4, "#c77a2b", false) + E(62, 93, 5, 3, "#c77a2b", false);
+  A.singe = C(20, 48, 12, "#a0663a") + C(80, 48, 12, "#a0663a") + C(20, 48, 6, "#ffd8b1", false) + C(80, 48, 6, "#ffd8b1", false) + E(50, 84, 19, 13, "#a0663a") + E(50, 87, 10, 9, "#ffd8b1", false) + C(50, 46, 29, "#a0663a") + P("M50 34 q-6 -9 -15 -5 q-10 6 -5 18 q-7 22 20 22 q27 0 20 -22 q5 -12 -5 -18 q-9 -4 -15 5z", "#ffd8b1") + eyes(41, 59, 43, "happy") + C(48, 53, 1.4, INK, false) + C(52, 53, 1.4, INK, false) + P("M40 58 q10 11 20 0z", "#e8506a") + P("M46 18 q2 -8 8 -9 q-3 5 0 9z", "#a0663a") + blush(33, 67, 53);
+  A.croco = P("M58 78 q24 4 36 -14 q2 24 -24 28 h-36 q-16 0 -16 -12z", "#51cf66") + P("M40 34 q6 -14 18 -10 q24 2 26 28 q0 24 -26 26 h-46 q-10 -2 -8 -10 l34 -8 l-34 -8 q-2 -10 8 -12z", "#69db7c") + P("M6 60 l32 0 l-32 8z", "#e8506a", false) + P("M9 52 l4 7 l4 -7 l4 7 l4 -7 l4 7 l4 -7", "#fff") + P("M10 69 l4 -6 l4 6 l4 -6 l4 6 l4 -5", "#fff") + C(50, 30, 9, "#fff") + C(48, 30, 4, INK, false) + C(49.5, 28.4, 1.4, "#fff", false) + C(12, 44, 1.8, INK, false) + [[70, 26], [80, 37], [86, 51]].map(([x, y]) => P(`M${x - 5} ${y + 2} l8 -8 l3 11z`, "#2f9e44")).join("") + E(64, 62, 8, 6, "#8ce99a", false) + R(34, 86, 10, 9, 4, "#51cf66") + R(62, 86, 10, 9, 4, "#51cf66");
+  A.zebre = P("M44 58 h26 l8 40 h-36z", "#fff") + P("M52 14 q22 2 24 46 l-10 2 q2 -30 -18 -40z", INK) + E(34, 18, 6, 11, "#fff", true, -20) + E(58, 16, 6, 11, "#fff", true, 20) + E(46, 40, 21, 23, "#fff") + P("M46 18 l-5 13 h10z", INK, false) + L("M27 34 l8 3 M26 42 l7 1 M66 34 l-8 3 M66 42 l-7 1 M50 72 l24 -4 M50 82 l26 -4 M50 92 l28 -4", 3.8) + E(44, 60, 17, 12, "#868e96") + C(38, 58, 2, INK, false) + C(50, 58, 2, INK, false) + L("M37 65 q7 5 14 0", 2.4) + eyes(38, 55, 42, "happy");
+  A.ours = C(27, 24, 11, "#8a5a3b") + C(73, 24, 11, "#8a5a3b") + C(27, 24, 5, "#c99b6d", false) + C(73, 24, 5, "#c99b6d", false) + E(50, 86, 26, 14, "#8a5a3b") + C(50, 48, 31, "#8a5a3b") + E(50, 58, 15, 12, "#e8c9a0") + E(50, 52, 6, 4.4, INK, false) + L("M50 56 v4 M44 61 q3 4 6 0 q3 4 6 0", 2.4) + eyes(37, 63, 43, "happy") + blush(28, 72, 55) + shine(38, 26, 8, 3.5, -20);
+  A.serpent = L("M20 86 h46 q18 0 18 -14 q0 -13 -18 -13 h-22 q-18 0 -18 -13 q0 -14 18 -14 h12", 20) + L("M20 86 h46 q18 0 18 -14 q0 -13 -18 -13 h-22 q-18 0 -18 -13 q0 -14 18 -14 h12", 14, "#51cf66") + L("M34 86 h8 M56 86 h8 M56 59 h-8 M27 50 l1 -8", 13, "#ffd43b") + E(66, 28, 19, 15, "#69db7c") + eyes(61, 74, 25, "happy") + L("M60 34 q7 4 14 0", 2.4) + L("M84 32 h9 l4 -4 M93 32 l4 4", 2.6, "#e03131") + shine(58, 18, 5, 2.5, -20);
+  /* at the restaurant */
+  A.pizza = P("M12 24 q38 -20 76 0 l-38 70z", "#ffd43b") + P("M10 26 q40 -22 80 0 q4 -8 -3 -12 q-37 -18 -74 0 q-7 4 -3 12z", "#e8a35a") + C(38, 36, 7, "#e03131") + C(62, 38, 7, "#e03131") + C(50, 60, 7, "#e03131") + E(51, 44, 4, 2.4, "#40c057", false, 30) + E(43, 52, 4, 2.4, "#40c057", false, -30) + E(58, 53, 3.6, 2.2, "#40c057", false, 10);
+  A.frites = [[26, 22, -8], [36, 12, -4], [46, 18, 2], [55, 10, 3], [64, 18, 8], [31, 30, -10], [68, 28, 12]].map(([x, y, r]) => R(x, y, 9, 46, 1.5, "#ffe066", true, r)).join("") + P("M20 46 q30 14 60 0 l-7 46 h-46z", "#e03131") + P("M50 62 q-11 -7 -11 -13 M50 82 q-12 -8 -12 -14 q0 -5 5 -5 q5 0 7 5 q2 -5 7 -5 q5 0 5 5 q0 6 -12 14z", "#ffd43b").replace("M50 62 q-11 -7 -11 -13 ", "");
+  A.pates = P("M18 54 q2 -28 32 -28 q30 0 32 28z", "#ffe066") + L("M26 50 q6 -18 16 -8 q8 10 16 -4 q8 -8 14 12 M34 36 q8 -8 16 2 q8 8 16 -2 M42 52 q6 -10 14 0", 2.6, "#f59f00") + P("M36 32 q14 -14 28 0 q2 8 -6 7 q-8 6 -14 0 q-9 1 -8 -7z", "#e03131") + P("M50 24 q4 -9 12 -7 q-2 8 -12 7z", "#40c057") + P("M10 54 h80 q-2 30 -26 34 h-28 q-24 -4 -26 -34z", "#4dabf7") + shine(28, 66, 4, 8, -20);
+  A.soupe = L("M36 32 q-6 -8 0 -14 q6 -6 0 -12 M52 30 q-6 -8 0 -14 q6 -6 0 -12", 3.2, "#adb5bd") + L("M70 48 L92 18", 5) + P("M8 50 h84 q-4 34 -30 38 h-24 q-26 -4 -30 -38z", "#fff") + E(50, 50, 42, 11, "#ff922b") + E(36, 49, 6, 3, "#ffd8a8", false) + E(56, 53, 5, 2.4, "#51cf66", false) + E(66, 47, 5, 2.4, "#ffd8a8", false) + L("M16 66 q34 14 68 0", 3, "#4dabf7");
+  A.salade = C(28, 42, 14, "#51cf66") + C(48, 32, 16, "#69db7c") + C(70, 42, 14, "#51cf66") + C(40, 48, 10, "#8ce99a") + C(60, 30, 7, "#fa5252") + C(32, 34, 6, "#fa5252") + E(56, 47, 9, 7, "#fff") + C(56, 47, 3.8, "#ffd43b", false) + P("M8 52 h84 q-4 34 -28 38 h-28 q-24 -4 -28 -38z", "#c98b4a") + L("M16 66 q34 10 68 0", 2.6, "#8a5a3b") + shine(24, 62, 3, 6, -20);
+  A.poulet = G(R(-5, 14, 10, 30, 4, "#fff") + C(-5, 45, 6, "#fff") + C(5, 45, 6, "#fff") + R(-3.4, 16, 6.8, 26, 2, "#fff", false), "translate(56 48) rotate(-45)") + P("M68 62 q-26 10 -44 -4 q-18 -18 -6 -36 q16 -18 38 -8 q22 14 12 48z", "#d9782d") + shine(28, 30, 9, 4, -45) + L("M46 24 q8 4 10 12 M30 48 q6 4 12 3", 2.4, "#a8501b");
+  A.crepe = E(50, 74, 44, 14, "#fff") + P("M50 22 q34 14 34 48 q-34 12 -68 0 q4 -34 34 -48z", "#f5c57a") + P("M50 22 q14 18 10 52 M50 22 q-10 20 -6 52", "none") + L("M26 60 q8 -8 12 2 q6 8 12 -4 q6 -8 12 4 q6 6 12 -4", 4, "#7a4b2a") + E(66, 32, 9, 8, "#fa5252") + P("M60 25 q6 -6 13 0 q-6 4 -13 0z", "#40c057") + C(64, 34, .9, "#ffe066", false) + C(69, 33, .9, "#ffe066", false);
+  A.jus = L("M56 40 l10 -32 h12", 4.4, "#fa5252") + P("M26 26 h44 l-5 64 q0 4 -4 4 h-26 q-4 0 -4 -4z", "#fff") + P("M28 42 h40 l-4 46 q0 3 -3 3 h-26 q-3 0 -3 -3z", "#ffa94d", false) + C(74, 34, 14, "#ff922b") + C(74, 34, 9.5, "#ffd8a8", false) + L("M74 25 v18 M65 34 h18 M68 28 l12 12 M80 28 l-12 12", 1.8, "#ff922b") + shine(36, 60, 3, 12, 0);
+  /* where is it? Lou and a box; the arrows point at the side */
+  const box = (x, y, s) => G(R(0, 0, 40, 34, 2, "#e8b06a") + R(-3, -4, 46, 11, 2, "#d99a4e") + R(16, 7, 8, 9, 0, "#ffe8cc", false), `translate(${x} ${y}) scale(${s})`);
+  const louAt = (x, y, s, m) => G(lou(m), `translate(${x} ${y}) scale(${s})`);
+  const floor = L("M4 94 h92", 3.5, "#ced4da");
+  const table = P("M10 38 h80 l4 11 h-88z", "#e8b06a") + L("M17 50 v43 M83 50 v43", 6, "#a0663a");
+  A.table = floor + table;
+  A.sur = floor + box(26, 58, 1.05) + louAt(20, -4, .59, "cheer");
+  A.sous = floor + louAt(26, 47, .48, "happy") + P("M10 32 h80 l4 11 h-88z", "#e8b06a") + L("M17 44 v49 M83 44 v49", 6, "#a0663a");
+  A.dans = floor + R(22, 48, 56, 14, 2, "#a8702f") + louAt(17, 12, .66, "happy") + P("M22 58 l-12 -10 l-3 8 l14 11z M78 58 l12 -10 l3 8 l-14 11z", "#d99a4e") + R(20, 57, 60, 36, 2, "#e8b06a") + R(44, 57, 12, 12, 0, "#ffe8cc", false);
+  A.devant = floor + box(18, 28, 1.6) + louAt(22, 40, .55, "happy");
+  A.derriere = floor + louAt(18, 6, .64, "happy") + box(16, 46, 1.38);
+  A.cote = floor + box(6, 56, 1.05) + louAt(46, 41, .54, "happy");
+  const arrow = P("M8 34 l22 -22 v12 h22 v20 h-22 v12z", "#4dabf7");
+  A.gauche = arrow + louAt(2, 46, .5, "happy") + `<text x="77" y="88" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="30" fill="#4dabf7" stroke="none">G</text>`;
+  A.droite = G(arrow, "translate(100 0) scale(-1 1)").replace("#4dabf7", "#ff922b") + louAt(48, 46, .5, "happy") + `<text x="23" y="88" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="30" fill="#ff922b" stroke="none">D</text>`;
+  A.souris = L("M70 82 q26 4 22 -18", 3.4, "#ff9db5") + E(50, 78, 23, 15, "#ced4da") + C(28, 32, 15, "#ced4da") + C(72, 32, 15, "#ced4da") + C(28, 32, 8, "#ffc9d6", false) + C(72, 32, 8, "#ffc9d6", false) + E(50, 52, 24, 21, "#dee2e6") + eyes(41, 59, 48, "happy") + C(50, 57, 3.4, "#ff7b9c") + L("M45 63 q5 4 10 0", 2.4) + L("M34 57 h-10 M34 61 l-9 3 M66 57 h10 M66 61 l9 3", 1.6, "#868e96") + blush(34, 66, 58);
+  /* the mouse story: one picture for each place, so the scene shows what the words say */
+  const mouseAt = (x, y, k) => G(A.souris, `translate(${x} ${y}) scale(${k})`);
+  A.sourissur = floor + mouseAt(28, 1, .4) + table;
+  A.sourissous = floor + mouseAt(30, 56, .4) + G(A.lit, "translate(0 -14)") + L("M13 76 v16 M87 76 v16", 8, "#8a5a3b");
+  A.sourisdevant = floor + G(lou("sleep"), "translate(12 -8) scale(.86)") + mouseAt(48, 54, .42);
+  A.sourisdans = floor + mouseAt(24, -2, .52) + G(A.sac.replace(/<path d="M34 30[^>]*>/, ""), "translate(0 4)");
+  A.sourisder = floor + mouseAt(50, 38, .56) + G(FAM.pierre("think").replace(baguette, ""), "translate(-14 4) scale(.92)");
+
+  /* ==== Unit 5: all year round ==== */
+  /* Pierre in action */
+  const speed = L("M4 40 h14 M2 54 h12 M6 68 h12", 3.4, "#74c0fc");
+  A.cours = speed + E(54, 95, 24, 3, "#ced4da", false) + G(L("M44 84 l-14 6 M58 84 l12 4", 8) + rabbit({ mood: "happy", tummy: false, stripes: mariniere(50, 80, 17, 15, "#2f4a9e"), neck: neckerchief("#e03131"), top: beret("#2f5bd3", "#1f3f9e") }), "translate(12 0) rotate(10 50 60) scale(.92)");
+  A.saute = E(50, 94, 18, 3.4, "#adb5bd", false) + L("M34 88 v-8 M50 90 v-7 M66 88 v-8", 3.2, "#74c0fc") + G(FAM.pierre("cheer").replace(baguette, ""), "translate(12 -3) scale(.78)");
+  A.danse = G(FAM.pierre("cheer").replace(baguette, ""), "rotate(-9 50 90)") + `<text x="82" y="30" font-size="24" stroke="none" fill="#be4bdb">♪</text><text x="2" y="30" font-size="24" stroke="none" fill="#4c6ef5">♫</text><text x="84" y="88" font-size="20" stroke="none" fill="#e8590c">♫</text>`;
+  A.nage = G(FAM.pierre("cheer").replace(baguette, ""), "translate(8 2) scale(.84)") + P("M0 66 q8 -8 16 0 q8 8 17 0 q8 -8 17 0 q8 8 17 0 q8 -8 17 0 q8 8 16 0 v34 h-100z", "#4dabf7") + L("M12 82 q6 -5 12 0 q6 5 12 0 M56 86 q6 -5 12 0 q6 5 12 0", 3, "#d0ebff");
+  A.chante = FAM.pierre("cheer").replace(baguette, "") + G(P("M-3 4 h6 l-1.5 22 h-3z", INK) + C(0, 0, 7, "#ced4da"), "translate(32 65) rotate(18)") + `<text x="80" y="30" font-size="24" stroke="none" fill="#be4bdb">♪</text>`;
+  A.lis = FAM.pierre("hold") + P("M50 74 q-14 -7 -27 -2 v19 q13 -5 27 2 q14 -7 27 -2 v-19 q-13 -5 -27 2z", "#e03131") + P("M50 73 q-12 -6 -23 -3 v16 q11 -3 23 3 q12 -6 23 -3 v-16 q-11 -3 -23 3z", "#fff") + L("M50 73 v16 M32 75 h11 M32 80 h11 M57 75 h11 M57 80 h11", 2, "#adb5bd");
+  A.dessine = G(FAM.pierre("happy").replace(baguette, ""), "translate(-10 0)") + R(56, 56, 38, 34, 2, "#fff", true, 5) + G(sun(0, 0, 5).replace(/stroke-width="4.5"/g, 'stroke-width="2"'), "translate(80 70) scale(.8)") + G(R(-3, -14, 6, 22, 1, "#ffd43b") + P("M-3 8 l3 7 l3 -7z", "#ffe8cc"), "translate(62 72) rotate(30)");
+  A.dors = L("M8 40 v52", 6, "#8a5a3b") + G(FAM.pierre("sleep").replace(baguette, ""), "translate(-4 4) scale(.8)") + P("M12 68 q22 -10 44 -2 h32 q6 0 6 6 v14 h-82z", "#4dabf7") + twinkle(36, 78, 7) + twinkle(66, 77, 7) + R(6, 85, 88, 8, 3, "#a0663a");
+  /* feelings: Pierre's face, close up */
+  const feel = (m, extra) => `<svg x="4" y="0" width="92" height="100" viewBox="19 0 62 67.4">${FAM.pierre(m)}</svg>` + (extra || "");
+  A.content = feel("cheer", twinkle(9, 22, 9) + twinkle(92, 40, 7));
+  A.triste = feel("sad", drop(33, 84, .55, "#74c0fc"));
+  A.fache = feel("angry", L("M8 40 q-6 -8 2 -14 M92 40 q6 -8 -2 -14 M12 24 q-4 -6 2 -10", 3.4, "#fa5252"));
+  A.fatigue = feel("tired");
+  A.surpris = feel("surprised", L("M7 44 l-5 -5 M6 56 h-5 M93 44 l5 -5 M94 56 h5", 3.4, "#ffa94d"));
+  A.malade = feel("sick", G(R(-2.6, -20, 5.2, 24, 2.6, "#fff") + C(0, 6, 4.4, "#e03131") + L("M0 4 v-12", 2, "#e03131"), "translate(64 86) rotate(-62)"));
+  A.timide = feel("shy", E(24, 86, 9, 12, "#fdfbf7", true, 35) + E(76, 86, 9, 12, "#fdfbf7", true, -35));
+  A.peur = feel("scared", drop(12, 46, .5, "#74c0fc") + drop(89, 52, .5, "#74c0fc"));
+  /* clocks: the short hand is red so it is easy to read */
+  const clock = (h, m, face) => {
+    const hand = (deg, len, w, col) => { const a = (deg - 90) * Math.PI / 180; return L(`M50 50 L${(50 + len * Math.cos(a)).toFixed(1)} ${(50 + len * Math.sin(a)).toFixed(1)}`, w, col); };
+    return C(50, 50, 43, "#4dabf7") + C(50, 50, 36, face || "#fff") + [...Array(12).keys()].map(i => { const a = i * Math.PI / 6 - Math.PI / 2; return `<text x="${(50 + 28.5 * Math.cos(a)).toFixed(1)}" y="${(53.6 + 28.5 * Math.sin(a)).toFixed(1)}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="10.5" fill="${face ? "#fff" : INK}" stroke="none">${i || 12}</text>`; }).join("")
+      + hand(m * 6, 24, 4, face ? "#fff" : INK) + hand(h * 30 + m / 2, 15, 6, "#fa5252") + C(50, 50, 4, "#ffd43b");
+  };
+  A.h1 = clock(1, 0); A.h3 = clock(3, 0); A.h6 = clock(6, 0); A.h8 = clock(8, 0); A.h10 = clock(10, 0); A.h230 = clock(2, 30);
+  A.midi = clock(12, 0) + G(sun(0, 0, 11), "translate(90 10) scale(.6)");
+  A.minuit = clock(12, 0, "#364fc7") + G(A.lune, "translate(74 -8) scale(.32)") + twinkle(12, 14, 9);
+  /* seasons and special days */
+  const trunk = P("M44 94 q4 -24 0 -40 h12 q-4 16 0 40z", "#a0663a") + L("M50 60 l-16 -18 M50 60 l16 -20 M50 56 v-26", 5, "#a0663a");
+  A.printemps = trunk + C(32, 38, 17, "#b2f2bb") + C(68, 38, 17, "#b2f2bb") + C(50, 26, 20, "#b2f2bb") + C(50, 40, 14, "#b2f2bb", false) + [[30, 36], [44, 22], [60, 24], [70, 40], [50, 40], [38, 48]].map(([x, y]) => blossom(x, y, 4.4, "#ff8fb3")).join("") + L("M4 94 h92", 3.5, "#51cf66") + blossom(16, 84, 5, "#ff8fb3") + blossom(84, 84, 5, "#ffa94d");
+  A.ete = trunk + C(32, 40, 17, "#40c057") + C(68, 40, 17, "#40c057") + C(50, 28, 20, "#40c057") + C(50, 42, 14, "#40c057", false) + C(34, 42, 4, "#fa5252") + C(52, 30, 4, "#fa5252") + C(66, 44, 4, "#fa5252") + G(sun(0, 0, 14), "translate(84 16) scale(.8)") + L("M4 94 h92", 3.5, "#2f9e44");
+  A.automne = trunk + C(32, 40, 17, "#ff922b") + C(68, 40, 17, "#e8590c") + C(50, 28, 20, "#ffa94d") + C(50, 42, 13, "#ff922b", false) + [[16, 70, 30, "#e8590c"], [80, 72, -30, "#ff922b"], [26, 88, 80, "#ffd43b"], [70, 90, -70, "#fa5252"], [88, 88, 20, "#ffa94d"]].map(([x, y, r, f]) => E(x, y, 6.5, 3.8, f, true, r)).join("") + L("M4 95 h92", 3, "#c98b4a");
+  A.hiver = trunk + L("M34 42 l-10 0 M34 42 l0 -12 M66 40 l10 0 M66 40 l0 -12 M50 40 l-7 -10 M50 38 l7 -10", 4, "#a0663a") + L("M22 39 h11 M67 37 h11 M50 27 v2", 4, "#fff") + [[14, 20], [32, 14], [54, 10], [76, 16], [90, 34], [10, 48], [88, 58], [24, 62], [72, 62]].map(([x, y]) => C(x, y, 3.2, "#d0ebff").replace("/>", ' stroke="#74c0fc" stroke-width="1.6"/>')).join("") + P("M2 96 q14 -16 34 -8 q18 -8 32 0 q18 -6 30 8z", "#fff");
+  A.noel = R(43, 80, 14, 14, 2, "#a0663a") + P("M50 34 l34 48 h-68z", "#2f9e44") + P("M50 20 l26 38 h-52z", "#40c057") + P("M50 10 l18 26 h-36z", "#51cf66") + star(50, 11, 10) + [[40, 48, "#fa5252"], [58, 52, "#ffd43b"], [32, 72, "#4dabf7"], [50, 70, "#fa5252"], [68, 74, "#f783ac"], [52, 32, "#ffd43b"]].map(([x, y, f]) => C(x, y, 4, f)).join("");
+  A.paques = P("M50 8 q30 22 30 52 q0 32 -30 32 q-30 0 -30 -32 q0 -30 30 -52z", "#ffd8e6") + P("M22 48 l9 8 l9 -8 l10 8 l10 -8 l9 8 l9 -8 l2 14 q-30 10 -60 0z", "#9775fa") + [34, 50, 66].map(x => C(x, 78, 4, "#ffd43b")).join("") + [40, 58].map(x => C(x, 34, 4, "#4dabf7")).join("") + shine(38, 26, 4, 8, 25);
+  A.anniv = R(16, 46, 68, 46, 4, "#4dabf7") + R(10, 34, 80, 16, 4, "#74c0fc") + R(43, 34, 14, 58, 0, "#ffd43b") + P("M50 34 q-26 -4 -24 -18 q8 -12 24 18z M50 34 q26 -4 24 -18 q-8 -12 -24 18z", "#fa5252") + C(50, 32, 5, "#fa5252") + twinkle(29, 72, 8, "#fff") + twinkle(71, 72, 8, "#fff");
+  A.vacances = R(12, 38, 60, 52, 8, "#ff922b") + P("M30 38 v-10 q0 -4 4 -4 h16 q4 0 4 4 v10", "none").replace('fill="none"', 'fill="none" stroke-width="5"') + L("M26 38 v52 M58 38 v52", 4, "#a0663a") + C(42, 64, 9, "#69db7c") + P("M56 34 q-2 -20 22 -22 q22 2 18 24 q-20 -8 -40 -2z", "#ffe066") + L("M55 35 q22 -10 42 2", 5, "#f06595") + G(A.avion, "translate(2 -2) scale(.36)");
+  A.bonhomme = E(50, 94, 34, 4, "#d0ebff", false) + C(50, 70, 23, "#fff") + C(50, 36, 17, "#fff") + C(44, 33, 2.4, INK, false) + C(56, 33, 2.4, INK, false) + P("M50 38 l13 3 l-13 3z", "#ff922b") + R(34, 17, 32, 6, 2, INK) + R(40, 3, 20, 15, 2, INK) + C(50, 66, 2.6, INK, false) + C(50, 78, 2.6, INK, false) + P("M34 50 q16 8 32 0 l2 6 q-18 8 -36 0z", "#40c057") + L("M27 64 l-16 -10 M73 64 l16 -10", 3.6, "#a0663a");
+  /* at the beach */
+  const waves = (y, col) => P(`M0 ${y} q8 -8 17 0 q8 8 17 0 q8 -8 16 0 q8 8 17 0 q8 -8 17 0 q8 8 16 0 v${100 - y} h-100z`, col);
+  A.plage = R(0, 46, 100, 22, 0, "#4dabf7", false) + P("M0 64 q30 -8 60 2 q24 6 40 0 v34 h-100z", "#ffe8a3") + L("M52 88 L44 24", 4, "#a0663a") + P("M8 46 q4 -34 34 -36 q30 -2 42 26 q-8 -5 -14 2 q-7 -7 -15 1 q-7 -6 -15 3 q-8 -5 -16 4 q-8 -5 -16 0z", "#fa5252") + P("M42 10 q-12 14 -8 32 q8 -7 15 -3 q8 -8 7 -4 q-2 -16 -14 -25z", "#fff") + C(86, 16, 9, "#ffd43b") + R(60, 80, 32, 11, 3, "#69db7c", true, -4) + L("M70 80 l1 10 M82 79 l1 10", 2.4, "#fff");
+  A.mer = C(78, 24, 11, "#ffd43b") + waves(44, "#74c0fc") + waves(60, "#4dabf7") + waves(78, "#228be6") + G(A.bateau, "translate(12 8) scale(.42)") + L("M60 92 q6 -5 12 0 M14 72 q6 -5 12 0", 2.6, "#fff");
+  A.coquillage = P("M50 90 q-10 0 -12 -8 q-34 -20 -28 -42 q4 -14 16 -12 q4 -14 14 -12 q4 -8 10 -8 q6 0 10 8 q10 -2 14 12 q12 -2 16 12 q6 22 -28 42 q-2 8 -12 8z", "#ffc9de") + L("M50 82 v-72 M44 80 L30 26 M56 80 L70 26 M40 78 L14 40 M60 78 L86 40", 2.6, "#e64980") + shine(34, 40, 4, 8, 20);
+  A.crabe = L("M24 66 l-14 8 M26 74 l-12 12 M76 66 l14 8 M74 74 l12 12 M28 54 l-10 -14 M72 54 l10 -14", 4.6, "#e03131") + P("M18 42 q-14 -8 -8 -24 l8 10 l8 -10 q8 14 -8 24z M82 42 q14 -8 8 -24 l-8 10 l-8 -10 q-8 14 8 24z", "#ff6b6b") + E(50, 64, 30, 20, "#ff6b6b") + L("M42 46 v-10 M58 46 v-10", 4) + C(42, 34, 7, "#fff") + C(58, 34, 7, "#fff") + C(43, 35, 3.2, INK, false) + C(59, 35, 3.2, INK, false) + L("M42 66 q8 7 16 0", 2.8) + blush(32, 68, 63) + shine(38, 52, 7, 3, -15);
+  A.chateau = E(50, 90, 46, 7, "#ffe8a3") + R(18, 50, 64, 40, 2, "#f5c97a") + [18, 34, 50, 66].map(x => R(x, 42, 9, 10, 1, "#f5c97a")).join("") + R(10, 34, 20, 56, 2, "#ffd98e") + R(70, 34, 20, 56, 2, "#ffd98e") + P("M8 34 l12 -18 l12 18z M68 34 l12 -18 l12 18z", "#e8a84c") + P("M42 90 v-14 q0 -9 8 -9 q8 0 8 9 v14z", "#8a5a3b") + L("M50 42 v-28", 3) + P("M50 12 l18 6 l-18 7z", "#fa5252") + C(20, 52, 3.4, "#a8702f") + C(80, 52, 3.4, "#a8702f") + C(34, 62, 1.4, "#c98b4a", false) + C(66, 66, 1.4, "#c98b4a", false) + C(30, 78, 1.4, "#c98b4a", false);
+  A.seau = P("M22 36 q28 -52 56 0", "none").replace('fill="none"', 'fill="none" stroke-width="4.4"') + G(R(-3, -30, 6, 34, 2, "#ffd43b") + P("M-9 -30 q9 -22 18 0 v6 h-18z", "#ffd43b"), "translate(70 34) rotate(18)") + E(50, 38, 30, 9, "#ffe8a3") + P("M20 38 q30 16 60 0 l-8 52 q-22 8 -44 0z", "#fa5252") + star(50, 68, 11) + shine(32, 62, 3, 11, -6);
+  A.maillot = P("M24 26 h52 q4 0 4 5 l6 47 q-15 7 -30 3 l-6 -27 l-6 27 q-15 4 -30 -3 l6 -47 q0 -5 4 -5z", "#22b8cf") + R(22, 22, 56, 12, 3, "#ffd43b") + L("M46 29 l-4 12 M54 29 l4 12", 2.6, "#fff") + blossom(30, 60, 5, "#fff") + blossom(70, 58, 5, "#fff") + blossom(62, 44, 3.6, "#fff");
+  A.lunettes = L("M10 42 l-6 -8 M90 42 l6 -8", 4.4) + P("M8 40 h36 q3 0 2 6 q-2 24 -19 24 q-19 0 -21 -24 q-1 -6 2 -6z M56 40 h36 q3 0 2 6 q-2 24 -21 24 q-17 0 -19 -24 q-1 -6 2 -6z", "#5f3dc4") + L("M44 44 q6 -5 12 0", 4.4, "#f06595") + L("M8 40 h36 M56 40 h36", 5, "#f06595") + shine(20, 50, 6, 3, -35) + shine(68, 50, 6, 3, -35);
+
+  /* review parties and stickers for units 4 and 5 */
+  A.kermesse = P("M12 48 h76 v44 h-76z", "#fff") + [0, 2, 4].map(i => P(`M${12 + i * 15.2} 48 h15.2 v44 h-15.2z`, "#fa5252")).join("") + P("M50 16 q12 22 44 32 q-10 8 -18 0 q-8 8 -17 0 q-9 8 -18 0 q-9 8 -17 0 q-8 8 -18 0 q32 -10 44 -32z", "#ffd43b") + P("M38 92 q2 -26 12 -32 q10 6 12 32z", INK) + L("M50 16 v-10", 3) + P("M50 4 l15 4 l-15 5z", "#4dabf7") + L("M4 92 h92", 3.5, "#51cf66");
+  const burst = (x, y, r, col) => [...Array(10).keys()].map(i => { const a = i * Math.PI / 5; return L(`M${(x + r * .35 * Math.cos(a)).toFixed(1)} ${(y + r * .35 * Math.sin(a)).toFixed(1)} L${(x + r * .8 * Math.cos(a)).toFixed(1)} ${(y + r * .8 * Math.sin(a)).toFixed(1)}`, 3.4, col) + C(x + r * Math.cos(a), y + r * Math.sin(a), 1.8, col, false); }).join("");
+  A.feu = R(4, 4, 92, 92, 16, "#2b2d6f") + burst(36, 34, 22, "#ffd43b") + burst(70, 52, 18, "#ff8fab") + burst(34, 72, 13, "#69db7c") + C(76, 20, 1.6, "#fff", false) + C(14, 54, 1.6, "#fff", false) + C(58, 84, 1.6, "#fff", false);
+  A.st_ville = P("M50 4 l5 30 q4 30 25 58 h-16 q-4 -14 -14 -14 q-10 0 -14 14 h-16 q21 -28 25 -58z", "#c98b4a") + R(36, 58, 28, 6, 1, "#a8702f") + R(42, 34, 16, 5, 1, "#a8702f") + L("M45 42 l8 14 M55 42 l-8 14", 2, "#8a5a3b") + P("M50 4 h13 v7 h-13z", "#fa5252");
+  A.st_metiers = R(6, 40, 60, 34, 4, "#e03131") + P("M66 46 h16 l12 14 v14 h-28z", "#e03131") + P("M71 50 h9 l8 10 h-17z", "#d0ebff") + L("M8 32 L64 22 M10 40 L66 30 M20 30 l1 8 M32 28 l1 8 M44 26 l1 8 M56 24 l1 8", 3, "#adb5bd") + R(72, 38, 9, 8, 3, "#4dabf7") + R(6, 58, 88, 5, 0, "#ffd43b", false) + wheel(24, 76, 10) + wheel(76, 76, 10);
+  A.st_zoo = [-60, -36, -12, 12, 36, 60].map((r, i) => G(E(0, -34, 11, 24, i % 2 ? "#38d9a9" : "#22b8cf") + C(0, -46, 6, "#ffd43b") + C(0, -46, 2.8, "#364fc7", false), `translate(50 72) rotate(${r})`)).join("") + E(50, 74, 15, 19, "#4c6ef5") + C(50, 48, 11, "#4c6ef5") + C(46, 46, 2, "#fff", false) + C(54, 46, 2, "#fff", false) + C(46, 46, 1.1, INK, false) + C(54, 46, 1.1, INK, false) + P("M47 51 h6 l-3 6z", "#fab005");
+  A.st_resto = P("M26 60 q-20 -4 -16 -22 q6 -18 24 -12 q6 -16 18 -16 q14 0 18 16 q18 -4 22 12 q2 18 -18 22z", "#fff") + P("M26 58 h48 v26 q-24 8 -48 0z", "#fff") + L("M26 74 q24 8 48 0", 5, "#e03131") + L("M40 34 v18 M52 30 v22 M64 34 v18", 2.4, "#ced4da");
+  A.st_ou = C(50, 52, 40, "#ffd43b") + C(50, 52, 31, "#fff") + P("M50 26 l8 26 h-16z", "#fa5252") + P("M50 78 l8 -26 h-16z", "#4dabf7") + C(50, 52, 4, "#fff") + C(50, 8, 5, "none") + L("M24 52 h4 M72 52 h4", 3);
+  A.st_fete4 = L("M50 46 L28 94 M50 46 L72 94", 5, "#868e96") + C(50, 44, 34, "none").replace('fill="none"', 'fill="none" stroke-width="5"') + [0, 1, 2, 3, 4, 5].map(i => { const a = i * Math.PI / 3, x = 50 + 34 * Math.cos(a), y = 44 + 34 * Math.sin(a); return L(`M50 44 L${x.toFixed(1)} ${y.toFixed(1)}`, 2.4) + C(x, y, 8, ["#fa5252", "#ffd43b", "#51cf66", "#4dabf7", "#b197fc", "#ff922b"][i]); }).join("") + C(50, 44, 7, "#f783ac");
+  A.st_bouge = P("M28 4 h18 l10 34 h-14z", "#2f5bd3") + P("M72 4 h-18 l-10 34 h14z", "#e03131") + C(50, 64, 28, "#ffd43b") + C(50, 64, 20, "#ffe066") + star(50, 64, 13, "#fff") + shine(34, 50, 6, 3, -40);
+  A.st_emotions = P("M50 90 q-40 -26 -40 -52 q0 -20 20 -20 q14 0 20 14 q6 -14 20 -14 q20 0 20 20 q0 26 -40 52z", "#ff6b8a") + eyes(38, 62, 44, "cheer") + mouth(50, 54, "cheer") + shine(26, 32, 7, 4, -40);
+  A.st_heure = R(22, 6, 56, 9, 4, "#a0663a") + R(22, 85, 56, 9, 4, "#a0663a") + P("M29 15 h42 q0 24 -16 35 q16 11 16 35 h-42 q0 -24 16 -35 q-16 -11 -16 -35z", "#e7f5ff") + P("M36 30 h28 q-4 12 -14 19 q-10 -7 -14 -19z", "#ffd43b", false) + P("M33 84 q4 -16 17 -18 q13 2 17 18z", "#ffd43b", false) + L("M50 49 v18", 2.6, "#ffd43b");
+  A.st_saisons = P("M22 78 h56 l6 16 h-68z", "#8a5a3b") + C(50, 46, 38, "#d0ebff") + P("M16 62 q34 -14 68 0 q-8 20 -34 22 q-26 -2 -34 -22z", "#fff", false) + P("M50 20 l16 24 h-7 l10 18 h-38 l10 -18 h-7z", "#40c057") + star(50, 20, 6) + [[26, 36], [34, 24], [72, 34], [66, 22], [24, 52], [77, 50]].map(([x, y]) => C(x, y, 2.6, "#fff", false)).join("") + C(50, 46, 38, "none") + shine(28, 26, 7, 3.5, -45);
+  A.st_plage = P("M8 62 q6 -36 44 -40 l6 -14 q10 6 10 18 q20 12 20 40 l8 14 q-12 2 -18 -6 q-10 -22 -34 -20 q-20 2 -36 8z", "#4dabf7") + P("M8 62 q18 -10 36 -8 q20 0 28 14 q-10 -8 -28 -6 q-20 4 -36 0z", "#e7f5ff") + C(32, 44, 2.8, INK, false) + L("M12 60 q10 -2 16 -6", 2.2) + L("M4 92 q8 -7 16 0 q8 7 16 0 q8 -7 16 0 q8 7 16 0 q8 -7 16 0 q6 6 12 0", 3.6, "#228be6");
+  A.st_fete5 = A.feu;
+
   /* ---- emoji → drawing ---- */
   const MAP = {
     "☀️": "beau", "👋": "hand", "🚶": "walk", "🙋": "{pierre:wave}", "❓": "question", "🤔": "{pierre:think}", "👍": "thumb", "🙏": "merci",
@@ -352,7 +503,20 @@
     "🚗": "voiture", "🚌": "bus", "🚆": "train", "🚲": "velo", "✈️": "avion", "⛵": "bateau", "🏍️": "moto", "🚀": "fusee",
     "🌙": "lune", "⭐": "etoile", "🌟": "etoile", "✨": "brille", "🥕": "carotte", "🧺": "panier", "🚜": "tracteur", "🎨": "palette", "🏫": "ecoleB",
     "⏰": "reveil", "🛝": "toboggan", "☂️": "parapluie", "🍂": "feuille", "🎤": "micro", "🧳": "valise", "💥": "boom", "💤": "zzz", "😴": "dodo",
-    "😋": "miam", "💙": "coeurbleu", "🌅": "aube", "🔢": "nombres", "🎉": "fete", "🎭": "carnaval", "📅": "semaine", "🎯": "vingt", "💨": "vent", "🎵": "note", "🃏": "cartes", "🏆": "st_vingt"
+    "😋": "miam", "💙": "coeurbleu", "🌅": "aube", "🔢": "nombres", "🎉": "fete", "🎭": "carnaval", "📅": "semaine", "🎯": "vingt", "💨": "vent", "🎵": "note", "🃏": "cartes", "🏆": "st_vingt",
+    /* unit 4 */
+    "🏪": "boulangerie", "🏬": "marche", "🏞️": "parc", "🏊": "piscine", "📚": "biblio", "🎬": "cinema", "🍽️": "resto", "🚉": "gare",
+    "👨‍🍳": "boulanger", "👨‍⚕️": "medecin", "👨‍🚒": "pompier", "👮‍♀️": "policiere", "👩‍⚕️": "veto", "📮": "facteur", "👩‍🎤": "chanteuse", "👩‍🚀": "astronaute",
+    "🦁": "lion", "🐘": "elephant", "🦒": "girafe", "🐵": "singe", "🐊": "croco", "🦓": "zebre", "🐻": "ours", "🐍": "serpent",
+    "🍕": "pizza", "🍟": "frites", "🍝": "pates", "🍲": "soupe", "🥗": "salade", "🍗": "poulet", "🥞": "crepe", "🧃": "jus",
+    "🔼": "sur", "🔽": "sous", "📥": "dans", "⏩": "devant", "⏪": "derriere", "🤝": "cote", "⬅️": "gauche", "➡️": "droite",
+    "🎪": "kermesse",
+    /* unit 5 */
+    "🏃": "cours", "🤸": "saute", "💃": "danse", "🥽": "nage", "🎼": "chante", "🤓": "lis", "🖍️": "dessine", "🛌": "dors",
+    "😀": "content", "😢": "triste", "😠": "fache", "🥱": "fatigue", "😮": "surpris", "🤒": "malade", "😳": "timide", "😱": "peur",
+    "🕐": "h1", "🕒": "h3", "🕕": "h6", "🕗": "h8", "🕙": "h10", "🕛": "midi", "🌃": "minuit", "🕝": "h230",
+    "🌷": "printemps", "😎": "ete", "🍁": "automne", "⛄": "hiver", "🎄": "noel", "🥚": "paques", "🎁": "anniv", "🗺️": "vacances", "☃️": "bonhomme",
+    "🏖️": "plage", "🌊": "mer", "🐚": "coquillage", "🦀": "crabe", "🏰": "chateau", "🪣": "seau", "🩳": "maillot", "🕶️": "lunettes", "🎆": "feu"
   };
   /* the whole family in one picture */
   A.famille = G(FAM.papa("happy"), "translate(0 2) scale(.55)") + G(FAM.maman("happy"), "translate(45 2) scale(.55)") + G(FAM.soeur("happy"), "translate(4 48) scale(.5)") + G(FAM.pierre("cheer"), "translate(27 46) scale(.54)") + G(FAM.frere("happy"), "translate(50 48) scale(.5)");
@@ -361,7 +525,8 @@
 
   const CAST = { pierre: FAM.pierre, lou, maman: FAM.maman, papa: FAM.papa, frere: FAM.frere, soeur: FAM.soeur, bebe: FAM.bebe, mamie: FAM.mamie, papi: FAM.papi, chouette };
   /* a word for each character, so a screen reader or a tooltip can name them */
-  const NAMES = { pierre: "Pierre", lou: "Lou", maman: "Maman", papa: "Papa", frere: "Pierre's brother", soeur: "Pierre's sister", bebe: "Baby", mamie: "Mamie", papi: "Papi", chouette: "Madame Chouette" };
+  const NAMES = { pierre: "Pierre", lou: "Lou", maman: "Maman", papa: "Papa", frere: "Pierre's brother", soeur: "Pierre's sister", bebe: "Baby", mamie: "Mamie", papi: "Papi", chouette: "Madame Chouette",
+    sourissur: "The mouse on the table", sourissous: "The mouse under the bed", sourisdevant: "The mouse in front of Lou", sourisdans: "The mouse in the bag", sourisder: "The mouse behind Pierre" };
 
   function draw(key) {
     if (key.startsWith("{")) {
@@ -390,6 +555,6 @@
     }).join("");
   }
   /* how many drawings a pic string makes, so a busy scene can shrink */
-  function count(str) { return (html(str).match(/<svg /g) || []).length + (html(str).match(/class="emo"/g) || []).length; }
+  function count(str) { return (html(str).match(/<svg class="art/g) || []).length + (html(str).match(/class="emo"/g) || []).length; }
   window.ART = { html, draw, count, keys: () => Object.keys(A), cast: () => Object.keys(CAST), MAP, NAMES };
 })();
