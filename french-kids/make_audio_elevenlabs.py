@@ -76,7 +76,8 @@ french = sorted({clean(t) for t in found if clip_id(t) in have})
 block = re.search(r'const SAY_EN = \{(.*?)\n\};', html, re.S).group(1)
 english = [m.replace('\\"', '"') for m in re.findall(r'^\s*\w+:\s*"((?:[^"\\]|\\.)*)"', block, re.M)]
 stories = re.search(r'const STORIES = \{(.*?)\n\};', html, re.S).group(1)
-english += [m.replace('\\"', '"') for m in re.findall(r'(?:\bfr: "(?:[^"\\]|\\.)*", en|\bask): "((?:[^"\\]|\\.)*)"', stories)]
+# a page's en: is the last thing before its " }" (talk: may sit between fr: and en:); a story's title en: is not
+english += [m.replace('\\"', '"') for m in re.findall(r'\b(?:en(?=: "(?:[^"\\]|\\.)*" \})|ask): "((?:[^"\\]|\\.)*)"', stories)]
 english = list(dict.fromkeys(clean(t) for t in english))
 
 if a.only:

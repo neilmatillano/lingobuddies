@@ -1100,11 +1100,298 @@ const LESSONS = [
       "<b>Sound guess:</b> make a vehicle noise; children name the vehicle in French."
     ],
     checks: ["Show a vehicle: the child names it (5 of 8 is a pass).", "Ask how they get to school: the child answers “en …” or “à pied”.", "Say <i>la fusée</i>: the child points to the rocket."]
+  },
+  {
+    id: "ville", unit: 4, n: 16, title: "En ville", en: "Around town", icon: "🏪", tone: "#d9480f",
+    goal: "Name 8 places in town and say where you are going.",
+    words: [
+      { fr: "la boulangerie", say: "la boo-lah(n)-<b>ZHREE</b>", en: "bakery", pic: "🏪" },
+      { fr: "le marché", say: "luh mar-<b>SHAY</b>", en: "market", pic: "🏬" },
+      { fr: "le parc", say: "luh <b>PARK</b>", en: "park", pic: "🏞️" },
+      { fr: "la piscine", say: "la pee-<b>SEEN</b>", en: "swimming pool", pic: "🏊" },
+      { fr: "la bibliothèque", say: "la bee-blee-oh-<b>TEK</b>", en: "library", pic: "📚" },
+      { fr: "le cinéma", say: "luh see-nay-<b>MA</b>", en: "cinema", pic: "🎬" },
+      { fr: "le restaurant", say: "luh res-toh-<b>RAH(N)</b>", en: "restaurant", pic: "🍽️" },
+      { fr: "la gare", say: "la <b>GAR</b>", en: "train station", pic: "🚉" }
+    ],
+    phrases: [{ fr: "Où vas-tu ?", en: "Where are you going?" }, { fr: "Je vais au parc", en: "I'm going to the park" }, { fr: "Je vais à la piscine", en: "I'm going to the swimming pool" }, { fr: "Une baguette, s'il vous plaît !", en: "A baguette, please!" }],
+    tip: "“To the” is <b>à la</b> for <i>la</i> words and <b>au</b> for <i>le</i> words: <i>à la piscine</i>, but <i>au parc</i>.",
+    song: { tune: "Sing it to the tune of Sur le pont d'Avignon, a traditional French song. Walk round in a ring!", bpm: 108, key: 2, lines: [
+      { fr: "Dans ma ville, dans ma ville", m: "Dans:C4 ma:C4 ville,:C4/2 dans:D4 ma:D4 ville:D4/2", en: "In my town, in my town" },
+      { fr: "Il y a un grand marché", m: "Il:E4 y:F4 a:G4 un:C4 grand:B3 mar-:C4 ché:D4/2", en: "There is a big market" },
+      { fr: "Un ciné, un beau parc", m: "Un:C4 ci-:C4 né,:C4/2 un:D4 beau:D4 parc:D4/2", en: "A cinema, a lovely park" },
+      { fr: "Viens, on va se promener !", m: "Viens,:E4 on:F4 va:G4 se:C4 pro-:D4 me-:B3 ner !:C4/2", en: "Come on, let's go for a walk!" }
+    ]},
+    games: [
+      "<b>Town on the floor:</b> put picture cards round the room; call “Je vais à la gare !” and everyone walks there.",
+      "<b>At the bakery:</b> one child sells, the others ask “Une baguette, s'il vous plaît !” and say <i>merci</i>.",
+      "<b>Map of my town:</b> children draw a street with four places and label them in French."
+    ],
+    checks: ["Show a place: the child names it (5 of 8 is a pass).", "Ask “Où vas-tu ?”: the child answers “Je vais au…” or “à la…”.", "Say <i>la bibliothèque</i>: the child points to the library, not a bookshop or school."]
+  },
+  {
+    id: "metiers", unit: 4, n: 17, title: "Les métiers", en: "Jobs", icon: "👨‍🚒", tone: "#1864ab",
+    goal: "Name 8 jobs and say what you want to be.",
+    words: [
+      { fr: "le boulanger", say: "luh boo-lah(n)-<b>ZHAY</b>", en: "baker", pic: "👨‍🍳" },
+      { fr: "le médecin", say: "luh made-<b>SA(N)</b>", en: "doctor", pic: "👨‍⚕️" },
+      { fr: "le pompier", say: "luh po(n)-pee-<b>AY</b>", en: "firefighter", pic: "👨‍🚒" },
+      { fr: "la policière", say: "la po-lee-see-<b>AIR</b>", en: "police officer", pic: "👮‍♀️" },
+      { fr: "la vétérinaire", say: "la vay-tay-ree-<b>NAIR</b>", en: "vet", pic: "👩‍⚕️" },
+      { fr: "le facteur", say: "luh fak-<b>TUR</b>", en: "postman", pic: "📮" },
+      { fr: "la chanteuse", say: "la shah(n)-<b>TUHZ</b>", en: "singer", pic: "👩‍🎤" },
+      { fr: "l'astronaute", say: "las-tro-<b>NOTE</b>", en: "astronaut", pic: "👩‍🚀" }
+    ],
+    phrases: [{ fr: "Plus tard, je veux être astronaute", en: "When I grow up, I want to be an astronaut" }, { fr: "Quel est ton métier ?", en: "What's your job?" }, { fr: "Au secours !", en: "Help!" }],
+    tip: "Many jobs change a little: <i>le boulanger</i> is a man and <i>la boulangère</i> a woman; <i>le chanteur</i>, <i>la chanteuse</i>. Everyone can do every job!",
+    song: { tune: "Sing it to the tune of Here We Go Round the Mulberry Bush. Act out each job.", bpm: 84, key: 2, lines: [
+      { fr: "Regarde bien, voici le pompier", m: "Re-:C4/.3333 gar-:C4/.3333 de:C4/.3334 bien,:C4/.6667 voi-:E4/.3333 ci:G4/.3333 le:G4/.3333 pom-:E4/.3334 pier:C4", en: "Look closely, here's the firefighter" },
+      { fr: "Il arrive, pim pon, pim pon !", m: "Il:D4/.3333 ar-:D4/.3333 rive,:D4/.3334 pim:D4 pon,:B3/.5 pim:B3/.5 pon !:G3", en: "He's coming, nee-naw, nee-naw!" },
+      { fr: "Regarde bien, voici le facteur", m: "Re-:C4/.3333 gar-:C4/.3333 de:C4/.3334 bien,:C4/.6667 voi-:E4/.3333 ci:G4/.3333 le:G4/.3333 fac-:E4/.3334 teur:C4", en: "Look closely, here's the postman" },
+      { fr: "Il apporte des lettres !", m: "Il:D4/.6667 ap-:D4/.3333 por-:G3/.6667 te:G3/.3333 des:B3 let-:C4/.5 tres !:C4/.5", en: "He's bringing letters!" }
+    ]},
+    games: [
+      "<b>Mime a job:</b> one child acts out a job, the others call it out in French.",
+      "<b>Who needs whom?</b> Say a problem (“My cat is ill!”, “There's a fire!”) and children shout who to call.",
+      "<b>When I grow up:</b> each child draws a job and says “Je veux être …”."
+    ],
+    checks: ["Show a job: the child names it (5 of 8 is a pass).", "The child finishes “Plus tard, je veux être …”.", "Say <i>le boulanger</i>: the child points to the baker, not the bakery."],
+    note: "After <i>je veux être</i> French uses no “a”: <i>je veux être médecin</i>. A child may want a job that isn't here, so look it up together."
+  },
+  {
+    id: "zoo", unit: 4, n: 18, title: "Au zoo", en: "At the zoo", icon: "🦁", tone: "#2b8a3e",
+    goal: "Name 8 wild animals and say if they are big or small.",
+    words: [
+      { fr: "le lion", say: "luh lee-<b>O(N)</b>", en: "lion", pic: "🦁" },
+      { fr: "l'éléphant", say: "lay-lay-<b>FAH(N)</b>", en: "elephant", pic: "🐘" },
+      { fr: "la girafe", say: "la zhee-<b>RAF</b>", en: "giraffe", pic: "🦒" },
+      { fr: "le singe", say: "luh <b>SA(N)ZH</b>", en: "monkey", pic: "🐵" },
+      { fr: "le crocodile", say: "luh kro-ko-<b>DEEL</b>", en: "crocodile", pic: "🐊" },
+      { fr: "le zèbre", say: "luh <b>ZEBR</b>", en: "zebra", pic: "🦓" },
+      { fr: "l'ours", say: "<b>LOORSS</b>", en: "bear", pic: "🐻" },
+      { fr: "le serpent", say: "luh sair-<b>PAH(N)</b>", en: "snake", pic: "🐍" }
+    ],
+    phrases: [{ fr: "Il est grand !", en: "It's big!" }, { fr: "Il est petit !", en: "It's small!" }, { fr: "Attention, un crocodile !", en: "Watch out, a crocodile!" }, { fr: "Mon animal préféré, c'est le lion", en: "My favourite animal is the lion" }],
+    tip: "You hear the <b>s</b> at the end of <i>ours</i>, but not the <b>t</b> at the end of <i>éléphant</i> or <i>serpent</i>.",
+    song: { tune: "Sing it to the tune of Skip to My Lou. Move like each animal!", bpm: 108, key: 2, lines: [
+      { fr: "Lou, Lou, voici le lion", m: "Lou,:E4 Lou,:C4 voi-:E4/.5 ci:E4/.25 le:E4/.25 lion:G4", en: "Lou, Lou, here's the lion" },
+      { fr: "Lou, Lou, voici le singe", m: "Lou,:D4 Lou,:B3 voi-:D4/.5 ci:D4/.25 le:D4/.25 singe:F4", en: "Lou, Lou, here's the monkey" },
+      { fr: "Lou, Lou, voici le zèbre", m: "Lou,:E4 Lou,:C4 voi-:E4/.5 ci:E4/.25 le:E4/.25 zè-:G4/.5 bre:G4/.5", en: "Lou, Lou, here's the zebra" },
+      { fr: "Viens au zoo avec moi !", m: "Viens:D4/.5 au:E4/.5 zoo:F4/.5 a-:E4/.5 vec:D4 moi !:C4", en: "Come to the zoo with me!" }
+    ]},
+    games: [
+      "<b>Animal walk:</b> call an animal; children move like it across the room.",
+      "<b>Who am I?</b> Give clues with colours and sizes: “Je suis grand et gris…”; children guess “L'éléphant !”.",
+      "<b>Grand ou petit ?</b> Hold up two animals; children say which one is <i>grand</i> and which is <i>petit</i>."
+    ],
+    checks: ["Show an animal: the child names it (5 of 8 is a pass).", "Ask “Il est grand ou petit ?” about the elephant: the child says <i>grand</i>.", "The child says a favourite: “Mon animal préféré, c'est …”."]
+  },
+  {
+    id: "resto", unit: 4, n: 19, title: "Au restaurant", en: "At the restaurant", icon: "🍕", tone: "#c2255c",
+    goal: "Name 8 dishes and drinks and order politely.",
+    words: [
+      { fr: "la pizza", say: "la peed-<b>ZA</b>", en: "pizza", pic: "🍕" },
+      { fr: "les frites", say: "lay <b>FREET</b>", en: "chips / fries", pic: "🍟" },
+      { fr: "les pâtes", say: "lay <b>PAT</b>", en: "pasta", pic: "🍝" },
+      { fr: "la soupe", say: "la <b>SOOP</b>", en: "soup", pic: "🍲" },
+      { fr: "la salade", say: "la sa-<b>LAD</b>", en: "salad", pic: "🥗" },
+      { fr: "le poulet", say: "luh poo-<b>LAY</b>", en: "chicken", pic: "🍗" },
+      { fr: "la crêpe", say: "la <b>KREP</b>", en: "pancake", pic: "🥞" },
+      { fr: "le jus d'orange", say: "luh zhoo do-<b>RAH(N)ZH</b>", en: "orange juice", pic: "🧃" }
+    ],
+    phrases: [{ fr: "Je voudrais une pizza, s'il vous plaît", en: "I'd like a pizza, please" }, { fr: "Bon appétit !", en: "Enjoy your meal!" }, { fr: "C'est délicieux !", en: "It's delicious!" }, { fr: "L'addition, s'il vous plaît !", en: "The bill, please!" }],
+    tip: "Say <b>s'il te plaît</b> to a friend or your family, and <b>s'il vous plaît</b> to a waiter, a teacher or anyone you don't know well.",
+    song: { tune: "Sing it to the tune of Hot Cross Buns. Rub your tummy, then order!", bpm: 100, key: 2, lines: [
+      { fr: "J'ai très faim ! J'ai très faim !", m: "J'ai:E4 très:D4 faim !:C4/2 J'ai:E4 très:D4 faim !:C4/2", en: "I'm very hungry! I'm very hungry!" },
+      { fr: "Je voudrais une pizza", m: "Je:C4/.5 vou-:C4/.5 drais:C4/.5 u-:C4/.5 ne:D4/.5 piz-:D4/.5 za:D4", en: "I'd like a pizza" },
+      { fr: "Et des frites, s'il vous plaît", m: "Et:C4/.5 des:C4/.5 fri-:C4/.5 tes,:C4/.5 s'il:D4/.5 vous:D4/.5 plaît:D4", en: "And some chips, please" },
+      { fr: "Bon appétit !", m: "Bon:E4 ap-:D4/.5 pé-:D4/.5 tit !:C4/2", en: "Enjoy your meal!" }
+    ]},
+    games: [
+      "<b>Play restaurant:</b> one child is the waiter with a notepad; the others order with “Je voudrais…, s'il vous plaît”.",
+      "<b>Make a menu:</b> children draw a menu with four dishes and French names.",
+      "<b>I went to the restaurant:</b> each child repeats the order so far and adds one more dish."
+    ],
+    checks: ["Show a dish: the child names it (5 of 8 is a pass).", "The child orders something with “Je voudrais…”.", "Before eating, the child says <i>Bon appétit !</i>"],
+    note: "Children eat differently at home. Let everyone order only what they like or are allowed to eat, and add a dish they love if it's missing."
+  },
+  {
+    id: "ou", unit: 4, n: 20, title: "Où est Lou ?", en: "Where is it?", icon: "📥", tone: "#5f3dc4",
+    goal: "Say where something is: on, under, in, in front, behind, next to, left and right.",
+    words: [
+      { fr: "sur", say: "<b>SOOR</b>", en: "on", pic: "🔼" },
+      { fr: "sous", say: "<b>SOO</b>", en: "under", pic: "🔽" },
+      { fr: "dans", say: "<b>DAH(N)</b>", en: "in", pic: "📥" },
+      { fr: "devant", say: "duh-<b>VAH(N)</b>", en: "in front of", pic: "⏩" },
+      { fr: "derrière", say: "deh-ree-<b>AIR</b>", en: "behind", pic: "⏪" },
+      { fr: "à côté de", say: "a ko-<b>TAY</b> duh", en: "next to", pic: "🤝" },
+      { fr: "à gauche", say: "a <b>GOHSH</b>", en: "on the left", pic: "⬅️" },
+      { fr: "à droite", say: "a <b>DRWAT</b>", en: "on the right", pic: "➡️" }
+    ],
+    phrases: [{ fr: "Le chat est sous la table", en: "The cat is under the table" }, { fr: "Tourne à gauche !", en: "Turn left!" }, { fr: "Tourne à droite !", en: "Turn right!" }, { fr: "C'est tout droit !", en: "It's straight ahead!" }],
+    tip: "<b>Sur</b> (on) and <b>sous</b> (under) sound close. For <i>sur</i>, say “ee” with round lips and end with a soft French <b>r</b>; <i>sous</i> rhymes with “zoo”.",
+    song: { tune: "Sing it to the tune of Ring a Ring o' Roses. Use a toy and a box to show each place.", bpm: 112, key: 2, lines: [
+      { fr: "Le chat est sur la boîte", m: "Le:G4 chat:G4 est:E4 sur:A4 la:G4 boîte:E4/3", en: "The cat is on the box" },
+      { fr: "Le chat est sous la boîte", m: "Le:G4 chat:G4 est:E4 sous:A4 la:G4 boîte:E4/3", en: "The cat is under the box" },
+      { fr: "Devant, derrière, à côté", m: "De-:F4 vant,:D4 der-:F4 rière,:D4 à:E4/.5 cô-:E4/.5 té:C4/3", en: "In front, behind, next to it" },
+      { fr: "Et hop ! Dans la boîte !", m: "Et:G4 hop !:C5 Dans:G4/.5 la:G4/.5 boîte !:C4", en: "And hop! Into the box!" }
+    ]},
+    games: [
+      "<b>Teddy and the box:</b> give orders like “Mets le nounours sous la boîte !”; children do it, then give the orders.",
+      "<b>Robot walk:</b> one child is a robot; the others steer with “à gauche”, “à droite” and “tout droit”.",
+      "<b>Hide and seek:</b> hide a toy; children ask “Sous la table ? Derrière la porte ?” until they find it."
+    ],
+    checks: ["Put a toy under a chair: the child says <i>sous</i> (5 of 8 places is a pass).", "Say “Tourne à gauche !”: the child turns left.", "Ask “Où est le chat ?”: the child answers with a place word and a thing."]
+  },
+  {
+    id: "bouge", unit: 5, n: 21, title: "Je bouge !", en: "Actions", icon: "💃", tone: "#e8590c",
+    goal: "Say 8 things you do, starting with je.",
+    words: [
+      { fr: "je cours", say: "zhuh <b>KOOR</b>", en: "I run", pic: "🏃" },
+      { fr: "je saute", say: "zhuh <b>SOTE</b>", en: "I jump", pic: "🤸" },
+      { fr: "je danse", say: "zhuh <b>DAH(N)SS</b>", en: "I dance", pic: "💃" },
+      { fr: "je nage", say: "zhuh <b>NAZH</b>", en: "I swim", pic: "🥽" },
+      { fr: "je chante", say: "zhuh <b>SHAH(N)T</b>", en: "I sing", pic: "🎼" },
+      { fr: "je lis", say: "zhuh <b>LEE</b>", en: "I read", pic: "🤓" },
+      { fr: "je dessine", say: "zhuh deh-<b>SEEN</b>", en: "I draw", pic: "🖍️" },
+      { fr: "je dors", say: "zhuh <b>DOR</b>", en: "I sleep", pic: "🛌" }
+    ],
+    phrases: [{ fr: "J'aime danser", en: "I like dancing" }, { fr: "Je n'aime pas courir", en: "I don't like running" }, { fr: "Tu veux jouer ?", en: "Do you want to play?" }, { fr: "On y va !", en: "Let's go!" }],
+    tip: "<b>Je</b> means “I”. With a friend, change it to <b>tu</b>: <i>je danse, tu danses</i>. They sound the same, because the last <b>s</b> is silent!",
+    song: { tune: "Sing it to the tune of the Can-can by Offenbach, a famous French dance. Do every action!", bpm: 104, key: 2, lines: [
+      { fr: "Je danse et je saute", m: "Je:D4/.5 danse:F4/.5 et:E4/.5 je:D4/.5 sau-:G4 te:G4", en: "I dance and I jump" },
+      { fr: "Je nage et je chante", m: "Je:G4/.5 nage:A4/.5 et:E4/.5 je:F4/.5 chan-:D4 te:D4", en: "I swim and I sing" },
+      { fr: "Je lis et je dessine", m: "Je:D4/.5 lis:F4/.5 et:E4/.5 je:D4/.5 des-:G4 sine:G4", en: "I read and I draw" },
+      { fr: "Et hop ! On recommence !", m: "Et:D4/.5 hop !:F4/.5 On:E4/.5 re-:D4/.5 com-:C4 mence !:C4", en: "And hop! Let's start again!" }
+    ]},
+    games: [
+      "<b>Do it, say it:</b> children do an action and say it at the same time: “Je saute, je saute !”.",
+      "<b>Musical actions:</b> when the music stops, call an action; everyone does it on the spot.",
+      "<b>J'aime, je n'aime pas:</b> name an action; children jump up for <i>j'aime</i> and sit down for <i>je n'aime pas</i>."
+    ],
+    checks: ["Act out an action: the child names it (5 of 8 is a pass).", "The child says one thing they like: “J'aime danser”.", "Say “Je dors”: the child pretends to sleep, not to read."]
+  },
+  {
+    id: "emotions", unit: 5, n: 22, title: "Mes émotions", en: "Feelings", icon: "😀", tone: "#d6336c",
+    goal: "Say how you feel with je suis and j'ai.",
+    words: [
+      { fr: "je suis content", say: "zhuh swee ko(n)-<b>TAH(N)</b>", en: "I'm happy", pic: "😀" },
+      { fr: "je suis triste", say: "zhuh swee <b>TREEST</b>", en: "I'm sad", pic: "😢" },
+      { fr: "je suis fâché", say: "zhuh swee fa-<b>SHAY</b>", en: "I'm angry", pic: "😠" },
+      { fr: "je suis fatigué", say: "zhuh swee fa-tee-<b>GAY</b>", en: "I'm tired", pic: "🥱" },
+      { fr: "je suis surpris", say: "zhuh swee soor-<b>PREE</b>", en: "I'm surprised", pic: "😮" },
+      { fr: "je suis malade", say: "zhuh swee ma-<b>LAD</b>", en: "I'm ill", pic: "🤒" },
+      { fr: "je suis timide", say: "zhuh swee tee-<b>MEED</b>", en: "I'm shy", pic: "😳" },
+      { fr: "j'ai peur", say: "zhay <b>PUR</b>", en: "I'm scared", pic: "😱" }
+    ],
+    phrases: [{ fr: "Comment tu te sens ?", en: "How do you feel?" }, { fr: "Tu veux un câlin ?", en: "Do you want a hug?" }, { fr: "Ça va aller", en: "It's going to be all right" }],
+    tip: "Pierre is a boy. A girl says <i>je suis content<b>e</b></i> and you hear the <b>t</b>: “ko(n)-TAH(N)T”. <i>Triste</i>, <i>malade</i> and <i>timide</i> stay the same for everyone.",
+    song: { tune: "Sing it to the tune of If You're Happy and You Know It. Clap, stamp and hug!", bpm: 108, key: 5, lines: [
+      { fr: "Si tu es content, content, tape des mains !", m: "Si:G3/.5 tu:G3/.5 es:C4/.5 con-:C4/.5 tent,:C4/.5 con-:C4/.5 tent,:C4/.5 ta-:C4/.5 pe:B3/.5 des:C4/.5 mains !:D4*", en: "If you're happy, happy, clap your hands!" },
+      { fr: "Si tu es fâché, fâché, tape des pieds !", m: "Si:G3/.5 tu:G3/.5 es:D4/.5 fâ-:D4/.5 ché,:D4/.5 fâ-:D4/.5 ché,:D4/.5 ta-:D4/.5 pe:C4/.5 des:D4/.5 pieds !:E4*", en: "If you're angry, angry, stamp your feet!" },
+      { fr: "Si tu es triste ou fatigué", m: "Si:E4/.5 tu:E4/.5 es:F4/.5 triste:F4/.5 ou:F4/.5 fa-:F4/.5 ti-:A4/.5 gué:A4/.5", en: "If you're sad or tired" },
+      { fr: "Viens, je te fais un câlin !", m: "Viens,:E4/.5 je:E4/.5 te:D4/.5 fais:D4/.5 un:C4/.5 câ-:B3/.5 lin !:C4", en: "Come here, I'll give you a hug!" }
+    ]},
+    games: [
+      "<b>Mirror faces:</b> one child makes a face, the partner copies it and says the feeling.",
+      "<b>Feelings dice:</b> draw six faces on a paper cube; roll it and act out the feeling.",
+      "<b>How does Teddy feel?</b> Tell tiny stories (“Teddy lost his hat”) and children answer “Il est triste”."
+    ],
+    checks: ["Make a face: the child names the feeling (5 of 8 is a pass).", "Ask “Comment tu te sens ?”: the child answers about today.", "Say <i>je suis fatigué</i>: the child yawns, not cries."],
+    note: "Every answer is fine, sad and angry too. If a child tells you about a real worry, stop the lesson and listen first."
+  },
+  {
+    id: "heure", unit: 5, n: 23, title: "Quelle heure est-il ?", en: "Telling the time", icon: "🕒", tone: "#1971c2",
+    goal: "Tell the time on the hour, and know midday and midnight.",
+    words: [
+      { fr: "il est une heure", say: "eel ay toon <b>UR</b>", en: "it's one o'clock", pic: "🕐" },
+      { fr: "il est trois heures", say: "eel ay trwah <b>ZUR</b>", en: "it's three o'clock", pic: "🕒" },
+      { fr: "il est six heures", say: "eel ay see <b>ZUR</b>", en: "it's six o'clock", pic: "🕕" },
+      { fr: "il est huit heures", say: "eel ay wee <b>TUR</b>", en: "it's eight o'clock", pic: "🕗" },
+      { fr: "il est dix heures", say: "eel ay dee <b>ZUR</b>", en: "it's ten o'clock", pic: "🕙" },
+      { fr: "il est midi", say: "eel ay mee-<b>DEE</b>", en: "it's midday", pic: "🕛" },
+      { fr: "il est minuit", say: "eel ay mee-<b>NWEE</b>", en: "it's midnight", pic: "🌃" },
+      { fr: "il est deux heures et demie", say: "eel ay duh zur ay duh-<b>MEE</b>", en: "it's half past two", pic: "🕝" }
+    ],
+    phrases: [{ fr: "Quelle heure est-il ?", en: "What time is it?" }, { fr: "C'est l'heure du goûter !", en: "It's snack time!" }, { fr: "Je suis en retard !", en: "I'm late!" }],
+    tip: "The number joins on to <i>heures</i>: <i>trois‿heures</i> sounds like “trwah-<b>z</b>ur” and <i>huit‿heures</i> like “wee-<b>t</b>ur”.",
+    song: { tune: "Sing it to the tune of Ode to Joy by Beethoven. Swing your arm like a clock!", bpm: 112, key: 2, lines: [
+      { fr: "Quelle heure est-il ? Quelle heure est-il ?", m: "Quelle:E4 heure:E4 est--:F4 il ?:G4 Quelle:G4 heure:F4 est--:E4 il ?:D4", en: "What time is it? What time is it?" },
+      { fr: "Il est huit heures, à l'école !", m: "Il:C4 est:C4 huit:D4 heures,:E4 à:E4/1.5 l'é-:D4/.5 cole !:D4/2", en: "It's eight o'clock, off to school!" },
+      { fr: "Il est midi, on va manger", m: "Il:E4 est:E4 mi-:F4 di,:G4 on:G4 va:F4 man-:E4 ger:D4", en: "It's midday, we're going to eat" },
+      { fr: "Et à minuit, on dort bien !", m: "Et:C4 à:C4 mi-:D4 nuit,:E4 on:D4/1.5 dort:C4/.5 bien !:C4/2", en: "And at midnight, we sleep well!" }
+    ]},
+    games: [
+      "<b>Body clock:</b> children make the time with their arms: one long arm up, one short arm pointing to the hour.",
+      "<b>What time is it, Mr Wolf?</b> Play it in French: “Quelle heure est-il, monsieur le loup ?” The wolf answers and everyone takes that many steps.",
+      "<b>My day:</b> children draw four clocks and what they do at each time."
+    ],
+    checks: ["Set a clock to 3: the child says <i>il est trois heures</i> (5 of 8 times is a pass).", "Ask “Quelle heure est-il ?” on the hour: the child answers.", "Say <i>il est midi</i>: the child points to the clock with the sun, not the moon."],
+    note: "The red hand is the hour. Children who can't read a clock yet can match the times by listening. Revise numbers 1 to 12 first (lessons 2 and 10)."
+  },
+  {
+    id: "saisons", unit: 5, n: 24, title: "Les saisons", en: "Seasons and special days", icon: "🍁", tone: "#2f9e44",
+    goal: "Name the 4 seasons and 4 special times of the year.",
+    words: [
+      { fr: "le printemps", say: "luh pra(n)-<b>TAH(N)</b>", en: "spring", pic: "🌷" },
+      { fr: "l'été", say: "lay-<b>TAY</b>", en: "summer", pic: "😎" },
+      { fr: "l'automne", say: "lo-<b>TON</b>", en: "autumn", pic: "🍁" },
+      { fr: "l'hiver", say: "lee-<b>VAIR</b>", en: "winter", pic: "⛄" },
+      { fr: "Noël", say: "no-<b>EL</b>", en: "Christmas", pic: "🎄" },
+      { fr: "Pâques", say: "<b>PAK</b>", en: "Easter", pic: "🥚" },
+      { fr: "l'anniversaire", say: "la-nee-vair-<b>SAIR</b>", en: "birthday", pic: "🎁" },
+      { fr: "les vacances", say: "lay va-<b>KAH(N)SS</b>", en: "holidays", pic: "🗺️" }
+    ],
+    phrases: [{ fr: "Joyeux anniversaire !", en: "Happy birthday!" }, { fr: "Mon anniversaire est en mai", en: "My birthday is in May" }, { fr: "Ma saison préférée, c'est l'été", en: "My favourite season is summer" }, { fr: "Bonne année !", en: "Happy New Year!" }],
+    tip: "In <i>automne</i> you don't hear the <b>m</b>: “o-TON”. In <i>hiver</i> the <b>h</b> is silent: “ee-VAIR”.",
+    song: { tune: "Sing it to the tune of Jingle Bells. Ring a bell or jingle some keys!", bpm: 120, key: 2, lines: [
+      { fr: "Le printemps et l'été", m: "Le:E4 prin-:E4 temps:E4/2 et:E4 l'é-:E4 té:E4/2", en: "Spring and summer" },
+      { fr: "L'automne et l'hiver", m: "L'au-:E4 tomne:G4 et:C4/1.5 l'hi-:D4/.5 ver:E4/4", en: "Autumn and winter" },
+      { fr: "Quatre saisons dans l'année", m: "Qua-:F4 tre:F4 sai-:F4/1.5 sons:F4/.5 dans:F4 l'an-:E4 née:E4/2", en: "Four seasons in the year" },
+      { fr: "Vive les vacances !", m: "Vi-:G4 ve:G4 les:F4 va-:D4 cances !:C4/4", en: "Hooray for the holidays!" }
+    ]},
+    games: [
+      "<b>Four corners:</b> each corner of the room is a season; call one, or something from it (“Il neige !”), and children run there.",
+      "<b>Dress for the season:</b> call a season; children mime putting on the right clothes from lesson 8.",
+      "<b>Birthday line:</b> children stand by the season of their birthday and everyone sings “Joyeux anniversaire”."
+    ],
+    checks: ["Show a season: the child names it (3 of 4 is a pass).", "Ask for their favourite season: “Ma saison préférée, c'est…”.", "The child says when their birthday is, with your help for the month."],
+    note: "Families celebrate different days. Add the ones your children know, such as Eid, Hanukkah, Diwali or Lunar New Year."
+  },
+  {
+    id: "plage", unit: 5, n: 25, title: "À la plage", en: "At the beach", icon: "🏖️", tone: "#0b7285",
+    goal: "Name 8 things at the beach and talk about your holidays.",
+    words: [
+      { fr: "la plage", say: "la <b>PLAZH</b>", en: "beach", pic: "🏖️" },
+      { fr: "la mer", say: "la <b>MAIR</b>", en: "sea", pic: "🌊" },
+      { fr: "le coquillage", say: "luh ko-kee-<b>YAZH</b>", en: "seashell", pic: "🐚" },
+      { fr: "le crabe", say: "luh <b>KRAB</b>", en: "crab", pic: "🦀" },
+      { fr: "le château de sable", say: "luh sha-toh duh <b>SABL</b>", en: "sandcastle", pic: "🏰" },
+      { fr: "le seau", say: "luh <b>SOH</b>", en: "bucket", pic: "🪣" },
+      { fr: "le maillot de bain", say: "luh ma-yoh duh <b>BA(N)</b>", en: "swimsuit", pic: "🩳" },
+      { fr: "les lunettes de soleil", say: "lay loo-net duh so-<b>LAY</b>", en: "sunglasses", pic: "🕶️" }
+    ],
+    phrases: [{ fr: "On va à la plage !", en: "We're going to the beach!" }, { fr: "L'eau est froide !", en: "The water is cold!" }, { fr: "Bonnes vacances !", en: "Have a good holiday!" }],
+    tip: "<i>La mer</i> (sea), <i>la mère</i> (mother) and <i>le maire</i> (mayor) all sound the same! Listen to the rest of the sentence to know which one it is.",
+    song: { tune: "Sing it to the tune of Yankee Doodle. March across the sand!", bpm: 116, key: 2, lines: [
+      { fr: "On va tous à la plage", m: "On:C4 va:C4 tous:D4 à:E4 la:C4 pla-:E4 ge:D4/2", en: "We're all going to the beach" },
+      { fr: "Il y a du sable", m: "Il:C4 y:C4 a:D4 du:E4 sa-:C4/2 ble:B3/2", en: "There is sand" },
+      { fr: "La mer est bleue, le soleil brille", m: "La:C4 mer:C4 est:D4 bleue,:E4 le:F4 so-:E4 leil:D4 brille:C4", en: "The sea is blue, the sun is shining" },
+      { fr: "Et le crabe danse !", m: "Et:B3 le:G3 cra-:A3 be:B3 dan-:C4/2 se !:C4/2", en: "And the crab dances!" }
+    ]},
+    games: [
+      "<b>Pack the beach bag:</b> children say each thing as they put it in: “le seau, le maillot de bain…”.",
+      "<b>Crab race:</b> walk sideways on hands and feet, and shout “Je suis un crabe !” at the finish.",
+      "<b>Postcard:</b> children draw the beach and write “Bonnes vacances !” to someone they love."
+    ],
+    checks: ["Show a beach thing: the child names it (5 of 8 is a pass).", "The child packs a pretend bag and names three things.", "Say <i>le coquillage</i>: the child points to the shell, not the crab."]
   }
 ];
 const STICKERS = { bonjour: "🌈", nombres: "🚀", couleurs: "🦋", famille: "🍦", animaux: "🦖", fete: "👑",
   corps: "🤸", miam: "🍓", habits: "🕶️", meteo: "⛄", vingt: "🏆", fete2: "🦄",
-  ecole: "🦉", jouets: "🪀", maison: "🏰", jours: "🌟", transports: "🛸", fete3: "🐉" };
+  ecole: "🦉", jouets: "🪀", maison: "🏰", jours: "🌟", transports: "🛸", fete3: "🐉",
+  ville: "🗼", metiers: "🚒", zoo: "🦚", resto: "🧑‍🍳", ou: "🧭", fete4: "🎡",
+  bouge: "🥇", emotions: "💖", heure: "⏳", saisons: "🔮", plage: "🐬", fete5: "🎆" };
 /* ---------- Stories: one short picture story per lesson, starring Pierre the rabbit and his friend Lou the cat ----------
    Each page has a scene (emoji), a French line and its English. In the French, "[shown text|i]" marks a word from
    the lesson (i = its index in the lesson's words): tapping it says that word. The French is drawn inside the picture,
@@ -1124,17 +1411,28 @@ const GLOSS = {
   "va": "goes", "vont": "go", "chez": "to the home of", "voici": "here is", "chut": "shh!", "dort": "is sleeping",
   "gâteau": "cake", "quelle": "what a", "grande": "big", "grosse": "big", "gros": "big", "ferme": "farm", "dit": "says",
   "meuh": "moo", "rose": "pink", "coin": "quack", "chante": "sings", "cocorico": "cock-a-doodle-doo", "oh": "oh!",
-  "regarde": "looks at", "c'est": "it is", "matin": "morning", "se": "himself", "lève": "gets up", "touche": "touches",
+  "regarde": "look / looks at", "c'est": "it is", "matin": "morning", "se": "himself", "lève": "gets up", "touche": "touches",
   "ouvre": "opens", "ouvrez": "open", "bouge": "moves", "sent": "smells", "miam": "yum!", "faim": "hungry", "mange": "eats",
   "boit": "drinks", "pour": "for", "finir": "to finish", "bon": "good", "vite": "quick!", "au": "to the", "parc": "park",
-  "met": "puts on", "brr": "brr!", "froid": "cold", "s'il": "please (s'il te plaît)", "te": "please (s'il te plaît)",
-  "plaît": "please (s'il te plaît)", "arrive": "is coming", "parapluie": "umbrella", "après": "after", "puis": "then",
+  "met": "puts on", "brr": "brr!", "froid": "cold", "s'il": "please", "te": "please (s'il te plaît)",
+  "plaît": "please", "arrive": "is coming", "parapluie": "umbrella", "après": "after", "puis": "then",
   "ensuite": "next", "d'abord": "first", "enfin": "at last", "beau": "lovely", "nuit": "night", "bonne": "good",
   "comptent": "count", "étoiles": "stars", "étoile": "star", "l'école": "school", "avec": "with", "bonjour": "hello",
   "maîtresse": "teacher", "dessine": "draws", "coupe": "cuts", "bravo": "well done!", "bip": "beep", "tour": "tower",
   "non": "no", "tombe": "falls", "joue": "plays", "maintenant": "now", "vole": "flies", "très": "very", "haut": "high",
-  "cherche": "looks for", "dans": "in", "ah": "ah!", "coucou": "peekaboo!", "lit": "reads", "livre": "book",
-  "partent": "are leaving", "en": "on", "voyage": "a trip", "tchou": "choo", "direction": "off to", "lune": "the moon"
+  "cherche": "looks for", "dans": "in", "ah": "ah!", "coucou": "peekaboo!", "lit": "bed / reads", "livre": "book",
+  "partent": "are leaving", "en": "on", "voyage": "a trip", "tchou": "choo", "direction": "off to", "lune": "the moon",
+  "arrivent": "arrive", "achète": "buys", "mangent": "eat", "baguette": "baguette", "des": "some / the", "pommes": "apples",
+  "soir": "evening", "belle": "lovely", "journée": "day", "aide": "helps", "attention": "careful!", "veut": "wants", "être": "to be",
+  "zoo": "zoo", "l'eau": "the water", "prend": "takes", "rit": "laughs", "restaurant": "restaurant", "sont": "are", "ont": "have",
+  "je": "I", "voudrais": "would like", "vous": "please (s'il vous plaît)", "moi": "me", "oups": "oops!",
+  "appétit": "appetite (bon appétit: enjoy your meal!)", "souris": "mouse", "table": "table", "court": "runs", "passe": "goes past",
+  "saute": "jumps", "sac": "bag", "où": "where", "toi": "you", "poisson": "fish", "fatigué": "tired", "nounours": "teddy bear",
+  "son": "his", "bruit": "noise", "merci": "thank you", "encore": "still", "bien": "well", "sûr": "sure (bien sûr: of course)",
+  "dormir": "to sleep", "fleurs": "flowers", "chaud": "hot", "glace": "ice cream", "feuilles": "leaves", "tombent": "fall",
+  "neige": "is snowing", "bonhomme": "snowman", "joyeux": "merry / happy", "entre": "goes in", "château": "castle", "plouf": "splash!",
+  "plus": "no more", "danse": "dances", "deux": "two", "mon": "my", "hop": "hop!", "poissons": "fish",
+  "ça": "that (ça va: all is well)", "noël": "Christmas"
 };
 const STORIES = {
   bonjour: { title: "Pierre rencontre Lou", en: "Pierre meets Lou", pages: [
@@ -1243,7 +1541,79 @@ const STORIES = {
     { pic: "🚆💨", fr: "Ensuite, [le train|2]. Tchou tchou !", talk: [["", "Ensuite, [le train|2]."], ["🚆", "Tchou tchou !"]], en: "Next, the train. Choo choo!" },
     { pic: "⛵✈️", fr: "Puis [le bateau|5] et [l'avion|4] !", en: "Then the boat and the plane!" },
     { pic: "🚀🌙", fr: "Et enfin, [la fusée|7] ! Direction la lune !", en: "And at last, the rocket! Off to the moon!" }
-  ], ask: "How do Pierre and Lou get to the moon?", answer: 7, opts: [7, 0, 6] }
+  ], ask: "How do Pierre and Lou get to the moon?", answer: 7, opts: [7, 0, 6] },
+
+  ville: { title: "En ville avec mamie", en: "In town with granny", pages: [
+    { pic: "{pierre:wave}🚉{mamie:wave}", fr: "Pierre et mamie arrivent à [la gare|7].", en: "Pierre and granny arrive at the train station." },
+    { pic: "🏪{pierre:cheer}", fr: "À [la boulangerie|0], Pierre achète une baguette.", en: "At the bakery, Pierre buys a baguette." },
+    { pic: "{mamie:hold}🏬🍎", fr: "Au [marché|1], mamie achète des pommes.", en: "At the market, granny buys apples." },
+    { pic: "🏞️{pierre:yum}{mamie}", fr: "Dans [le parc|2], ils mangent la baguette. Miam !", en: "In the park, they eat the baguette. Yum!" },
+    { pic: "🎬{pierre:cheer}{mamie:cheer}", fr: "Le soir, ils vont au [cinéma|5]. Quelle belle journée !", en: "In the evening, they go to the cinema. What a lovely day!" }
+  ], ask: "Where does Pierre buy his baguette?", answer: 0, opts: [0, 3, 4] },
+  metiers: { title: "Au secours, Lou !", en: "Help Lou!", pages: [
+    { pic: "🌳{lou:cold}", fr: "Oh non ! Lou est dans l'arbre !", talk: [["", "Oh non ! Lou est dans l'arbre !"]], en: "Oh no! Lou is up in the tree!" },
+    { pic: "👨‍🚒{lou:cheer}", fr: "Vite ! [Le pompier|2] arrive. Il aide Lou.", en: "Quick! The firefighter is coming. He helps Lou." },
+    { pic: "👩‍⚕️{lou}", fr: "[La vétérinaire|4] regarde Lou. Ça va !", talk: [["", "[La vétérinaire|4] regarde Lou."], ["lou", "Ça va !"]], en: "The vet looks at Lou. I'm fine!" },
+    { pic: "👮‍♀️{lou:think}", fr: "[La policière|3] dit : Attention, Lou !", talk: [["", "[La policière|3] dit :"], ["👮‍♀️", "Attention, Lou !"]], en: "The police officer says: Be careful, Lou!" },
+    { pic: "{pierre:cheer}👩‍🚀", fr: "Et Pierre ? Il veut être [astronaute|7] !", en: "And Pierre? He wants to be an astronaut!" }
+  ], ask: "Who helps Lou out of the tree?", answer: 2, opts: [2, 0, 5] },
+  zoo: { title: "Le singe et la baguette", en: "The monkey and the baguette", pages: [
+    { pic: "{pierre:wave}🌳{lou:wave}", fr: "Pierre et Lou vont au zoo.", en: "Pierre and Lou go to the zoo." },
+    { pic: "🦒{lou:think}", fr: "Regarde ! [La girafe|2] est très grande !", talk: [["lou", "Regarde ! [La girafe|2] est très grande !"]], en: "Look! The giraffe is very tall!" },
+    { pic: "🐘💧", fr: "[L'éléphant|1] boit de l'eau.", en: "The elephant is drinking water." },
+    { pic: "🐵🥖{pierre:hold}", fr: "Oh non ! [Le singe|3] prend la baguette de Pierre !", en: "Oh no! The monkey takes Pierre's baguette!" },
+    { pic: "🐵🦁{lou:cheer}", fr: "[Le singe|3] mange la baguette. [Le lion|0] rit !", en: "The monkey eats the baguette. The lion laughs!" }
+  ], ask: "Who takes Pierre's baguette?", answer: 3, opts: [3, 0, 2] },
+  resto: { title: "Une table pour deux", en: "A table for two", pages: [
+    { pic: "{pierre:wave}🍽️{lou:yum}", fr: "Pierre et Lou sont au restaurant. Ils ont faim !", en: "Pierre and Lou are at the restaurant. They're hungry!" },
+    { pic: "{pierre:hold}🍲", fr: "Je voudrais [une soupe|3], s'il vous plaît.", talk: [["pierre", "Je voudrais [une soupe|3], s'il vous plaît."]], en: "I'd like a soup, please." },
+    { pic: "{lou:cheer}🍕🍟", fr: "Et moi, [une pizza|0] et [des frites|1] !", talk: [["lou", "Et moi, [une pizza|0] et [des frites|1] !"]], en: "And for me, a pizza and chips!" },
+    { pic: "🧃💥{lou:think}", fr: "Oups ! [Le jus d'orange|7] tombe !", talk: [["lou", "Oups !"], ["", "[Le jus d'orange|7] tombe !"]], en: "Oops! The orange juice falls over!" },
+    { pic: "{papa:wave}🥞🥞", fr: "Et pour finir, [une crêpe|6] ! Bon appétit !", talk: [["papa", "Et pour finir, [une crêpe|6] ! Bon appétit !"]], en: "And to finish, a pancake! Enjoy!" }
+  ], ask: "What does Pierre order?", answer: 3, opts: [3, 1, 6] },
+  ou: { title: "La petite souris", en: "The little mouse", pages: [
+    { pic: "{sourissur}", fr: "Oh ! Une souris [sur|0] la table !", en: "Oh! A mouse on the table!" },
+    { pic: "{sourissous}", fr: "Vite ! Elle va [sous|1] le lit.", en: "Quick! It goes under the bed." },
+    { pic: "{sourisdevant}", fr: "Elle passe [devant|3] Lou. Chut ! Lou dort.", en: "It goes past in front of Lou. Shh! Lou is asleep." },
+    { pic: "{sourisdans}", fr: "Hop ! Elle saute [dans|2] le sac de Pierre.", en: "Hop! It jumps into Pierre's bag." },
+    { pic: "{sourisder}", fr: "Où est la souris ? Coucou ! [Derrière|4] Pierre !", talk: [["sourisder", "Où est la souris ?"], ["sourisder", "Coucou !"], ["", "[Derrière|4] Pierre !"]], en: "Where is the mouse? Peekaboo! Behind Pierre!" }
+  ], ask: "Where does the mouse jump: on, under or in Pierre's bag?", answer: 2, opts: [2, 0, 1] },
+
+  bouge: { title: "Pierre bouge, Lou se repose", en: "Pierre moves, Lou rests", pages: [
+    { pic: "🏃{lou}", fr: "Regarde, Lou ! [Je cours|0] !", talk: [["🏃", "Regarde, Lou ! [Je cours|0] !"]], en: "Look, Lou! I'm running!" },
+    { pic: "🤸💃", fr: "Et hop ! [Je saute|1] et [je danse|2] !", talk: [["🤸", "Et hop ! [Je saute|1]"], ["💃", "et [je danse|2] !"]], en: "And hop! I'm jumping and dancing!" },
+    { pic: "🥽🐟", fr: "Plouf ! [Je nage|3] avec les poissons.", talk: [["🥽", "Plouf ! [Je nage|3] avec les poissons."]], en: "Splash! I'm swimming with the fish." },
+    { pic: "{pierre:wave}{lou:hold}🎨", fr: "Et toi, Lou ? Moi, [je dessine|6].", talk: [["pierre", "Et toi, Lou ?"], ["lou", "Moi, [je dessine|6]."]], en: "And you, Lou? Me, I'm drawing." },
+    { pic: "{pierre:tired}{lou:sleep}", fr: "Pierre est fatigué. Et Lou ? Chut ! [Je dors|7] !", talk: [["", "Pierre est fatigué. Et Lou ?"], ["lou", "Chut ! [Je dors|7] !"]], en: "Pierre is tired. And Lou? Shh! I'm sleeping!" }
+  ], ask: "What is Lou doing at the end?", answer: 7, opts: [7, 0, 3] },
+  emotions: { title: "Où est mon nounours ?", en: "Where is my teddy?", pages: [
+    { pic: "{pierre:sad}❓", fr: "[Je suis triste|1]. Où est mon nounours ?", talk: [["pierre", "[Je suis triste|1]. Où est mon nounours ?"]], en: "I'm sad. Where is my teddy bear?" },
+    { pic: "{pierre:tired}🛏️🧱", fr: "Pierre cherche et cherche. [Je suis fatigué|3].", talk: [["", "Pierre cherche et cherche."], ["pierre", "[Je suis fatigué|3]."]], en: "Pierre looks and looks. I'm tired." },
+    { pic: "{pierre:scared}🌙", fr: "Oh ! Un bruit ! [J'ai peur|7] !", talk: [["pierre", "Oh ! Un bruit ! [J'ai peur|7] !"]], en: "Oh! A noise! I'm scared!" },
+    { pic: "{pierre:surprised}{lou:hold}🧸", fr: "C'est Lou avec le nounours ! [Je suis surpris|4] !", talk: [["", "C'est Lou avec le nounours !"], ["pierre", "[Je suis surpris|4] !"]], en: "It's Lou with the teddy bear! I'm surprised!" },
+    { pic: "{pierre:cheer}🧸{lou:cheer}", fr: "Merci, Lou ! [Je suis content|0] !", talk: [["pierre", "Merci, Lou ! [Je suis content|0] !"]], en: "Thank you, Lou! I'm happy!" }
+  ], ask: "How does Pierre feel at the end?", answer: 0, opts: [0, 1, 2] },
+  heure: { title: "La journée de Lou", en: "Lou's day", pages: [
+    { pic: "🕗{lou:sleep}", fr: "[Il est huit heures|3]. Lou dort.", en: "It's eight o'clock. Lou is asleep." },
+    { pic: "🕙{lou:sleep}", fr: "[Il est dix heures|4]. Lou dort encore !", en: "It's ten o'clock. Lou is still asleep!" },
+    { pic: "🕛{lou:yum}🐟", fr: "[Il est midi|5]. Miam ! Lou mange.", en: "It's midday. Yum! Lou is eating." },
+    { pic: "🕒{lou:sleep}", fr: "[Il est trois heures|1]. Et Lou ? Lou dort, bien sûr !", en: "It's three o'clock. And Lou? Lou is asleep, of course!" },
+    { pic: "{lou:cheer}🌃{pierre:tired}", fr: "[Il est minuit|6] ! Lou joue. Et Pierre ? Il veut dormir !", en: "It's midnight! Lou is playing. And Pierre? He wants to sleep!" }
+  ], ask: "What time is it when Lou plays?", answer: 6, opts: [6, 5, 3] },
+  saisons: { title: "L'arbre de Pierre", en: "Pierre's tree", pages: [
+    { pic: "🌷{pierre:wave}", fr: "C'est [le printemps|0]. L'arbre a des fleurs.", en: "It's spring. The tree has flowers." },
+    { pic: "😎{lou:yum}🍦", fr: "C'est [l'été|1]. Il fait chaud ! Lou mange une glace.", en: "It's summer. It's hot! Lou is eating an ice cream." },
+    { pic: "🍁{pierre:think}🍂", fr: "C'est [l'automne|2]. Les feuilles tombent.", en: "It's autumn. The leaves are falling." },
+    { pic: "⛄{pierre:cheer}☃️", fr: "C'est [l'hiver|3]. Il neige ! Pierre fait un bonhomme.", en: "It's winter. It's snowing! Pierre is making a snowman." },
+    { pic: "{pierre:cheer}🎄{lou:cheer}", fr: "Et voici [Noël|4] ! Joyeux Noël, Lou !", talk: [["", "Et voici [Noël|4] !"], ["pierre", "Joyeux Noël, Lou !"]], en: "And here is Christmas! Merry Christmas, Lou!" }
+  ], ask: "When do the leaves fall?", answer: 2, opts: [2, 0, 3] },
+  plage: { title: "Le château de sable", en: "The sandcastle", pages: [
+    { pic: "{pierre:cheer}🏖️{lou:cheer}", fr: "Pierre et Lou sont à [la plage|0].", en: "Pierre and Lou are at the beach." },
+    { pic: "🪣{pierre:hold}🏰", fr: "Avec [un seau|5], ils font [un château de sable|4].", en: "With a bucket, they make a sandcastle." },
+    { pic: "🦀🏰", fr: "Oh ! [Un crabe|3] arrive. Coucou ! Il entre dans le château !", talk: [["", "Oh ! [Un crabe|3] arrive."], ["🦀", "Coucou !"], ["", "Il entre dans le château !"]], en: "Oh! A crab is coming. Peekaboo! It goes into the castle!" },
+    { pic: "🌊💥{lou:cold}", fr: "[La mer|1] arrive. Plouf ! Oh non, le château !", en: "The sea is coming in. Splash! Oh no, the castle!" },
+    { pic: "🦀🕶️{pierre:cheer}", fr: "Et [le crabe|3] ? Il danse avec [les lunettes de soleil|7] !", en: "And the crab? It's dancing with the sunglasses!" }
+  ], ask: "Who goes into the sandcastle?", answer: 3, opts: [3, 2, 5] }
 };
 const storyText = fr => fr.replace(/\[([^\]|]+)\|\d+\]/g, "$1");
 
@@ -1280,6 +1650,28 @@ const UNITS = [
         { fr: "Simon dit : fais l'avion !", en: "Simon says: be a plane!" },
         { fr: "Simon dit : joue au ballon !", en: "Simon says: play ball!" },
         { fr: "Simon dit : dors dans ta chambre !", en: "Simon says: sleep in your bedroom!" }
+      ] } },
+  { n: 4, title: "Unité 4", en: "Out and about",
+    fete: { id: "fete4", unit: 4, title: "La kermesse !", en: "Review fair", icon: "🎪", tone: "#ae3ec9",
+      learned: "places in town, jobs, zoo animals, eating out and where things are",
+      party: "<b>School fair:</b> <i>une kermesse</i> is the summer fair at a French school. Set up stalls: a bakery, a restaurant, a zoo and a “where is it?” box. Children move from stall to stall, ask politely (“Je voudrais…, s'il vous plaît”) and swap jobs halfway.",
+      simon: [
+        { fr: "Simon dit : tourne à gauche !", en: "Simon says: turn left!" },
+        { fr: "Simon dit : fais le singe !", en: "Simon says: be a monkey!" },
+        { fr: "Simon dit : mange ta soupe !", en: "Simon says: eat your soup!" },
+        { fr: "Simon dit : mets ta main sur ta tête !", en: "Simon says: put your hand on your head!" },
+        { fr: "Simon dit : fais le pompier !", en: "Simon says: be a firefighter!" }
+      ] } },
+  { n: 5, title: "Unité 5", en: "All year round",
+    fete: { id: "fete5", unit: 5, title: "Le feu d'artifice !", en: "Review fireworks", icon: "🎆", tone: "#364fc7",
+      learned: "actions, feelings, telling the time, the seasons and the beach",
+      party: "<b>14 July party:</b> France celebrates with fireworks and dancing on 14 July. Children perform an action for each season (“Je nage, c'est l'été !”), say how they feel, then count down together from ten and shout “Oh, la belle bleue !” for paper fireworks.",
+      simon: [
+        { fr: "Simon dit : danse !", en: "Simon says: dance!" },
+        { fr: "Simon dit : cours sur place !", en: "Simon says: run on the spot!" },
+        { fr: "Simon dit : tu es fâché !", en: "Simon says: you're angry!" },
+        { fr: "Simon dit : nage dans la mer !", en: "Simon says: swim in the sea!" },
+        { fr: "Simon dit : il est minuit, dors !", en: "Simon says: it's midnight, sleep!" }
       ] } }
 ];
 LESSONS.forEach(l => { l.unit = l.unit || 1; });
@@ -2062,7 +2454,7 @@ function openStory(l, st, onClose) {
       const label = wi >= 0 ? `Hear ${l.words[wi].fr}` : (it.cast ? ART.NAMES[it.key] || it.key : "Tap me");
       return `<button class="st-it${it.cast ? " cast" : ""}" data-i="${idx++}" data-key="${it.key}"${wi >= 0 ? ` data-w="${wi}"` : ""} aria-label="${label.replace(/"/g, "")}">${ART.html(it.tok)}</button>`;
     }).join("")).join("");
-    const night = /🌙|⭐⭐|🌟/.test(pg.pic);
+    const night = /🌙|⭐⭐|🌟|🌃/.test(pg.pic);
     const taskHTML = !task ? "" : task.kind === "count"
       ? `<div class="st-task${task.done ? " done" : ""}"><button class="tk"><span aria-hidden="true">${task.done ? "✅" : "👆"}</span> Count them in French!</button></div>`
       : `<div class="st-task${task.done ? " done" : ""}"><span>${task.done ? "✅" : "⭐"} ${task.kind === "find" ? "Find it in the picture:" : "Tap the word you hear:"}</span>
