@@ -516,6 +516,9 @@ html.story-open, html.story-open body { overflow: hidden; }
   box-shadow: 0 4px 0 rgba(0,0,0,.12); white-space: nowrap; }
 .st-stars.bump { animation: boing .5s ease-out; }
 .st-bar .chip { margin: 0; flex: none; }
+.st-speed { flex: none; gap: 6px; }
+.st-speed .chip { background: var(--card); }
+@media (max-width: 960px) { .st-speed .chip .t { display: none; } }
 .st-main { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; margin: 10px 0; }
 .st-page { display: contents; }
 .st-scene { position: relative; container-type: size; min-height: 0; border-radius: 28px; overflow: hidden; touch-action: pan-y;
@@ -622,6 +625,11 @@ html.story-open, html.story-open body { overflow: hidden; }
 @media (max-width: 560px) {
   .st-title { font-size: 1.1rem; }
   .st-bar .chip .t { display: none; }
+  /* no room beside the title: the speeds get a row of their own, with their names */
+  .st-bar { flex-wrap: wrap; }
+  .st-speed { flex: 1 0 100%; }
+  .st-speed .chip { flex: 1; padding-inline: 6px; white-space: nowrap; }
+  .st-speed .chip .t { display: inline; }
   .st-nav { grid-template-columns: 60px minmax(0, 1fr) 60px; gap: 8px; }
   .st-nav .btn { min-height: 60px; font-size: 1.15rem; }
   .st-order { gap: 8px; }
@@ -1729,6 +1737,19 @@ const clean = t => t.replace(/…/g, "").replace(/\s+/g, " ").trim();
 function clipId(text) { let h = 5381; const s = clean(text); for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(16); }
 const player = new Audio();
 player.preload = "auto";
+/* Story speed: the same clips played slower or faster, with the voice kept at its own pitch. Only while a story is open. */
+const STORY_SPEEDS = [
+  { id: "slow", icon: "🐢", label: "Slow", rate: 0.75 },
+  { id: "normal", icon: "🐇", label: "Normal", rate: 1 },
+  { id: "fast", icon: "🚀", label: "Fast", rate: 1.25 }
+];
+let storySpeed = (() => { try { const v = localStorage.getItem("pf-story-speed"); return STORY_SPEEDS.some(x => x.id === v) ? v : "normal"; } catch (e) { return "normal"; } })();
+const speechRate = () => document.documentElement.classList.contains("story-open") ? STORY_SPEEDS.find(x => x.id === storySpeed).rate : 1;
+function applyRate() {
+  player.preservesPitch = player.webkitPreservesPitch = true;
+  /* a new src goes back to the default rate, so set both */
+  player.defaultPlaybackRate = player.playbackRate = speechRate();
+}
 let queue = [], playingEl = null, speakTimer = 0;
 function stopAudio() {
   clearTimeout(speakTimer);
@@ -1744,7 +1765,7 @@ function ttsFallback(text, done, en) {
     const v = en ? (vs.find(x => /^en[-_](US|GB)/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)))
                  : (vs.find(x => /^fr[-_]FR/i.test(x.lang)) || vs.find(x => /^fr/i.test(x.lang)));
     const u = new SpeechSynthesisUtterance(clean(text));
-    u.lang = v ? v.lang : (en ? "en-US" : "fr-FR"); if (v) u.voice = v; u.rate = en ? 0.95 : 0.85;
+    u.lang = v ? v.lang : (en ? "en-US" : "fr-FR"); if (v) u.voice = v; u.rate = (en ? 0.95 : 0.85) * speechRate();
     u.onend = u.onerror = done; speechSynthesis.speak(u);
   } catch (e) { done(); }
 }
@@ -1758,6 +1779,7 @@ function playNext() {
   player.onended = done;
   player.onerror = () => { if (finished) return; finished = true; ttsFallback(text, playNext, en); };
   player.src = "audio/" + (en ? "en/" : "") + (voice === "boy" ? "boy/" : "") + clipId(text) + ".mp3";
+  applyRate();
   const p = player.play();
   if (p && p.catch) p.catch(err => { if (err && err.name === "AbortError") return; player.onerror(); });
 }
@@ -2143,7 +2165,8 @@ function renderLesson(l) {
         <li>Open “${STORIES[l.id].title}” together. It fills the screen, so a tablet or a TV works well. Tap <b>Read to me</b>, or turn the pages yourself and let the child tap the pictures and the coloured words.</li>
         <li>Each page has a little job for a star: find a word in the picture, count the things, or find the coloured word. With <b>Read to me</b>, Pierre waits for the child to do it. At the end there's a question and a “put the pictures in order” game.</li>
         <li>Then close the screen and ask the child to tell the story back from memory, using the coloured words. Pointing and acting it out count too.</li>
-        <li>Turn off <b>English</b> once the child knows the story, so they hear only the French.</li></ul>` : ""}
+        <li>Turn off <b>English</b> once the child knows the story, so they hear only the French.</li>
+        <li>Pick a reading speed at the top of the book: 🐢 <b>Slow</b> for a first listen, 🐇 <b>Normal</b>, or 🚀 <b>Fast</b> once the story is easy. It is remembered for the next story.</li></ul>` : ""}
     </details>`;
   const story = STORIES[l.id];
   const steps = [
@@ -2422,6 +2445,9 @@ function openStory(l, st, onClose) {
       <div class="st-title">${st.title}<small>${st.en}</small></div>
       <span class="st-stars" role="status" aria-label="${stars} stars">⭐ ${stars} / ${total}</span>
       <button class="chip st-en" aria-pressed="${storyEn}" title="Pierre also reads each page in English"><span aria-hidden="true">🇬🇧</span><span class="t"> English</span></button>
+      <div class="speed st-speed" role="group" aria-label="Reading speed">
+        ${STORY_SPEEDS.map(x => `<button class="chip" data-speed="${x.id}" aria-pressed="${x.id === storySpeed}" aria-label="${x.label}" title="${x.label}"><span aria-hidden="true">${x.icon}</span><span class="t"> ${x.label}</span></button>`).join("")}
+      </div>
     </header>`;
   const dots = () => `<div class="sb-dots" aria-hidden="true">${[...Array(n + 1)].map((_, i) => `<i${i === Math.min(page, n) ? ' class="on"' : ""}></i>`).join("")}</div>`;
   function bindBar() {
@@ -2432,6 +2458,13 @@ function openStory(l, st, onClose) {
       e.currentTarget.setAttribute("aria-pressed", String(storyEn));
       stage.classList.toggle("no-en", !storyEn);
     };
+    /* a new speed counts at once, even in the middle of a line */
+    stage.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => {
+      storySpeed = b.dataset.speed;
+      try { localStorage.setItem("pf-story-speed", storySpeed); } catch (err) {}
+      stage.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      applyRate();
+    });
   }
   function addStar() {
     stars++;
