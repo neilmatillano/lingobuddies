@@ -32,9 +32,12 @@ try {
     if (d.id) { open.get(d.id)?.(d); open.delete(d.id); }
     if (d.method === "Runtime.exceptionThrown") errors.push(d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text);
   };
-  const send = (method, params = {}) => new Promise(r => { open.set(++n, r); ws.send(JSON.stringify({ id: n, method, params })); });
+  // If the app closes, say so and show its last log lines instead of waiting forever.
+  ws.onclose = () => { for (const f of open.values()) f({ gone: true }); open.clear(); };
+  const send = (method, params = {}) => new Promise(r => { if (ws.readyState !== 1) return r({ gone: true }); open.set(++n, r); ws.send(JSON.stringify({ id: n, method, params })); });
   const run = async code => {
     const r = await send("Runtime.evaluate", { expression: code, awaitPromise: true, returnByValue: true });
+    if (r.gone) throw new Error("the app closed");
     if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description);
     return r.result?.result?.value;
   };
@@ -82,7 +85,9 @@ try {
   const stars = await new Promise(r => { ws2.onmessage = m => r(JSON.parse(m.data).result?.result?.value); ws2.send(JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { expression: `localStorage.getItem("pf-stars")` } })); });
   check("stars are kept after closing the app", stars === '{"bonjour":2}', String(stars)); ws2.close();
   check("no crash", !/FATAL EXCEPTION|Fatal signal/.test(adb("logcat", "-d", "-b", "crash").toString().split("\n").filter(l => l.includes(APP) || l.includes("petitfrancais")).join("\n")));
-} catch (e) { check("test run", false, e.message); try { shot("failure"); } catch {} }
+} catch (e) { check("test run", false, e.message);
+  try { console.log(adb("logcat", "-d").toString().split("\n").filter(l => /petitfrancais|chromium|cr_|webview|DEBUG|AndroidRuntime|lowmemory/i.test(l) && !/crashpad: [^-]/.test(l)).slice(-120).join("\n")); } catch {}
+  try { shot("failure"); } catch {} }
 const bad = results.filter(r => !r[1]);
 const line = results.map(([a, ok, x]) => `${ok ? "PASS" : "FAIL"} ${a}${x ? ` (${x})` : ""}`).join("; ").replace(/[\r\n]+/g, " ");
 console.log(`::${bad.length ? "error" : "notice"} title=Android ${process.argv[2] || ""}::${line}`);
