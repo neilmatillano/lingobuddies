@@ -50,6 +50,10 @@ try {
   const top = +(await run("document.querySelector('header').getBoundingClientRect().top"));
   check("header is inside the page", top >= 0, `top ${top}`);
 
+  // Android 15 and later let apps draw behind the status and navigation bars; ours must stay between them.
+  const high = await run("innerHeight * devicePixelRatio"), full = +sh("wm", "size").match(/x(\d+)/)[1];
+  check("page stays clear of the phone's bars", high < full - 60, `${Math.round(high)} of ${full}`);
+
   const played = await run(`new Promise(r => { const a = new Audio("audio/" + clipId("Bonjour") + ".mp3"); a.onended = () => r("ended after " + a.duration.toFixed(1) + "s"); a.onerror = () => r(""); a.play().catch(e => r("")); setTimeout(() => r(""), 15000); })`);
   check("a voice clip plays to the end", played, played);
   check("the app cannot reach the internet", await run(`fetch("https://lingobuddies.vercel.app/").then(r => r.status === 404, () => true)`));
