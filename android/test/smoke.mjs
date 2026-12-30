@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 const APP = "com.lingobuddies.petitfrancais", OUT = "android/test/out";
-const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1e8 });
+const adb = (...a) => execFileSync("adb", a, { maxBuffer: 1e8, timeout: 60000 });
 const sh = (...a) => adb("shell", ...a).toString().trim();
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const until = async (what, f, ms = 60000) => {

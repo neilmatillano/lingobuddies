@@ -3,7 +3,16 @@ on: { push: { branches: [claude/project-thread-defzfz] } }
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: control-default, api: 36, ram: 2048M, cores: 2, gpu: swiftshader_indirect, s: "timeout 240 bash android/test/probe.sh" }
+          - { n: big, api: 36, ram: 4096M, cores: 4, gpu: swiftshader_indirect, s: "timeout 300 node android/test/smoke.mjs big36" }
+          - { n: lavapipe, api: 36, ram: 4096M, cores: 4, gpu: lavapipe, s: "timeout 300 node android/test/smoke.mjs lava36" }
+          - { n: api35, api: 35, ram: 4096M, cores: 4, gpu: swiftshader_indirect, s: "timeout 300 node android/test/smoke.mjs big35" }
+    name: probe-${{ matrix.n }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -11,19 +20,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.14.3" }
       - run: |
-          cd android; M=app/src/main/AndroidManifest.xml; J=app/src/main/java/com/lingobuddies/petitfrancais/MainActivity.java
-          b() { gradle -q assembleDebug; cp app/build/outputs/apk/debug/app-debug.apk /tmp/$1.apk; git checkout -q app; }
-          b asis
-          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET" />\n<application#' $M; b internet
-          sed -i '/meta-data/d' $M; b nometa
-          sed -i 's#web.loadUrl(START)#web.loadUrl("about:blank")#' $J; b blank
+          (cd android; gradle -q assembleDebug)
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 36
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash android/test/probe.sh
+          cores: ${{ matrix.cores }}
+          ram-size: ${{ matrix.ram }}
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim
+          script: ${{ matrix.s }}
+      - if: always()
+        run: free -m; for f in android/test/out/*.png; do convert $f -resize 270x -quality 60 /tmp/s.jpg && echo "IMG $f $(base64 -w0 /tmp/s.jpg)"; done; sudo dmesg | tail -15
