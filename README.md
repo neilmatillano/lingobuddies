@@ -17,3 +17,16 @@ The site is a Progressive Web App. On Android (Chrome) tap **Get the app** or *I
 - `manifest.webmanifest` and `icons/` (source art in `icons/icon.svg`) describe the app.
 - `sw.js` is the service worker that caches everything. **After adding or changing a page, icon or audio clip, run `python3 tools/update_sw.py`** to refresh its file list and version, so installed apps pick up the change.
 - `vercel.json` stops browsers caching `sw.js`, so updates reach phones quickly.
+
+Fonts are served from `fonts/` (Fredoka and Nunito, SIL Open Font License), so the site makes no request to other companies. The privacy policy is `privacy.html`.
+
+## Android app (Google Play)
+
+`android/` wraps the same pages in a small native app, `com.lingobuddies.petitfrancais`. The build copies the pages, fonts, icons and audio into the app, so it needs no internet and asks for no permissions. It uses no libraries. Links to other sites do nothing, and the certificate prints through Android's print service.
+
+To make a new version:
+
+1. Raise `versionCode` (and `versionName`) in `android/app/build.gradle`.
+2. Copy `keystore.properties` and `upload-key.jks` (kept outside this public repository) into `android/` and `android/app/`. Both are ignored by git.
+3. With JDK 17 or later, Gradle 8.14 and the Android 36 SDK, run `gradle bundleRelease` in `android/`.
+4. Upload `android/app/build/outputs/bundle/release/app-release.aab` in Play Console.
