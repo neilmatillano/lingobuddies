@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Petit Français">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <style>
+/* Fonts come from our own files, so the page never calls another company's server. */
+@font-face { font-family: "Fredoka"; src: url("/fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("/fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 /* Look: a sunny playground. Sky background, chunky candy buttons, big rounded cards, one colour per lesson. */
 :root {
   --sky-top: #8fd3ff;
@@ -2092,6 +2092,7 @@ function renderHome() {
       <div class="unlock" id="unlockBox">${unlockedAll()
         ? '<button class="btn white" id="relock"><span class="e" aria-hidden="true">🔒</span> Lock the units again</button>'
         : '<button class="btn white" id="unlockAll"><span class="e" aria-hidden="true">🔓</span> Open all units</button>'}</div>
+      <p><a href="/privacy.html">Privacy policy</a></p>
     </details>`;
   document.getElementById("pierreSays").onclick = e => speak("Bonjour, je m'appelle Pierre !", e.currentTarget);
   const ub = document.getElementById("unlockBox");
@@ -2881,7 +2882,7 @@ function runQuiz(box, id, pool, count, cert) {
     const ci = box.querySelector("#certInput");
     if (ci) ci.oninput = () => { box.querySelector("#certName").textContent = ci.value.trim() || "…"; };
     const pc = box.querySelector("#printCert");
-    if (pc) pc.onclick = () => window.print();
+    if (pc) pc.onclick = () => (window.LingoApp || window).print();  /* LingoApp: the Android app's own print button */
   }
   show();
 }
@@ -2902,7 +2903,7 @@ window.addEventListener("hashchange", route);
 route();
 
 /* ---------- Install as an app + offline ---------- */
-if ("serviceWorker" in navigator && location.protocol !== "file:") {
+if (!window.LingoApp && "serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); });
 }
 (function () {

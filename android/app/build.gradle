@@ -1,0 +1,58 @@
+plugins { id "com.android.application" }
+
+// The upload key never goes in the repository. Without keystore.properties the release build is unsigned.
+def keyFile = rootProject.file("keystore.properties")
+def keys = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+android {
+    namespace "com.lingobuddies.petitfrancais"
+    compileSdk 36
+    defaultConfig {
+        applicationId "com.lingobuddies.petitfrancais"  // permanent once uploaded to Google Play
+        minSdk 26
+        targetSdk 36
+        versionCode 1      // add 1 for every upload to Google Play
+        versionName "1.0"
+    }
+    signingConfigs {
+        if (keyFile.exists()) upload {
+            storeFile file(keys.storeFile)
+            storePassword keys.storePassword
+            keyAlias keys.keyAlias
+            keyPassword keys.keyPassword
+        }
+    }
+    buildTypes {
+        release { signingConfig keyFile.exists() ? signingConfigs.upload : null }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // No library is used, so there is nothing to list for Google.
+    dependenciesInfo { includeInApk false; includeInBundle false }
+}
+
+// The app carries a copy of the website, taken from the repository root at build time.
+abstract class CopySite extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getSite()
+    @Internal abstract DirectoryProperty getRoot()
+    @OutputDirectory abstract DirectoryProperty getOut()
+    @Inject abstract FileSystemOperations getFs()
+    @TaskAction void run() {
+        fs.sync {
+            from(root) {
+                include "privacy.html", "fonts/**", "icons/**", "french-kids/*.html", "french-kids/*.js", "french-kids/audio/**/*.mp3"
+                into "site"
+            }
+            into out
+        }
+    }
+}
+def repo = rootProject.layout.projectDirectory.dir("..")
+def copySite = tasks.register("copySite", CopySite) {
+    root = repo
+    site.from(repo.file("privacy.html"), repo.dir("fonts"), repo.dir("icons"), repo.dir("french-kids"))
+}
+androidComponents { onVariants(selector().all()) { it.sources.assets.addGeneratedSourceDirectory(copySite) { t -> t.out } } }
