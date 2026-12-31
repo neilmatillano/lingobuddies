@@ -287,9 +287,6 @@ svg.art.cast { width: 1.15em; height: 1.15em; }
 .sing-btn.playing .stop { display: inline-flex; }
 .sing-btn .go, .sing-btn .stop { align-items: center; gap: 10px; }
 .sing-btn .go { display: inline-flex; }
-.speed { display: flex; gap: 8px; }
-.speed .chip { margin-top: 0; background: var(--soft); color: var(--ink); box-shadow: none; }
-.speed .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .sing-how { margin: 0 0 12px; color: var(--muted); font-weight: 700; }
 .syl { display: inline-block; border-radius: 10px; transition: transform .12s, background .12s, color .12s; }
 .syl.on { padding-inline: 3px; margin-inline: -3px; background: var(--sun); color: #23305e; transform: translateY(-4px) scale(1.12); }
@@ -507,6 +504,23 @@ details.notes p { max-width: 72ch; }
   animation: stageIn .3s ease-out; overscroll-behavior: contain; }
 @keyframes stageIn { from { opacity: 0; transform: scale(.97); } }
 html.story-open, html.story-open body { overflow: hidden; }
+/* Speaking speed: one bar, always on screen, over the lessons and the open story book alike.
+   It sits at the bottom, or down the left side when the screen is short and wide. */
+.speed-bar { position: fixed; z-index: 45; left: 50%; bottom: max(8px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 4px;
+  padding: 4px; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 14%, transparent), 0 4px 14px rgba(0,0,0,.22); }
+.speed-bar button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer;
+  font-family: var(--display); font-weight: 600; font-size: 1rem; white-space: nowrap; }
+.speed-bar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+html { scroll-padding-bottom: 72px; }
+body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+.stage { padding-bottom: calc(max(8px, env(safe-area-inset-bottom)) + 62px); }
+@media (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  .speed-bar { flex-direction: column; left: max(8px, env(safe-area-inset-left)); bottom: auto; top: 50%; transform: translateY(-50%); border-radius: 28px; }
+  .speed-bar button { padding: 0; }
+  .speed-bar .t { display: none; }
+  body { padding-bottom: 0; padding-left: calc(56px + env(safe-area-inset-left)); }
+  .stage { padding-bottom: max(10px, env(safe-area-inset-bottom)); padding-left: calc(max(8px, env(safe-area-inset-left)) + 62px); }
+}
 .st-bar { display: flex; align-items: center; gap: 10px; flex: none; }
 .st-x { width: 52px; height: 52px; border-radius: 18px; border: 0; background: var(--card); color: var(--ink); font-size: 1.5rem; font-weight: 700;
   cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.12); flex: none; }
@@ -516,9 +530,6 @@ html.story-open, html.story-open body { overflow: hidden; }
   box-shadow: 0 4px 0 rgba(0,0,0,.12); white-space: nowrap; }
 .st-stars.bump { animation: boing .5s ease-out; }
 .st-bar .chip { margin: 0; flex: none; }
-.st-speed { flex: none; gap: 6px; }
-.st-speed .chip { background: var(--card); }
-@media (max-width: 960px) { .st-speed .chip .t { display: none; } }
 .st-main { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; margin: 10px 0; }
 .st-page { display: contents; }
 .st-scene { position: relative; container-type: size; min-height: 0; border-radius: 28px; overflow: hidden; touch-action: pan-y;
@@ -625,11 +636,6 @@ html.story-open, html.story-open body { overflow: hidden; }
 @media (max-width: 560px) {
   .st-title { font-size: 1.1rem; }
   .st-bar .chip .t { display: none; }
-  /* no room beside the title: the speeds get a row of their own, with their names */
-  .st-bar { flex-wrap: wrap; }
-  .st-speed { flex: 1 0 100%; }
-  .st-speed .chip { flex: 1; padding-inline: 6px; white-space: nowrap; }
-  .st-speed .chip .t { display: inline; }
   .st-nav { grid-template-columns: 60px minmax(0, 1fr) 60px; gap: 8px; }
   .st-nav .btn { min-height: 60px; font-size: 1.15rem; }
   .st-order { gap: 8px; }
@@ -649,7 +655,7 @@ html.story-open, html.story-open body { overflow: hidden; }
   .cert, .cert * { visibility: visible; }
   .cert { position: absolute; left: 0; right: 0; top: 0; margin: 20px; }
   .cert input, .cert label, .cert .btn { display: none; }
-  .install { display: none !important; }
+  .install, .speed-bar { display: none !important; }
 }
 </style>
 </head>
@@ -676,6 +682,7 @@ html.story-open, html.story-open body { overflow: hidden; }
   </div>
   <main id="app"></main>
 </div>
+<div class="speed-bar" id="speedBar" role="group" aria-label="Speaking speed"></div>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <script src="art.js"></script>
@@ -1737,18 +1744,19 @@ const clean = t => t.replace(/…/g, "").replace(/\s+/g, " ").trim();
 function clipId(text) { let h = 5381; const s = clean(text); for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(16); }
 const player = new Audio();
 player.preload = "auto";
-/* Story speed: the same clips played slower or faster, with the voice kept at its own pitch. Only while a story is open. */
-const STORY_SPEEDS = [
-  { id: "slow", icon: "🐢", label: "Slow", rate: 0.75 },
-  { id: "normal", icon: "🐇", label: "Normal", rate: 1 },
-  { id: "fast", icon: "🚀", label: "Fast", rate: 1.25 }
+/* Speaking speed, for everything that is said or sung. The same clips are played slower or faster, with the voice kept
+   at its own pitch; song is how much longer each beat of a song lasts. Picked in the bar that is always on screen. */
+const SPEEDS = [
+  { id: "slow", icon: "🐢", label: "Slow", rate: 0.75, song: 1.4 },
+  { id: "normal", icon: "🐇", label: "Normal", rate: 1, song: 1 },
+  { id: "fast", icon: "🚀", label: "Fast", rate: 1.25, song: 0.8 }
 ];
-let storySpeed = (() => { try { const v = localStorage.getItem("pf-story-speed"); return STORY_SPEEDS.some(x => x.id === v) ? v : "normal"; } catch (e) { return "normal"; } })();
-const speechRate = () => document.documentElement.classList.contains("story-open") ? STORY_SPEEDS.find(x => x.id === storySpeed).rate : 1;
+/* pf-story-speed is from when only the stories had speeds */
+let speed = (() => { try { const v = localStorage.getItem("pf-speed") || localStorage.getItem("pf-story-speed"); return SPEEDS.find(x => x.id === v) || SPEEDS[1]; } catch (e) { return SPEEDS[1]; } })();
 function applyRate() {
   player.preservesPitch = player.webkitPreservesPitch = true;
   /* a new src goes back to the default rate, so set both */
-  player.defaultPlaybackRate = player.playbackRate = speechRate();
+  player.defaultPlaybackRate = player.playbackRate = speed.rate;
 }
 let queue = [], playingEl = null, speakTimer = 0;
 function stopAudio() {
@@ -1765,7 +1773,7 @@ function ttsFallback(text, done, en) {
     const v = en ? (vs.find(x => /^en[-_](US|GB)/i.test(x.lang)) || vs.find(x => /^en/i.test(x.lang)))
                  : (vs.find(x => /^fr[-_]FR/i.test(x.lang)) || vs.find(x => /^fr/i.test(x.lang)));
     const u = new SpeechSynthesisUtterance(clean(text));
-    u.lang = v ? v.lang : (en ? "en-US" : "fr-FR"); if (v) u.voice = v; u.rate = (en ? 0.95 : 0.85) * speechRate();
+    u.lang = v ? v.lang : (en ? "en-US" : "fr-FR"); if (v) u.voice = v; u.rate = (en ? 0.95 : 0.85) * speed.rate;
     u.onend = u.onerror = done; speechSynthesis.speak(u);
   } catch (e) { done(); }
 }
@@ -1845,8 +1853,7 @@ function sylHTML(ln) {
   if (!ln.m) return ln.fr;
   return parseMelody(ln.m).map((t, i) => `<span class="syl" data-s="${i}">${t.text}</span>${t.joins ? "" : " "}`).join("").trim();
 }
-let songSlow = (() => { try { return localStorage.getItem("pf-slow") !== "0"; } catch (e) { return true; } })();
-let songTimers = [], songNodes = [], songOn = false;
+let songTimers = [], songNodes = [], songOn = false, songNow = null;
 function stopSong() {
   songOn = false;
   songTimers.forEach(clearTimeout); songTimers = [];
@@ -1893,20 +1900,20 @@ function chordFor(pcs) {  /* pcs: [pitch class, beats] sung in the bar */
   return best;
 }
 /* Plays lines one after another. Returns false if the browser can't make sound. */
-function singLines(song, idxs, root, slow, onEnd) {
+function singLines(song, idxs, root, onEnd) {
   const ac = audioCtx(); if (!ac) return false;
-  stopSong(); songOn = true;
-  const spb = 60 / song.bpm * (slow ? 1.4 : 1), key = song.key || 0;
+  stopSong(); songOn = true; songNow = { song, idxs, root, onEnd };
+  const spb = 60 / song.bpm * speed.song, key = song.key || 0;
   const start = ac.currentTime + 0.15, t0 = performance.now() + 150;
   const at = (sec, fn) => songTimers.push(setTimeout(fn, Math.max(0, t0 + sec * 1000 - performance.now())));
   let beat = 0;
   /* two soft count-in ticks so everyone knows when to start */
   for (let i = 0; i < 2; i++) tone(ac, 1568, start + i * spb, 0.05, 0.05, "sine");
   beat = 2;
-  idxs.forEach(li => {
+  idxs.forEach((li, n) => {
     const ln = song.lines[li], toks = parseMelody(ln.m), el = root.querySelector(`.line[data-l="${li}"]`);
     const lineStart = beat, len = Math.ceil(toks.reduce((a, t) => a + t.beats, 0) / 4) * 4;
-    at(lineStart * spb, () => { root.querySelectorAll(".line.singing").forEach(x => x.classList.remove("singing", "playing")); if (el) { el.classList.add("singing", "playing"); if (idxs.length > 1) el.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } });
+    at(lineStart * spb, () => { songNow.idxs = idxs.slice(n); root.querySelectorAll(".line.singing").forEach(x => x.classList.remove("singing", "playing")); if (el) { el.classList.add("singing", "playing"); if (idxs.length > 1) el.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } });
     const bars = [];
     toks.forEach((t, si) => {
       const sylStart = beat;
@@ -1934,6 +1941,24 @@ function singLines(song, idxs, root, slow, onEnd) {
   at(beat * spb, () => { stopSong(); if (onEnd) onEnd(); });
   return true;
 }
+
+/* The speed bar. A new speed counts at once: a clip carries on at the new speed, a song starts its current line again. */
+(function () {
+  const box = document.getElementById("speedBar");
+  box.innerHTML = SPEEDS.map(x => `<button data-speed="${x.id}" aria-label="${x.label}" title="${x.label}"><span aria-hidden="true">${x.icon}</span><span class="t"> ${x.label}</span></button>`).join("");
+  const paint = () => box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.speed === speed.id)));
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.dataset.speed === speed.id) return;
+    speed = SPEEDS.find(x => x.id === b.dataset.speed);
+    try { localStorage.setItem("pf-speed", speed.id); } catch (err) {}
+    paint(); applyRate();
+    if (songOn) {
+      const { song, idxs, root, onEnd } = songNow, singing = document.querySelector(".sing-btn.playing");
+      if (singLines(song, idxs, root, onEnd) && singing) singing.classList.add("playing");
+    }
+  });
+  paint();
+})();
 
 /* Confetti burst */
 const reduceMotion = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
@@ -2087,7 +2112,7 @@ function renderHome() {
     </section>
     <details class="card notes grownups">
       <summary><span aria-hidden="true">${ART.html("🧑‍🏫")}</span> For the grown-up</summary>
-      <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, read the picture story, sing or play, take the quiz, then say au revoir. In each story Pierre the rabbit and his friend Lou the cat use the lesson's words; tap <b>Open the book</b> and the story fills the screen; <b>Read to me</b> reads every page in French, then in English (turn off <b>English</b> once the child knows it), and waits on each page while the child finds a word or counts the pictures to win a star. Afterwards, ask the child to tell the story back to you. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice. Tap 🐰🔊 next to any instruction and Pierre reads it aloud, so non-readers can play on their own. In the quiz a child who misses gets a second try; a first-try answer earns a full star point and a second-try answer half a point. Stars and stickers are saved on this device only.</p>
+      <p>Each lesson takes 15 to 20 minutes: say bonjour, learn the new words, read the picture story, sing or play, take the quiz, then say au revoir. In each story Pierre the rabbit and his friend Lou the cat use the lesson's words; tap <b>Open the book</b> and the story fills the screen; <b>Read to me</b> reads every page in French, then in English (turn off <b>English</b> once the child knows it), and waits on each page while the child finds a word or counts the pictures to win a star. Afterwards, ask the child to tell the story back to you. You don't need to speak French. The cards say every word aloud, and each lesson has game ideas and a quick check under “Grown-up notes”. Use 👧 or 👦 at the top to pick the voice, and 🐢 <b>Slow</b>, 🐇 <b>Normal</b> or 🚀 <b>Fast</b> in the bar that is always on screen to set how fast everything is said and sung. Tap 🐰🔊 next to any instruction and Pierre reads it aloud, so non-readers can play on their own. In the quiz a child who misses gets a second try; a first-try answer earns a full star point and a second-try answer half a point. Stars and stickers are saved on this device only.</p>
       <p><b>Units open one at a time.</b> To open the next unit, the child finishes every lesson quiz in the unit and then passes the big quiz at the review party (6 of 8). The review party opens once all its lessons are done. If the child already knows a unit, you can open everything:</p>
       <div class="unlock" id="unlockBox">${unlockedAll()
         ? '<button class="btn white" id="relock"><span class="e" aria-hidden="true">🔒</span> Lock the units again</button>'
@@ -2166,8 +2191,7 @@ function renderLesson(l) {
         <li>Open “${STORIES[l.id].title}” together. It fills the screen, so a tablet or a TV works well. Tap <b>Read to me</b>, or turn the pages yourself and let the child tap the pictures and the coloured words.</li>
         <li>Each page has a little job for a star: find a word in the picture, count the things, or find the coloured word. With <b>Read to me</b>, Pierre waits for the child to do it. At the end there's a question and a “put the pictures in order” game.</li>
         <li>Then close the screen and ask the child to tell the story back from memory, using the coloured words. Pointing and acting it out count too.</li>
-        <li>Turn off <b>English</b> once the child knows the story, so they hear only the French.</li>
-        <li>Pick a reading speed at the top of the book: 🐢 <b>Slow</b> for a first listen, 🐇 <b>Normal</b>, or 🚀 <b>Fast</b> once the story is easy. It is remembered for the next story.</li></ul>` : ""}
+        <li>Turn off <b>English</b> once the child knows the story, so they hear only the French.</li></ul>` : ""}
     </details>`;
   const story = STORIES[l.id];
   const steps = [
@@ -2221,10 +2245,6 @@ function renderLesson(l) {
           <p class="tune"><span class="e" aria-hidden="true">🎶</span><span>${l.song.tune}</span></p>
           <div class="sing-row">
             <button class="btn green big sing-btn" id="singAll"><span class="go"><span class="e" aria-hidden="true">🎤</span> Sing along</span><span class="stop"><span class="e" aria-hidden="true">⏹️</span> Stop</span></button>
-            <div class="speed" role="group" aria-label="Song speed">
-              <button class="chip" data-speed="slow" aria-pressed="${songSlow}"><span aria-hidden="true">🐢</span> Slow</button>
-              <button class="chip" data-speed="normal" aria-pressed="${!songSlow}"><span aria-hidden="true">🐇</span> Normal</button>
-            </div>
           </div>
           <p class="sing-how">Tap a line: hear it said, then sing it back to the music.</p>
           <div class="lyrics">
@@ -2236,20 +2256,15 @@ function renderLesson(l) {
         const song = l.song;
         body.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
           const i = +b.dataset.l; audioCtx();  /* unlock sound inside the tap, for iPhone */
-          speak([song.lines[i].fr, () => singLines(song, [i], body, songSlow)], b);
+          speak([song.lines[i].fr, () => singLines(song, [i], body)], b);
         });
         body.querySelector("#playAll").onclick = e => speak(song.lines.map(x => x.fr), e.currentTarget);
         const singBtn = body.querySelector("#singAll");
         singBtn.onclick = () => {
           if (songOn) return stopAudio();
           stopAudio();
-          if (singLines(song, song.lines.map((_, i) => i), body, songSlow)) singBtn.classList.add("playing");
+          if (singLines(song, song.lines.map((_, i) => i), body)) singBtn.classList.add("playing");
         };
-        body.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => {
-          songSlow = b.dataset.speed === "slow";
-          try { localStorage.setItem("pf-slow", songSlow ? "1" : "0"); } catch (e) {}
-          body.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", String((x.dataset.speed === "slow") === songSlow)));
-        });
       }
     },
     match: {
@@ -2392,12 +2407,14 @@ function openStory(l, st, onClose) {
   const total = st.pages.filter(pg => pg.fr.includes("|")).length + 2;
   const stage = document.createElement("div");
   stage.className = "stage"; stage.style.setProperty("--tone", l.tone);
-  stage.setAttribute("role", "dialog"); stage.setAttribute("aria-modal", "true"); stage.setAttribute("aria-label", `${st.title}, ${st.en}`);
+  stage.setAttribute("role", "dialog"); stage.setAttribute("aria-label", `${st.title}, ${st.en}`);
   document.body.appendChild(stage);
   document.documentElement.classList.add("story-open");
   const opener = document.activeElement;
+  const root = document.documentElement, wrap = document.querySelector(".wrap");
+  wrap.inert = true;
   /* fill the screen where the browser allows it (not on iPhone, where the book still covers the page) */
-  try { if (stage.requestFullscreen && !matchMedia("(display-mode: standalone)").matches) stage.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); } catch (e) {}
+  try { if (root.requestFullscreen && !matchMedia("(display-mode: standalone)").matches) root.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); } catch (e) {}
   /* the phone's Back button closes the book instead of leaving the lesson */
   try { history.pushState({ story: 1 }, ""); } catch (e) {}
   const onPop = () => close(true);
@@ -2412,7 +2429,7 @@ function openStory(l, st, onClose) {
     stopAudio(); reading = false;
     window.removeEventListener("popstate", onPop); window.removeEventListener("resize", onResize); document.removeEventListener("keydown", onKey);
     try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
-    stage.remove(); document.documentElement.classList.remove("story-open");
+    stage.remove(); wrap.inert = false; document.documentElement.classList.remove("story-open");
     if (!fromBack) try { history.back(); } catch (e) {}
     if (onClose) onClose();
     try { (document.querySelector(".cv-open") || opener).focus({ preventScroll: true }); } catch (e) {}
@@ -2446,9 +2463,6 @@ function openStory(l, st, onClose) {
       <div class="st-title">${st.title}<small>${st.en}</small></div>
       <span class="st-stars" role="status" aria-label="${stars} stars">⭐ ${stars} / ${total}</span>
       <button class="chip st-en" aria-pressed="${storyEn}" title="Pierre also reads each page in English"><span aria-hidden="true">🇬🇧</span><span class="t"> English</span></button>
-      <div class="speed st-speed" role="group" aria-label="Reading speed">
-        ${STORY_SPEEDS.map(x => `<button class="chip" data-speed="${x.id}" aria-pressed="${x.id === storySpeed}" aria-label="${x.label}" title="${x.label}"><span aria-hidden="true">${x.icon}</span><span class="t"> ${x.label}</span></button>`).join("")}
-      </div>
     </header>`;
   const dots = () => `<div class="sb-dots" aria-hidden="true">${[...Array(n + 1)].map((_, i) => `<i${i === Math.min(page, n) ? ' class="on"' : ""}></i>`).join("")}</div>`;
   function bindBar() {
@@ -2459,13 +2473,6 @@ function openStory(l, st, onClose) {
       e.currentTarget.setAttribute("aria-pressed", String(storyEn));
       stage.classList.toggle("no-en", !storyEn);
     };
-    /* a new speed counts at once, even in the middle of a line */
-    stage.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => {
-      storySpeed = b.dataset.speed;
-      try { localStorage.setItem("pf-story-speed", storySpeed); } catch (err) {}
-      stage.querySelectorAll("[data-speed]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-      applyRate();
-    });
   }
   function addStar() {
     stars++;
