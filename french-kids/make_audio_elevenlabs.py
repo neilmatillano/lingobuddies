@@ -17,7 +17,7 @@
 #   python3 make_audio_elevenlabs.py ... --lang fr --who boy --only "un" "deux"
 #   python3 make_audio_elevenlabs.py ... --count                             # characters it would use, no calls
 # Pierre (the boy) since December 2026 is Hugo, lifted 3 semitones; his English uses the half-price Flash model:
-# The girl is Lucie, KmqhNPEmmOndTBOPk4mJ.
+# The girl (and Pierre when 👧 is picked) is Léa, wfDtV888aGZ8ogLCfmeT, made the same way with --who girl --girl.
 #   python3 make_audio_elevenlabs.py --who boy --boy ma0VAF0g0SUBIfA6Hu3t --boy-lift 3 --lang fr
 #   python3 make_audio_elevenlabs.py --who boy --boy ma0VAF0g0SUBIfA6Hu3t --boy-lift 3 --lang en --model eleven_flash_v2_5
 # Every clip costs credits (about one per character with eleven_multilingual_v2; Flash/Turbo models cost less).
