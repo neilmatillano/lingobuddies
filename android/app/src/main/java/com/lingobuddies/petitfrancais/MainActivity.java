@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
@@ -72,35 +73,38 @@ public class MainActivity extends Activity {
     /** Back closes a story or goes to the previous screen, and leaves the app from the home screen. */
     @Override
     public void onBackPressed() {
-        String url = web.getUrl();
+        String url = web == null ? null : web.getUrl();
         String part = url == null ? null : Uri.parse(url).getFragment();
-        boolean home = url != null && url.startsWith(START) && (part == null || part.isEmpty());
-        if (!home && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        boolean home = url == null || (url.startsWith(START) && (part == null || part.isEmpty()));
+        // Asked of the page, because web.canGoBack() leaves out screens the child reached without a tap.
+        if (home) super.onBackPressed();
+        else web.evaluateJavascript("history.length > 1 ? history.back() : location.replace('" + START + "')", null);
     }
 
     @Override
     protected void onPause() {
-        web.evaluateJavascript("typeof stopAudio === 'function' && stopAudio()", null);
-        web.onPause();
+        if (web != null) {
+            web.evaluateJavascript("typeof stopAudio === 'function' && stopAudio()", null);
+            web.onPause();
+        }
         super.onPause();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        web.onResume();
+        if (web != null) web.onResume();
     }
 
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        web.saveState(out);
+        if (web != null) web.saveState(out);
     }
 
     @Override
     protected void onDestroy() {
-        web.destroy();
+        if (web != null) web.destroy();
         super.onDestroy();
     }
 
@@ -143,7 +147,12 @@ public class MainActivity extends Activity {
         /** The system can stop the page to free memory. Start again instead of crashing; stars are already saved. */
         @Override
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
-            recreate();
+            if (v == web) {
+                ((ViewGroup) v.getParent()).removeView(v);
+                web = null;  // a web view without its page must not be used again
+                v.destroy();
+                recreate();
+            }
             return true;
         }
     }

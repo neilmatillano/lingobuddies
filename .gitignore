@@ -7,3 +7,4 @@ android/keystore.properties
 *.aab
 *.apk
 node_modules/
+android/test/out/
