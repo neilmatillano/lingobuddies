@@ -1,6 +1,6 @@
 # Remakes the clips of Petit Français with ElevenLabs voices, under the same file names, so the page needs no change:
 #   French:  girl -> audio/<id>.mp3     boy -> audio/boy/<id>.mp3
-#   English: girl -> audio/en/<id>.mp3  boy -> audio/en/boy/<id>.mp3   (Pierre's instructions, story pages, questions)
+#   English: audio/en/<id>.mp3, one voice (Pierre's instructions, story pages, questions)
 # The French lines are every string in petit-francais.html whose clip id already has a file in audio/
 # (story marks like [Bonjour|0] removed); the English lines are SAY_EN plus the en:/ask: lines of STORIES,
 # found the same way as make_audio_en.py does.
@@ -16,10 +16,12 @@
 #   python3 make_audio_elevenlabs.py --girl "Name" --boy "Name"              # remake everything
 #   python3 make_audio_elevenlabs.py ... --lang fr --who boy --only "un" "deux"
 #   python3 make_audio_elevenlabs.py ... --count                             # characters it would use, no calls
-# Pierre (the boy) since December 2026 is Hugo, lifted 3 semitones; his English uses the half-price Flash model:
-# The girl (and Pierre when 👧 is picked) is Léa, wfDtV888aGZ8ogLCfmeT, made the same way with --who girl --girl.
-#   python3 make_audio_elevenlabs.py --who boy --boy ma0VAF0g0SUBIfA6Hu3t --boy-lift 3 --lang fr
-#   python3 make_audio_elevenlabs.py --who boy --boy ma0VAF0g0SUBIfA6Hu3t --boy-lift 3 --lang en --model eleven_flash_v2_5
+# Voices since 31 December 2026 (ids: Lucie KmqhNPEmmOndTBOPk4mJ, Léa wfDtV888aGZ8ogLCfmeT, Lou OLIUQjYlATcHg1iggoYn):
+#   girl button = Léa (audio/), boy button and Pierre's own lines = Lucie (audio/boy/), all English = Pierre = Lucie (audio/en/),
+#   Lou's story lines = her cartoon voice (audio/lou/). For new lines:
+#   python3 make_audio_elevenlabs.py --new --lang fr --girl wfDtV888aGZ8ogLCfmeT --boy KmqhNPEmmOndTBOPk4mJ
+#   python3 make_audio_elevenlabs.py --new --lang en --girl-en KmqhNPEmmOndTBOPk4mJ --who girl --model eleven_flash_v2_5
+#   python3 make_audio_elevenlabs.py --new --who lou --lou OLIUQjYlATcHg1iggoYn
 # Every clip costs credits (about one per character with eleven_multilingual_v2; Flash/Turbo models cost less).
 import argparse, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -88,12 +90,13 @@ stories = re.search(r'const STORIES = \{(.*?)\n\};', html, re.S).group(1)
 english += [m.replace('\\"', '"') for m in re.findall(r'\b(?:en(?=: "(?:[^"\\]|\\.)*" \})|ask): "((?:[^"\\]|\\.)*)"', stories)]
 english = list(dict.fromkeys(clean(t) for t in english))
 
-# what each character says on a story page where Lou talks (the page is then played line by line)
-talk = [(w, clean(re.sub(r'\[([^\]|]+)\|\d+\]', r'\1', t))) for m in re.findall(r'talk: (\[\[.*?\]\]), en:', stories) if '"lou"' in m
+# what each character says on a story page where Pierre or Lou talks (the page is then played line by line)
+talk = [(w, clean(re.sub(r'\[([^\]|]+)\|\d+\]', r'\1', t))) for m in re.findall(r'talk: (\[\[.*?\]\]), en:', stories) if '"lou"' in m or '"pierre"' in m
         for w, t in re.findall(r'\["(\w*)", "([^"]*)"\]', m)]
 if a.who == 'lou':
     a.lang = 'fr'; french = [t for w, t in talk if w == 'lou']
-else: french = sorted({*french, *(t for w, t in talk if w != 'lou')})
+else: french = sorted({*french, *(t for w, t in talk if w not in ('lou', 'pierre'))})
+pierre = {t for w, t in talk if w == 'pierre'}  # needed in Pierre's voice only
 
 if a.only:
     want = set(map(clean, a.only))
@@ -105,7 +108,7 @@ if a.samples:
         + [t for t in french if t.startswith('Pierre ')][:1]
     english = english[:2]
     a.out = 'samples'
-jobs = [('fr', t) for t in french if a.lang in ('fr', 'all')] + [('en', t) for t in english if a.lang in ('en', 'all')]
+jobs = [('fr', t) for t in french + sorted(pierre - set(french) if a.who in ('boy', 'both') else []) if a.lang in ('fr', 'all')] + [('en', t) for t in english if a.lang in ('en', 'all')]
 whos = ['girl', 'boy'] if a.who == 'both' else [a.who]
 print(f'{len(jobs)} lines x {len(whos)} voices = {len(jobs) * len(whos)} clips, '
       f'{sum(len(t) for _, t in jobs) * len(whos)} characters')
@@ -139,6 +142,7 @@ def lift(mp3, semitones):
 def make(job):
     lang, text = job
     for who in whos:
+        if who == 'boy' and lang == 'en' or who == 'girl' and lang == 'fr' and text in pierre and text not in french: continue
         out = os.path.join(a.out, 'en' if lang == 'en' else '', who if who != 'girl' else '', clip_id(text) + '.mp3')
         if a.new and os.path.exists(out): continue
         os.makedirs(os.path.dirname(out), exist_ok=True)
