@@ -1630,6 +1630,9 @@ const STORIES = {
     { pic: "🦀🕶️{pierre:cheer}", fr: "Et [le crabe|3] ? Il danse avec [les lunettes de soleil|7] !", en: "And the crab? It's dancing with the sunglasses!" }
   ], ask: "Who goes into the sandcastle?", answer: 3, opts: [3, 2, 5] }
 };
+/* What is played for a story page: one clip, or line by line when Lou says some of it */
+const storyLines = pg => pg.talk && pg.talk.some(t => t[0] === "lou")
+  ? pg.talk.map(([who, fr]) => who === "lou" ? { lou: storyText(fr) } : storyText(fr)) : [storyText(pg.fr)];
 const storyText = fr => fr.replace(/\[([^\]|]+)\|\d+\]/g, "$1");
 
 /* Each unit is five lessons and a review party with Simon dit and a big quiz for a certificate */
@@ -1781,12 +1784,13 @@ function playNext() {
   if (!queue.length) { if (playingEl) playingEl.classList.remove("playing"); playingEl = null; return; }
   const item = queue.shift();
   if (typeof item === "function") { item(); return; }  /* e.g. start the tune once a line has been said */
-  const en = typeof item === "object", text = en ? item.en : item;
+  /* {en: ...} is Pierre's English, {lou: ...} is Lou speaking: she has her own voice whichever voice is picked */
+  const lou = item.lou !== undefined, en = !lou && typeof item === "object", text = lou ? item.lou : en ? item.en : item;
   let finished = false;
   const done = () => { if (finished) return; finished = true; playNext(); };
   player.onended = done;
   player.onerror = () => { if (finished) return; finished = true; ttsFallback(text, playNext, en); };
-  player.src = "audio/" + (en ? "en/" : "") + (voice === "boy" ? "boy/" : "") + clipId(text) + ".mp3";
+  player.src = "audio/" + (lou ? "lou/" : (en ? "en/" : "") + (voice === "boy" ? "boy/" : "")) + clipId(text) + ".mp3";
   applyRate();
   const p = player.play();
   if (p && p.catch) p.catch(err => { if (err && err.name === "AbortError") return; player.onerror(); });
@@ -2017,7 +2021,7 @@ window.allClips = () => {
     l.words.forEach(w => { t.push(w.speak || w.fr); if (w.sound) t.push(w.sound); });
     l.phrases.forEach(p => t.push(p.fr));
     l.song.lines.forEach(s => t.push(s.fr));
-    if (STORIES[l.id]) STORIES[l.id].pages.forEach(p => t.push(storyText(p.fr)));
+    if (STORIES[l.id]) STORIES[l.id].pages.forEach(p => t.push(storyText(p.fr), ...storyLines(p).filter(x => typeof x === "string")));
   });
   const seen = {}; return t.map(clean).filter(x => !seen[x] && (seen[x] = 1)).map(x => ({ text: x, id: clipId(x) }));
 };
@@ -2574,7 +2578,7 @@ function openStory(l, st, onClose) {
   }
   const onResize = () => { if (phase === "pages") aimTails(); };
   window.addEventListener("resize", onResize);
-  const pageItems = p => [storyText(st.pages[p].fr), ...(storyEn ? [{ en: st.pages[p].en }] : [])];
+  const pageItems = p => [...storyLines(st.pages[p]), ...(storyEn ? [{ en: st.pages[p].en }] : [])];
   function taskSpeech() {
     if (!task || task.done) return [];
     if (task.kind === "count") return [{ en: SAY_EN.storycount }];
@@ -2687,7 +2691,7 @@ function openStory(l, st, onClose) {
       if (p === picks[next]) {
         next++; b.classList.add("got"); b.insertAdjacentHTML("beforeend", `<span class="n" aria-hidden="true">${next}</span>`); chime(true);
         if (next === picks.length) { if (!misses) addStar(); speak(["Bravo !", () => setTimeout(drawDone, 300)], b); }
-        else speak(storyText(st.pages[p].fr), b);
+        else speak(storyLines(st.pages[p]), b);
       } else { misses++; anim(b, "nope"); chime(false); }
     });
     if (spoken) speak([{ en: SAY_EN.storyorder }]);
