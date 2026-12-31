@@ -16,8 +16,13 @@
 #   python3 make_audio_elevenlabs.py --girl "Name" --boy "Name"              # remake everything
 #   python3 make_audio_elevenlabs.py ... --lang fr --who boy --only "un" "deux"
 #   python3 make_audio_elevenlabs.py ... --count                             # characters it would use, no calls
+# Pierre (the boy) since December 2026 is Hugo, lifted 3 semitones; his English uses the half-price Flash model:
+# The girl is Lucie, KmqhNPEmmOndTBOPk4mJ.
+#   python3 make_audio_elevenlabs.py --who boy --boy ma0VAF0g0SUBIfA6Hu3t --boy-lift 3 --lang fr
+#   python3 make_audio_elevenlabs.py --who boy --boy ma0VAF0g0SUBIfA6Hu3t --boy-lift 3 --lang en --model eleven_flash_v2_5
 # Every clip costs credits (about one per character with eleven_multilingual_v2; Flash/Turbo models cost less).
-import argparse, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 API = 'https://api.elevenlabs.io/v1/'
 ap = argparse.ArgumentParser()
@@ -29,6 +34,8 @@ ap.add_argument('--speed', type=float, default=0.9, help='1.0 = normal; a bit sl
 ap.add_argument('--stability', type=float, default=0.6)
 ap.add_argument('--similarity', type=float, default=0.75)
 ap.add_argument('--style', type=float, default=0.2)
+ap.add_argument('--boy-lift', type=float, default=0, help='raise the boy voice by this many semitones so it sounds younger (needs ffmpeg)')
+ap.add_argument('--workers', type=int, default=1, help='clips made at the same time (Starter plan allows a few)')
 ap.add_argument('--lang', choices=['fr', 'en', 'all'], default='all')
 ap.add_argument('--who', choices=['girl', 'boy', 'both'], default='both')
 ap.add_argument('--only', nargs='*', help='lines to remake (default: all)')
@@ -113,7 +120,16 @@ for (lang, who), spec in pick.items():
         sys.exit(f'Give --{who} (the voice name or id from --list).')
 ids = {k: voice_id(v) for k, v in pick.items() if v}
 
-for lang, text in jobs:
+def lift(mp3, semitones):
+    k = 2 ** (semitones / 12)  # play faster (higher, smaller voice), then stretch back to the original length
+    tone = f'asetrate=44100*{k:.5f},aresample=44100,atempo={1 / k:.5f}'
+    log = subprocess.run(['ffmpeg', '-i', '-', '-af', tone + ',volumedetect', '-f', 'null', '-'], input=mp3, stderr=subprocess.PIPE).stderr
+    gain = max(-9, min(9, -21 - float(re.search(rb'mean_volume: (-?[\d.]+)', log).group(1))))  # same loudness for every clip
+    return subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-af', f'{tone},volume={gain:.2f}dB,alimiter=limit=0.89:level=false',
+                           '-ac', '1', '-b:a', '64k', '-f', 'mp3', '-'], input=mp3, stdout=subprocess.PIPE, check=True).stdout
+
+def make(job):
+    lang, text = job
     for who in whos:
         out = os.path.join(a.out, 'en' if lang == 'en' else '', 'boy' if who == 'boy' else '', clip_id(text) + '.mp3')
         if a.new and os.path.exists(out): continue
@@ -126,7 +142,10 @@ for lang, text in jobs:
         if lang == 'fr' and len(text.split()) <= 2:
             # a lone word can come out rushed or in the wrong accent; context text shapes it without being spoken
             body['previous_text'] = 'Écoute bien et répète après moi. Voici :'
-        mp3 = call(f'text-to-speech/{ids[(lang, who)]}?output_format=mp3_44100_64', body, raw=True)
+        up = a.boy_lift if who == 'boy' else 0
+        mp3 = call(f'text-to-speech/{ids[(lang, who)]}?output_format=mp3_44100_{128 if up else 64}', body, raw=True)
+        if up: mp3 = lift(mp3, up)
         open(out, 'wb').write(mp3)
-        print(who, out, '<-', text)
+        print(f'{who} {out} <- {text}\n', end='')
+with ThreadPoolExecutor(a.workers) as pool: list(pool.map(make, jobs))
 print('done')
