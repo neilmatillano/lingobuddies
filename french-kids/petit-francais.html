@@ -1630,9 +1630,9 @@ const STORIES = {
     { pic: "🦀🕶️{pierre:cheer}", fr: "Et [le crabe|3] ? Il danse avec [les lunettes de soleil|7] !", en: "And the crab? It's dancing with the sunglasses!" }
   ], ask: "Who goes into the sandcastle?", answer: 3, opts: [3, 2, 5] }
 };
-/* What is played for a story page: one clip, or line by line when Lou says some of it */
-const storyLines = pg => pg.talk && pg.talk.some(t => t[0] === "lou")
-  ? pg.talk.map(([who, fr]) => who === "lou" ? { lou: storyText(fr) } : storyText(fr)) : [storyText(pg.fr)];
+/* What is played for a story page: one clip, or line by line when Pierre or Lou says some of it */
+const storyLines = pg => pg.talk && pg.talk.some(t => t[0] === "lou" || t[0] === "pierre")
+  ? pg.talk.map(([who, fr]) => who === "lou" || who === "pierre" ? { [who]: storyText(fr) } : storyText(fr)) : [storyText(pg.fr)];
 const storyText = fr => fr.replace(/\[([^\]|]+)\|\d+\]/g, "$1");
 
 /* Each unit is five lessons and a review party with Simon dit and a big quiz for a certificate */
@@ -1784,13 +1784,15 @@ function playNext() {
   if (!queue.length) { if (playingEl) playingEl.classList.remove("playing"); playingEl = null; return; }
   const item = queue.shift();
   if (typeof item === "function") { item(); return; }  /* e.g. start the tune once a line has been said */
-  /* {en: ...} is Pierre's English, {lou: ...} is Lou speaking: she has her own voice whichever voice is picked */
-  const lou = item.lou !== undefined, en = !lou && typeof item === "object", text = lou ? item.lou : en ? item.en : item;
+  /* {en: ...} is Pierre's English, {pierre: ...} his French and {lou: ...} Lou's: each has one voice, whichever voice is picked.
+     Pierre sounds like the 👦 voice, so his French clips are the ones in boy/. */
+  const en = item.en !== undefined, lou = item.lou !== undefined, pierre = item.pierre !== undefined;
+  const text = en ? item.en : lou ? item.lou : pierre ? item.pierre : item;
   let finished = false;
   const done = () => { if (finished) return; finished = true; playNext(); };
   player.onended = done;
   player.onerror = () => { if (finished) return; finished = true; ttsFallback(text, playNext, en); };
-  player.src = "audio/" + (lou ? "lou/" : (en ? "en/" : "") + (voice === "boy" ? "boy/" : "")) + clipId(text) + ".mp3";
+  player.src = "audio/" + (en ? "en/" : lou ? "lou/" : pierre || voice === "boy" ? "boy/" : "") + clipId(text) + ".mp3";
   applyRate();
   const p = player.play();
   if (p && p.catch) p.catch(err => { if (err && err.name === "AbortError") return; player.onerror(); });
@@ -2123,7 +2125,7 @@ function renderHome() {
         : '<button class="btn white" id="unlockAll"><span class="e" aria-hidden="true">🔓</span> Open all units</button>'}</div>
       <p><a href="/privacy.html">Privacy policy</a></p>
     </details>`;
-  document.getElementById("pierreSays").onclick = e => speak("Bonjour, je m'appelle Pierre !", e.currentTarget);
+  document.getElementById("pierreSays").onclick = e => speak({ pierre: "Bonjour, je m'appelle Pierre !" }, e.currentTarget);
   const ub = document.getElementById("unlockBox");
   const rl = document.getElementById("relock");
   if (rl) rl.onclick = () => { try { localStorage.removeItem("pf-unlock-all"); } catch (e) {} renderHome(); document.querySelector(".grownups").open = true; };
