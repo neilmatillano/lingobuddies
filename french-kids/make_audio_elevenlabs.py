@@ -28,6 +28,7 @@ API = 'https://api.elevenlabs.io/v1/'
 ap = argparse.ArgumentParser()
 ap.add_argument('--girl', help='voice name or id for the girl (French, and English unless --girl-en)')
 ap.add_argument('--boy', help='voice name or id for the boy (French, and English unless --boy-en)')
+ap.add_argument('--lou', help='voice name or id for Lou the cat (story lines only)')
 ap.add_argument('--girl-en'); ap.add_argument('--boy-en')
 ap.add_argument('--model', default='eleven_multilingual_v2', help='or eleven_v3, eleven_flash_v2_5 (cheaper)')
 ap.add_argument('--speed', type=float, default=0.9, help='1.0 = normal; a bit slower suits learners')
@@ -37,7 +38,7 @@ ap.add_argument('--style', type=float, default=0.2)
 ap.add_argument('--boy-lift', type=float, default=0, help='raise the boy voice by this many semitones so it sounds younger (needs ffmpeg)')
 ap.add_argument('--workers', type=int, default=1, help='clips made at the same time (Starter plan allows a few)')
 ap.add_argument('--lang', choices=['fr', 'en', 'all'], default='all')
-ap.add_argument('--who', choices=['girl', 'boy', 'both'], default='both')
+ap.add_argument('--who', choices=['girl', 'boy', 'both', 'lou'], default='both', help='lou = only the story lines Lou says, into audio/lou/')
 ap.add_argument('--only', nargs='*', help='lines to remake (default: all)')
 ap.add_argument('--new', action='store_true', help='skip clips that already exist in --out')
 ap.add_argument('--samples', action='store_true', help='make a few test clips in samples/ instead of the real files')
@@ -87,6 +88,13 @@ stories = re.search(r'const STORIES = \{(.*?)\n\};', html, re.S).group(1)
 english += [m.replace('\\"', '"') for m in re.findall(r'\b(?:en(?=: "(?:[^"\\]|\\.)*" \})|ask): "((?:[^"\\]|\\.)*)"', stories)]
 english = list(dict.fromkeys(clean(t) for t in english))
 
+# what each character says on a story page where Lou talks (the page is then played line by line)
+talk = [(w, clean(re.sub(r'\[([^\]|]+)\|\d+\]', r'\1', t))) for m in re.findall(r'talk: (\[\[.*?\]\]), en:', stories) if '"lou"' in m
+        for w, t in re.findall(r'\["(\w*)", "([^"]*)"\]', m)]
+if a.who == 'lou':
+    a.lang = 'fr'; french = [t for w, t in talk if w == 'lou']
+else: french = sorted({*french, *(t for w, t in talk if w != 'lou')})
+
 if a.only:
     want = set(map(clean, a.only))
     french = [t for t in french if t in want] + [t for t in want if t not in french and t not in english and a.lang == 'fr']
@@ -113,7 +121,7 @@ def voice_id(spec):
     if not hits: sys.exit(f'No voice called "{spec}" on this key. Run --list, or add it to My Voices first.')
     return hits[0]['voice_id']
 
-pick = {('fr', 'girl'): a.girl, ('fr', 'boy'): a.boy,
+pick = {('fr', 'lou'): a.lou, ('fr', 'girl'): a.girl, ('fr', 'boy'): a.boy,
         ('en', 'girl'): a.girl_en or a.girl, ('en', 'boy'): a.boy_en or a.boy}
 for (lang, who), spec in pick.items():
     if who in whos and any(l == lang for l, _ in jobs) and not spec:
@@ -131,7 +139,7 @@ def lift(mp3, semitones):
 def make(job):
     lang, text = job
     for who in whos:
-        out = os.path.join(a.out, 'en' if lang == 'en' else '', 'boy' if who == 'boy' else '', clip_id(text) + '.mp3')
+        out = os.path.join(a.out, 'en' if lang == 'en' else '', who if who != 'girl' else '', clip_id(text) + '.mp3')
         if a.new and os.path.exists(out): continue
         os.makedirs(os.path.dirname(out), exist_ok=True)
         say = text if re.search(r'[.!?]$', text) else text + '.'
@@ -143,8 +151,7 @@ def make(job):
             # a lone word can come out rushed or in the wrong accent; context text shapes it without being spoken
             body['previous_text'] = 'Écoute bien et répète après moi. Voici :'
         up = a.boy_lift if who == 'boy' else 0
-        mp3 = call(f'text-to-speech/{ids[(lang, who)]}?output_format=mp3_44100_{128 if up else 64}', body, raw=True)
-        if up: mp3 = lift(mp3, up)
+        mp3 = lift(call(f'text-to-speech/{ids[(lang, who)]}?output_format=mp3_44100_128', body, raw=True), up)
         open(out, 'wb').write(mp3)
         print(f'{who} {out} <- {text}\n', end='')
 with ThreadPoolExecutor(a.workers) as pool: list(pool.map(make, jobs))
